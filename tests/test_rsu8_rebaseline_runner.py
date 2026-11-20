@@ -75,3 +75,26 @@ def test_frozen_dataset_a_and_b_hashes_match_preservation_manifest():
     hashes = verify_frozen_hashes()
     assert hashes["results/urban_roundabout_campaign_corrected_final/combined/density_decisions.csv"]
     assert hashes["results/urban_roundabout_campaign/combined/density_decisions.csv"]
+
+
+def test_independent_method_b_recomputation_keeps_first_revocation_and_excludes_later_windows():
+    from scripts.validate_rsu8_rebaseline import recompute_method_b
+
+    rows = [
+        {"case_id": "case-urban_roundabout-710001-veh_1-w0000", "vehicle_id": "veh_1",
+         "seed": 710001, "architecture": "C100", "density": 20,
+         "ground_truth_malicious": 1, "committed": 0, "new_state": "trusted"},
+        {"case_id": "case-urban_roundabout-710001-veh_1-w0001", "vehicle_id": "veh_1",
+         "seed": 710001, "architecture": "C100", "density": 20,
+         "ground_truth_malicious": 1, "committed": 1, "new_state": "revoked"},
+        {"case_id": "case-urban_roundabout-710001-veh_1-w0002", "vehicle_id": "veh_1",
+         "seed": 710001, "architecture": "C100", "density": 20,
+         "ground_truth_malicious": 1, "committed": 0, "new_state": "revoked"},
+        {"case_id": "case-urban_roundabout-710001-veh_1-w0003", "vehicle_id": "veh_1",
+         "seed": 710001, "architecture": "C100", "density": 20,
+         "ground_truth_malicious": 0, "committed": 0, "new_state": "revoked"},
+    ]
+    result = recompute_method_b(rows)
+    assert (result["TP"], result["FP"], result["TN"], result["FN"]) == (1, 0, 0, 1)
+    assert result["eligible_windows"] == 2
+    assert result["terminal_excluded_windows"] == 2
