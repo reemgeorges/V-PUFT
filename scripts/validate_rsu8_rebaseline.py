@@ -46,6 +46,16 @@ OPPORTUNITY_FIELDS = (
 )
 
 
+def expected_validation_counts(stage: str) -> tuple[int, int]:
+    """Return cumulative architecture-cell and trace-pair counts for a validator stage."""
+    if stage == "pilot":
+        return 16, 4
+    if stage == "primary_remaining":
+        # RUN_MANIFEST and result tables are cumulative: 16 pilot + 184 remaining cells.
+        return 200, 50
+    raise ValueError(f"unsupported validation stage: {stage}")
+
+
 def _key(row: dict) -> tuple:
     return (str(row["variant_id"]), int(row["density"]), int(row["seed"]),
             str(row["layout"]), str(row["architecture"]))
@@ -144,6 +154,7 @@ def _verify_trace_pair(trace: dict) -> tuple[list, list, list[dict], list[dict],
 
 def validate_stage(*, output: Path = OUTPUT, raw_root: Path = RAW_DEFAULT,
                    stage: str = "pilot") -> dict:
+    expected_cells, expected_traces = expected_validation_counts(stage)
     manifest = pd.read_csv(output / "RUN_MANIFEST.csv").to_dict("records")
     metrics = pd.read_csv(output / "METRICS_BY_SEED.csv").to_dict("records")
     decisions = pd.read_csv(output / "CASE_DECISIONS.csv").to_dict("records")
@@ -155,28 +166,35 @@ def validate_stage(*, output: Path = OUTPUT, raw_root: Path = RAW_DEFAULT,
     if status["status"] != "stage_completed" or status["stage"] != stage:
         raise ValueError(f"stage status is not complete for {stage}")
     stage_keys = {_key(row) for row in manifest if str(row["status"]) == "completed"}
-    if len(stage_keys) != len(manifest) or len(manifest) != 16:
-        raise ValueError("pilot must have exactly 16 unique completed architecture cells and no failed rows")
-    if len(metrics) != 16 or {_key(row) for row in metrics} != stage_keys:
-        raise ValueError("pilot metrics do not match completed cell manifest")
-    if len(trace_manifest.get("traces", [])) != 4:
-        raise ValueError("pilot must contain four paired density-seed traces")
+    if len(stage_keys) != len(manifest) or len(manifest) != expected_cells:
+        raise ValueError(f"{stage} must have exactly {expected_cells} unique completed architecture cells and no failed rows")
+    if len(metrics) != expected_cells or {_key(row) for row in metrics} != stage_keys:
+        raise ValueError(f"{stage} metrics do not match completed cell manifest")
+    if len(trace_manifest.get("traces", [])) != expected_traces:
+        raise ValueError(f"{stage} must contain {expected_traces} paired density-seed traces")
 
     trace_index = {(int(row["density"]), int(row["seed"])): row for row in trace_manifest["traces"]}
-    if len(trace_index) != 4:
-        raise ValueError("duplicate pilot trace pair")
+    if len(trace_index) != expected_traces:
+        raise ValueError(f"duplicate {stage} trace pair")
     trace_cache = {}
     for key, record in trace_index.items():
-        if (key[0], key[1]) not in {(20, 710001), (20, 710002), (100, 710001), (100, 710002)}:
-            raise ValueError(f"unexpected pilot trace key: {key}")
+        if stage == "pilot":
+            expected_trace_keys = {(20, 710001), (20, 710002), (100, 710001), (100, 710002)}
+        else:
+            expected_trace_keys = {(density, seed) for density in (20, 40, 60, 80, 100)
+                                   for seed in range(710001, 710011)}
+        if (key[0], key[1]) not in expected_trace_keys:
+            raise ValueError(f"unexpected {stage} trace key: {key}")
         trace_cache[key] = _verify_trace_pair(record)
+    if set(trace_index) != expected_trace_keys:
+        raise ValueError(f"{stage} trace manifest does not contain the exact preregistered density/seed set")
 
     decision_groups: dict[tuple, list[dict]] = {}
     for row in decisions:
         decision_groups.setdefault(_key(row), []).append(row)
     opportunity_groups = {_key(row): row for row in opportunities}
-    if len(opportunity_groups) != 16 or set(opportunity_groups) != stage_keys:
-        raise ValueError("fixed-opportunity table does not match pilot cells")
+    if len(opportunity_groups) != expected_cells or set(opportunity_groups) != stage_keys:
+        raise ValueError("fixed-opportunity table does not match completed cells")
     common_groups: dict[tuple, list[dict]] = {}
     for row in common:
         common_groups.setdefault(_key(row), []).append(row)
@@ -361,7 +379,7 @@ def validate_stage(*, output: Path = OUTPUT, raw_root: Path = RAW_DEFAULT,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Independently validate RSU-8 rebaseline outputs")
-    parser.add_argument("--stage", choices=("pilot",), default="pilot")
+    parser.add_argument("--stage", choices=("pilot", "primary_remaining"), default="pilot")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--raw-root", type=Path, default=RAW_DEFAULT)
     args = parser.parse_args()

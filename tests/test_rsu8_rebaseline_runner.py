@@ -141,3 +141,17 @@ def test_resume_context_rejects_unapproved_postpilot_file_changes():
     ok, reason = compatible_resume_context(saved, current, {"src/vpuft/qualification.py"})
     assert not ok
     assert "unexpected files" in reason
+
+
+def test_primary_stage_validator_requires_pilot_plus_all_184_remaining_cells():
+    from scripts.validate_rsu8_rebaseline import expected_validation_counts
+
+    assert expected_validation_counts("pilot") == (16, 4)
+    assert expected_validation_counts("primary_remaining") == (200, 50)
+
+
+def test_primary_stage_validator_rejects_unknown_stage():
+    from scripts.validate_rsu8_rebaseline import expected_validation_counts
+
+    with pytest.raises(ValueError, match="unsupported validation stage"):
+        expected_validation_counts("sensitivity_remaining")
