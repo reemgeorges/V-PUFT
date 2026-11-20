@@ -148,10 +148,12 @@ def test_primary_stage_validator_requires_pilot_plus_all_184_remaining_cells():
 
     assert expected_validation_counts("pilot") == (16, 4)
     assert expected_validation_counts("primary_remaining") == (200, 50)
+    assert expected_validation_counts("sensitivity_pilot") == (248, 50)
+    assert expected_validation_counts("sensitivity_remaining") == (296, 50)
 
 
 def test_primary_stage_validator_rejects_unknown_stage():
     from scripts.validate_rsu8_rebaseline import expected_validation_counts
 
     with pytest.raises(ValueError, match="unsupported validation stage"):
-        expected_validation_counts("sensitivity_remaining")
+        expected_validation_counts("ablation_pilot")

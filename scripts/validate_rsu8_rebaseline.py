@@ -53,6 +53,12 @@ def expected_validation_counts(stage: str) -> tuple[int, int]:
     if stage == "primary_remaining":
         # RUN_MANIFEST and result tables are cumulative: 16 pilot + 184 remaining cells.
         return 200, 50
+    if stage == "sensitivity_pilot":
+        # Six C8-only factors over four pilot traces and two architectures.
+        return 248, 50
+    if stage == "sensitivity_remaining":
+        # Baseline plus both preregistered halves of the six-factor sensitivity study.
+        return 296, 50
     raise ValueError(f"unsupported validation stage: {stage}")
 
 
@@ -379,7 +385,7 @@ def validate_stage(*, output: Path = OUTPUT, raw_root: Path = RAW_DEFAULT,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Independently validate RSU-8 rebaseline outputs")
-    parser.add_argument("--stage", choices=("pilot", "primary_remaining"), default="pilot")
+    parser.add_argument("--stage", choices=("pilot", "primary_remaining", "sensitivity_pilot", "sensitivity_remaining"), default="pilot")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--raw-root", type=Path, default=RAW_DEFAULT)
     args = parser.parse_args()
