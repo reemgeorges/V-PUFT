@@ -98,3 +98,46 @@ def test_independent_method_b_recomputation_keeps_first_revocation_and_excludes_
     assert (result["TP"], result["FP"], result["TN"], result["FN"]) == (1, 0, 0, 1)
     assert result["eligible_windows"] == 2
     assert result["terminal_excluded_windows"] == 2
+
+
+def test_resume_context_allows_only_postpilot_analysis_files_and_same_execution_sources():
+    from scripts.resume_rsu8_rebaseline import compatible_resume_context
+
+    saved = {
+        "design": "study-v1", "base_branch": "research/rsu8-dual-architecture-2026-11-20",
+        "accepted_release_commit": "base", "frozen_dataset_b_commit": "dataset-b",
+        "preregistration_sha256": "plan", "effective_baseline_config_sha256": "config",
+        "layout_sha256": {"C6": "six", "C8": "eight"}, "raw_storage_root": "local-root",
+        "density": [20, 100], "seeds": [710001, 710002],
+        "architecture": ["C100", "Distributed"], "layouts": ["C6", "C8"],
+        "expected_architecture_runs": 328, "caps": {"wall_seconds": 21600},
+        "execution_commit": "commit-a",
+        "source_sha256": {"scripts/run_rsu8_rebaseline.py": "run-hash",
+                           "tests/test_rsu8_rebaseline_runner.py": "old-test-hash"},
+    }
+    current = {**saved, "execution_commit": "commit-b",
+               "source_sha256": {"scripts/run_rsu8_rebaseline.py": "run-hash",
+                                 "tests/test_rsu8_rebaseline_runner.py": "new-test-hash"}}
+    changed = {"scripts/validate_rsu8_rebaseline.py", "tests/test_rsu8_rebaseline_runner.py",
+               "scripts/resume_rsu8_rebaseline.py", "results/rsu8_rebaseline/.gitignore"}
+    ok, _ = compatible_resume_context(saved, current, changed)
+    assert ok
+
+    changed_runtime = {**current, "source_sha256": {**current["source_sha256"],
+                                                     "scripts/run_rsu8_rebaseline.py": "changed"}}
+    ok, reason = compatible_resume_context(saved, changed_runtime, changed)
+    assert not ok
+    assert "execution/provenance source changed" in reason
+
+
+def test_resume_context_rejects_unapproved_postpilot_file_changes():
+    from scripts.resume_rsu8_rebaseline import compatible_resume_context
+
+    saved = {
+        "design": "x", "base_branch": "research/rsu8-dual-architecture-2026-11-20",
+        "execution_commit": "a", "source_sha256": {"scripts/runner.py": "same"},
+    }
+    current = dict(saved, execution_commit="b")
+    ok, reason = compatible_resume_context(saved, current, {"src/vpuft/qualification.py"})
+    assert not ok
+    assert "unexpected files" in reason
