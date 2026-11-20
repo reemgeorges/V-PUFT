@@ -1,0 +1,8 @@
+{
+  "source_commit": "387b86c26107e69758ce5007ee700814aef65598",
+  "source_path": "results/rsu8_pilot/placement_preregistered.json",
+  "source_git_blob_id": "637b51dd05ff9a983a75ddda0c09807beeb65f1c",
+  "selected_key": "candidate_rsus",
+  "selection_rule": "C6 is the first six entries; C8 is all eight entries. No coordinate or reliability was tuned in this study.",
+  "prior_status": "exploratory pilot; failed preregistered communication and CPU resource gates"
+}

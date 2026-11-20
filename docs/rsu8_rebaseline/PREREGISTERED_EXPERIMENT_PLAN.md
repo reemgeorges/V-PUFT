@@ -88,4 +88,20 @@ At preregistration free C: 71,038,595,072 bytes. Previous C3 pilot maximum at de
 
 ## Freeze
 
-New work only under docs/rsu8_rebaseline/ and results/rsu8_rebaseline/. Raw traces remain local under raw_traces/ and are Git-ignored. Commit this contract before execution. Later commits may contain validated scripts/manifests and compact summaries only. Do not change Dataset A/B, prior reports, main or historical results.
+New work only under docs/rsu8_rebaseline/ and results/rsu8_rebaseline/. Raw traces remain on local storage and are Git-ignored. Commit this contract before execution. Later commits may contain validated scripts/manifests and compact summaries only. Do not change Dataset A/B, prior reports, main or historical results.
+
+## Pre-outcome resource amendment (2026-11-20)
+
+The worktree is under OneDrive, so raw SUMO outputs will be stored outside the repository at `%LOCALAPPDATA%/VPUFT-RSU8-Rebaseline-2026-11-20/raw_traces`; compact manifests and metrics remain under `results/rsu8_rebaseline/`. The raw archive is not committed or uploaded.
+
+The preserved 12-trace sensitivity archive occupied 1,999,211,977 bytes uncompressed. Compression probes on its largest JSONL and CSV files measured ZIP ratios 0.1310 and 0.1707. To retain the full trace payload while respecting the 10 GB total new-output cap, each newly generated CSV, JSONL and XML artifact will be losslessly gzipped as soon as its source SHA-256 is recorded. A per-file archive manifest will record original and compressed SHA-256, byte counts and relative paths. Before removing a just-generated uncompressed copy, the runner must verify gzip integrity and stream-decompress it to recompute the exact original SHA-256. Small scenario/run JSON manifests remain uncompressed. If the estimate or observed stored total reaches 10 GB, the stage stops and records the incomplete cells; no cap increase is authorized.
+
+The temporary uncompressed space allowance is one trace at a time; the resource gate remains at least 20 GB free throughout. The trace archives are exact compressed source artifacts, not regenerated summaries. The previously frozen traces are read-only and are not recompressed or moved.
+
+## Pre-outcome paired-availability amendment (2026-11-20)
+
+The centralized architecture assigns its existing seeded Bernoulli availability draw sequentially to cases sorted by `(opened_at, case_id)`. Since C6 and C8 may produce different case sets, drawing only over each layout's local list could assign different outage realizations to the same case and confound the paired infrastructure comparison. Before any new outcome was generated, the runner was amended to create one `random.Random(seed + 911)` draw sequence over the union of C6/C8 canonical case IDs sorted by `(opened_at, case_id)`, then supply each C100 run the draw associated with each case in that layout's original sorted order. The configured central availability probability (0.995), 100 ms backhaul, C100 decision code, and all distributed runs remain unchanged. Thus common case identities receive common random numbers; layout-specific cases consume their own union-sequence draws. Each C100 case row records its draw and availability assignment. This is an experiment-only pairing control, not a production model change and not an assertion that centralized and distributed fault models are equivalent.
+
+Before each SUMO trace, the runner requires at least 21 GB free (the 20 GB reserve plus a 1 GB single-trace temporary-space headroom); after compression and at each checkpoint it enforces the 20 GB reserve and the 10 GB output cap. The headroom is a stop threshold, not a claim that a generated trace cannot exceed 1 GB; post-generation reserve checks remain mandatory.
+
+For matched C6/C8 case reporting, retain the original runtime Method B rows unchanged and add a separate post-hoc union-case-window audit. That audit's common universe is the union of observed case IDs plus 15-second windows containing at least one emitted malicious message, including windows unobserved in both layouts. Its truth is constructed only after simulation from emitted-message labels and mobility timestamps; it is never passed to runtime qualification. Fixed message-opportunity Recall and protection remain separate from both case-window evaluations.

@@ -1,1 +1,1 @@
-Prospective Scenario 5 8-RSU rebaseline outputs. Raw traces are local and Git-ignored. See docs/rsu8_rebaseline/PREREGISTERED_EXPERIMENT_PLAN.md before any run.
+Prospective Scenario 5 8-RSU rebaseline outputs. Compact run artifacts are intentionally Git-ignored until independent validation. Losslessly compressed raw SUMO traces are stored outside OneDrive at `%LOCALAPPDATA%/VPUFT-RSU8-Rebaseline-2026-11-20/raw_traces`; their source/compressed SHA-256 values are recorded in `TRACE_MANIFEST.json`. See docs/rsu8_rebaseline/PREREGISTERED_EXPERIMENT_PLAN.md before any run.

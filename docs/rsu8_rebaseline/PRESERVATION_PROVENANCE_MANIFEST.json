@@ -131,7 +131,7 @@
       710010
     ],
     "seed_census": "No exact seed-field matches for this range in the clean starting tree tracked docs/results/scripts/configs. Final scan of available archived manifests and trace indexes is mandatory; collision blocks execution until an amended range is committed.",
-    "raw_trace_policy": "New raw traces remain local under results/rsu8_rebaseline/raw_traces/ and are Git-ignored; historical raw data is not removed."
+    "raw_trace_policy": "New raw traces remain losslessly gzip-compressed outside OneDrive at %LOCALAPPDATA%/VPUFT-RSU8-Rebaseline-2026-11-20/raw_traces; source and archive SHA-256 values are recorded. Historical raw data is not removed."
   },
   "integrity_note": "SHA-256 values are worktree-file hashes captured before the experiment. Historical files are not modified. Git blob IDs and source commits remain canonical provenance."
 }
