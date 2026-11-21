@@ -119,7 +119,7 @@ def test_resume_context_allows_only_postpilot_analysis_files_and_same_execution_
                "source_sha256": {"scripts/run_rsu8_rebaseline.py": "run-hash",
                                  "tests/test_rsu8_rebaseline_runner.py": "new-test-hash"}}
     changed = {"scripts/validate_rsu8_rebaseline.py", "tests/test_rsu8_rebaseline_runner.py",
-               "scripts/resume_rsu8_rebaseline.py", "results/rsu8_rebaseline/.gitignore"}
+               "scripts/resume_rsu8_rebaseline.py", "scripts/analyze_rsu8_rebaseline.py", "results/rsu8_rebaseline/.gitignore"}
     ok, _ = compatible_resume_context(saved, current, changed)
     assert ok
 
@@ -159,3 +159,38 @@ def test_primary_stage_validator_rejects_unknown_stage():
 
     with pytest.raises(ValueError, match="unsupported validation stage"):
         expected_validation_counts("unknown_stage")
+
+def test_variant_pair_merge_uses_variant_plus_complete_case_key_without_dropping_rows():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import pair_variant_rows
+
+    keys = ["density", "seed", "layout", "architecture"]
+    variants = pd.DataFrame([
+        {"variant_id": "freshness_12s", "density": 20, "seed": 710001, "layout": "C8", "architecture": "C100", "recall": 0.4},
+        {"variant_id": "pdr_0.95", "density": 20, "seed": 710001, "layout": "C8", "architecture": "C100", "recall": 0.5},
+    ])
+    baseline = pd.DataFrame([
+        {"density": 20, "seed": 710001, "layout": "C8", "architecture": "C100", "recall": 0.3},
+    ])
+    paired = pair_variant_rows(variants, baseline, keys=keys)
+
+    assert len(paired) == 2
+    assert paired["variant_id"].tolist() == ["freshness_12s", "pdr_0.95"]
+    assert paired["recall_delta"].tolist() == pytest.approx([0.1, 0.2])
+
+
+def test_variant_pair_merge_rejects_duplicate_complete_comparison_keys():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import pair_variant_rows
+
+    keys = ["density", "seed", "layout", "architecture"]
+    variants = pd.DataFrame([
+        {"variant_id": "freshness_12s", "density": 20, "seed": 710001, "layout": "C8", "architecture": "C100", "recall": 0.4},
+        {"variant_id": "freshness_12s", "density": 20, "seed": 710001, "layout": "C8", "architecture": "C100", "recall": 0.5},
+    ])
+    baseline = pd.DataFrame([
+        {"density": 20, "seed": 710001, "layout": "C8", "architecture": "C100", "recall": 0.3},
+    ])
+
+    with pytest.raises(ValueError, match="duplicate variant comparison key"):
+        pair_variant_rows(variants, baseline, keys=keys)

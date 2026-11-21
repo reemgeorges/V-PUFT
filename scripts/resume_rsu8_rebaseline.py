@@ -16,6 +16,7 @@ from scripts import run_rsu8_rebaseline as runner
 
 ALLOWED_POST_PILOT_FILES = {
     "scripts/validate_rsu8_rebaseline.py",
+    "scripts/analyze_rsu8_rebaseline.py",
     "tests/test_rsu8_rebaseline_runner.py",
     "scripts/resume_rsu8_rebaseline.py",
     "results/rsu8_rebaseline/.gitignore",
