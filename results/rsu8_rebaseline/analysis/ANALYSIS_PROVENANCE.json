@@ -1,0 +1,70 @@
+{
+  "aggregation": {
+    "macro": "mean of per-seed rates",
+    "pooled": "sum counts then calculate rates",
+    "resource": "mean/median of seed-level summaries; pooled messages/case = sum messages / sum case windows"
+  },
+  "analysis_script_sha256": "7813d28afbfccd1fc00884d15c0126760ab9b7b819db651287846bcb6ab04479",
+  "keys": {
+    "layout_pair": [
+      "density",
+      "seed",
+      "architecture"
+    ],
+    "sensitivity_baseline_join": [
+      "density",
+      "seed",
+      "layout",
+      "architecture"
+    ],
+    "unique_experiment_cell": [
+      "variant_id",
+      "density",
+      "seed",
+      "layout",
+      "architecture"
+    ]
+  },
+  "merge_policy": "many-to-one for treatments to shared baseline after uniqueness checks; one-to-one for C6/C8; no deduplication",
+  "output_hashes": {
+    "ABLATION_PAIRED_BY_SEED.csv": "89a00e00dbfd3e949373c149b2470282bb4b254bca263852cde9efad29a080da",
+    "ABLATION_PAIRED_SUMMARY.csv": "6862ae54e01c71d45c54f12f5be91be078520e59e9b4e6e7b58436f771b1cf70",
+    "ALL_DENSITY_METRICS.csv": "4ef6f377daae76d5c37ee925aecc35792bbf1cf8a3082a89355dd9d14b06de92",
+    "CENTRAL_AVAILABILITY_OUTAGE_CASES.csv": "6b2bc86d1914232eed12acd8f62c2427339cd7240b0fefa54147bed5a2a8afea",
+    "DECISION_AVAILABILITY_SUMMARY.csv": "0bf85bac3e95f93fd3785e998054d1b532d390f225429b308ce1fdd07871518f",
+    "EVIDENCE_DIVERSITY_C6_C8.csv": "f9e4687854c473993246a7fd4431c06c567e82e03232c7157564b2a4ab4976dc",
+    "FALSE_POSITIVE_CASE_AUDIT.csv": "f509b34f623ac0143b20d6dbf70df7e6c09d33755d9a1bed4de4792c341dfd3f",
+    "PAIRED_C6_C8_BY_SEED.csv": "2606c0beaaf2635268306a01df1ec032cc0de4969a0b69df636b141e7cdd1abb",
+    "PAIRED_C6_C8_SUMMARY.csv": "ac1fe0e00199f18a3e221f02318a875da7e9b6294a2c62cfe8ee89ae0d245d03",
+    "PRIMARY_METRICS_BY_DENSITY.csv": "d3a7897a8dd495a0ce8d1c2ddd69c13698aeb97960adb04d0e61f1bd4a59164d",
+    "SENSITIVITY_PAIRED_BY_SEED.csv": "7a31cd0683245fc2afef9b26aba029c3d56696ff04c26cfd7b4eca20b75a85ff",
+    "SENSITIVITY_PAIRED_SUMMARY.csv": "be974ac920aa1df01b42ec6975eeab3ae19408941f7675297d97f637ccfcb0b8"
+  },
+  "rows": {
+    "ablation_cells": 32,
+    "common_malicious_evidence_pairs": 2488,
+    "new_C8_false_positive_case_ids": 1,
+    "paired_layout_cells": 100,
+    "primary_cells": 200,
+    "sensitivity_cells": 96
+  },
+  "source_hashes": {
+    "CASE_DECISIONS.csv": "8f8eced5052a976e2391f347603039b9a01a1587840001dd2181be60ba266b54",
+    "CASE_EVIDENCE_DIVERSITY.csv": "549d23ed2c8c1aaef54b70adf2502e80376c3304eaf96a8ec8462fa75ecebcf5",
+    "DECISION_AVAILABILITY.csv": "8071f59f988f923ea1d269a8c482d52542ae6fe1137d5cc6e4e3c0444a2792a5",
+    "EFFECTIVE_CONFIGS.json": "dcdbac03670090ba92d07cfbf3192ac3df4cf6e83348abf0ec5fd1dadfed47ec",
+    "FIXED_OPPORTUNITIES.csv": "3072380662d0c9e11f596a1d29cb57a822572904e022fb4ba7e944ecbeba8af7",
+    "FROZEN_INPUT_HASHES.json": "c109a8ee7d64fa742f0190ef2bcc54c37e82e7bd600fa82f7d5cee0299df6e3d",
+    "METRICS_BY_SEED.csv": "d0239dc1cf383aef10d05073dab9e2cdbe5313d22fb1c49eb935973556712b8b",
+    "RUN_MANIFEST.csv": "fb43e5f1edb2f210d91ffb2f10011189418a046e5961f6549a8ef08195f7616c",
+    "RUN_STATUS.json": "502ad7ecd943ec81c8ddd81b43ffa3315391e9a1998c5c2ed0e24907c6701e40",
+    "TRACE_MANIFEST.json": "700de8600f0d6ec1fd71513b802694c9cbea75a30fdc4ed04baa69f1c5430a81"
+  },
+  "stage_checkpoint": {
+    "completed_architecture_runs": 328,
+    "completed_cells": 328,
+    "paired_trace_sets": 50,
+    "stage": "ablation_remaining",
+    "status": "stage_completed"
+  }
+}

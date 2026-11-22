@@ -194,3 +194,110 @@ def test_variant_pair_merge_rejects_duplicate_complete_comparison_keys():
 
     with pytest.raises(ValueError, match="duplicate variant comparison key"):
         pair_variant_rows(variants, baseline, keys=keys)
+
+
+def test_analysis_separates_sensitivity_and_ablation_variants():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import partition_analysis_variants
+
+    frame = pd.DataFrame({"variant_id": [
+        "baseline", "freshness_12s", "pdr_0.95",
+        "ablation_A_report_mass", "ablation_C_no_diversity_gates",
+    ]})
+    sensitivity, ablation = partition_analysis_variants(frame)
+
+    assert sensitivity.variant_id.tolist() == ["freshness_12s", "pdr_0.95"]
+    assert ablation.variant_id.tolist() == ["ablation_A_report_mass", "ablation_C_no_diversity_gates"]
+
+
+def test_false_positive_audit_excludes_terminal_rows_and_benign_nonrevocations():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import state_aware_false_positives
+
+    rows = pd.DataFrame([
+        {"ground_truth_malicious": 0, "predicted_revoked": 1, "previous_state": "trusted", "reason": "qualified_revocation", "qualification_recorded": 1, "case_id": "new-fp"},
+        {"ground_truth_malicious": 0, "predicted_revoked": 1, "previous_state": "revoked", "reason": "already_revoked_terminal_state", "qualification_recorded": 1, "case_id": "terminal"},
+        {"ground_truth_malicious": 0, "predicted_revoked": 0, "previous_state": "trusted", "reason": "insufficient_evidence", "qualification_recorded": 1, "case_id": "tn"},
+    ])
+    assert state_aware_false_positives(rows).case_id.tolist() == ["new-fp"]
+
+
+def test_directional_evidence_union_does_not_inflate_duplicate_roots_across_chunks():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import accumulate_directional_evidence
+
+    keys = ["variant_id", "density", "seed", "layout", "architecture", "case_id"]
+    first = pd.DataFrame([
+        {**dict(zip(keys, ["baseline", 20, 710001, "C8", "C100", "case-1"])), "validity": 1, "direction": 1, "observation_root_id": "r1", "source_id": "s1", "geographic_cell": "g1"},
+    ])
+    second = pd.DataFrame([
+        {**dict(zip(keys, ["baseline", 20, 710001, "C8", "C100", "case-1"])), "validity": 1, "direction": 1, "observation_root_id": "r1", "source_id": "s2", "geographic_cell": "g2"},
+        {**dict(zip(keys, ["baseline", 20, 710001, "C8", "C100", "case-1"])), "validity": 1, "direction": -1, "observation_root_id": "r2", "source_id": "s3", "geographic_cell": "g3"},
+    ])
+    state = {}
+    accumulate_directional_evidence(state, first)
+    accumulate_directional_evidence(state, second)
+    support = state[("baseline", 20, 710001, "C8", "C100", "case-1", 1)]
+    oppose = state[("baseline", 20, 710001, "C8", "C100", "case-1", -1)]
+    assert support["observation_root_id"] == {"r1"}
+    assert support["source_id"] == {"s1", "s2"}
+    assert support["geographic_cell"] == {"g1", "g2"}
+    assert oppose["observation_root_id"] == {"r2"}
+
+
+def test_detailed_evidence_architecture_labels_map_to_comparison_architectures():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import normalize_evidence_architecture
+
+    source = pd.DataFrame({"architecture": ["centralized_vpuft", "distributed_rsu_vpuft_extension"]})
+    assert normalize_evidence_architecture(source).architecture.tolist() == ["C100", "Distributed"]
+    with pytest.raises(ValueError, match="unrecognized architecture"):
+        normalize_evidence_architecture(pd.DataFrame({"architecture": ["unknown"]}))
+
+
+def test_all_density_summary_keeps_pooled_and_macro_rates_distinct():
+    import pandas as pd
+    from scripts.analyze_rsu8_rebaseline import aggregate_all_density_metrics
+
+    metrics = pd.DataFrame([
+        {"density": 20, "seed": 1, "layout": "C8", "architecture": "C100",
+         "TP": 1, "FP": 0, "TN": 8, "FN": 3, "malicious_revocation_recall": 0.25,
+         "trust_precision": 1.0, "false_revocation_rate": 0.0, "trust_f1": 2/3, "mcc": 2/3,
+         "case_count": 10, "case_window_eligible": 8, "terminal_excluded_windows": 2,
+         "messages_total": 100, "p95_e2e_ms": 10, "messages_per_case": 10,
+         "pdr": .9, "p95_ledger_consistency_delay_ms": 1, "cpu_time_seconds_raw": 2,
+         "peak_memory_kb": 100, "decision_availability_successes": 1,
+         "decision_availability_qualified_denominator": 2, "decision_availability_fraction": .5},
+        {"density": 40, "seed": 2, "layout": "C8", "architecture": "C100",
+         "TP": 2, "FP": 0, "TN": 7, "FN": 0, "malicious_revocation_recall": 1.0,
+         "trust_precision": 1.0, "false_revocation_rate": 0.0, "trust_f1": 1.0, "mcc": 1.0,
+         "case_count": 10, "case_window_eligible": 9, "terminal_excluded_windows": 1,
+         "messages_total": 300, "p95_e2e_ms": 30, "messages_per_case": 30,
+         "pdr": 1.0, "p95_ledger_consistency_delay_ms": 3, "cpu_time_seconds_raw": 4,
+         "peak_memory_kb": 300, "decision_availability_successes": 2,
+         "decision_availability_qualified_denominator": 4, "decision_availability_fraction": .5},
+    ])
+    opportunities = pd.DataFrame([
+        {"density": 20, "seed": 1, "layout": "C8", "architecture": "C100",
+         "attack_message_opportunities": 10, "observed_attack_messages": 9,
+         "unobserved_attack_messages": 1, "successfully_detected_attack_messages": 5,
+         "missed_attack_messages": 5, "protected_attack_messages": 4,
+         "opportunity_detection_recall": .5, "protected_opportunity_fraction": .4},
+        {"density": 40, "seed": 2, "layout": "C8", "architecture": "C100",
+         "attack_message_opportunities": 30, "observed_attack_messages": 30,
+         "unobserved_attack_messages": 0, "successfully_detected_attack_messages": 15,
+         "missed_attack_messages": 15, "protected_attack_messages": 12,
+         "opportunity_detection_recall": .5, "protected_opportunity_fraction": .4},
+    ])
+
+    result = aggregate_all_density_metrics(metrics, opportunities).iloc[0]
+    assert (result.TP, result.FP, result.TN, result.FN) == (3, 0, 15, 3)
+    assert result.pooled_state_recall == .5
+    assert result.macro_state_recall == .625
+    assert result.attack_opportunities == 40
+    assert result.detected_opportunities == 20
+    assert result.pooled_opportunity_detection_recall == .5
+    assert result.protected_opportunities == 16
+    assert result.pooled_protected_fraction == .4
+    assert result.mean_seed_p95_e2e_ms == 20
+    assert result.messages_per_case_pooled == 20

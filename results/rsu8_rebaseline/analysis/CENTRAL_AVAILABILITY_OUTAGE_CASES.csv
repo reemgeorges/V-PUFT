@@ -1,0 +1,12 @@
+density,seed,layout,case_id,vehicle_id,availability_assignment_unavailable,paired_layouts_with_same_outage_case,first_subsequent_committed_revocation_case_id,subsequent_terminal_windows
+100,710001,C6,case-urban_roundabout-710001-veh_038-w0002,veh_038,True,1,,0
+40,710004,C8,case-urban_roundabout-710004-veh_039-w0002,veh_039,True,1,,0
+40,710010,C6,case-urban_roundabout-710010-veh_000-w0001,veh_000,True,1,,0
+60,710001,C6,case-urban_roundabout-710001-veh_059-w0002,veh_059,True,2,,0
+60,710001,C8,case-urban_roundabout-710001-veh_059-w0002,veh_059,True,2,,0
+60,710006,C6,case-urban_roundabout-710006-veh_027-w0001,veh_027,True,2,case-urban_roundabout-710006-veh_027-w0002,4
+60,710006,C8,case-urban_roundabout-710006-veh_027-w0001,veh_027,True,2,case-urban_roundabout-710006-veh_027-w0002,4
+60,710010,C6,case-urban_roundabout-710010-veh_056-w0002,veh_056,True,2,,0
+60,710010,C8,case-urban_roundabout-710010-veh_056-w0002,veh_056,True,2,,0
+80,710008,C8,case-urban_roundabout-710008-veh_053-w0002,veh_053,True,1,case-urban_roundabout-710008-veh_053-w0003,3
+100,710006,C6,case-urban_roundabout-710006-veh_020-w0001,veh_020,True,1,,0
