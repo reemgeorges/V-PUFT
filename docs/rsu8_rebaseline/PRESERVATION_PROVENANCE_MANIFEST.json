@@ -1,0 +1,137 @@
+{
+  "manifest_version": 1,
+  "purpose": "Prospective 8-RSU Scenario 5 rebaseline; historical results immutable",
+  "created_date": "2026-11-20",
+  "starting_main_commit": "a452ca103028f7a8d5feb397c1bc21c0c8d7e554",
+  "working_branch": "research/rsu8-dual-architecture-2026-11-20",
+  "working_branch_start_commit": "a452ca103028f7a8d5feb397c1bc21c0c8d7e554",
+  "working_tree": "C:/Users/reemg/OneDrive/Desktop/master/6/v10-rsu8-dual-architecture-2026-11-20",
+  "preservation_branch": {
+    "name": "archive/main-before-rsu8-rebaseline-2026-11-20",
+    "commit": "a452ca103028f7a8d5feb397c1bc21c0c8d7e554",
+    "verified": true
+  },
+  "pre_seminar_provenance": {
+    "best_supported_source_commit": "6864062ae96341a4ee9e379860304a88fbf28752",
+    "source_note": "Commit and docs/analysis/PRESEMINAR_REPORTING_FIX_20260815.md support pre-seminar validation provenance; exact seminar-delivery snapshot is not inferred from branch names.",
+    "thesis_audit_freeze_tag": "thesis-final-2026-08-19",
+    "thesis_audit_freeze_commit": "f32aec6aad16a9da76357ae6ca11cdd4c1b9f2b8"
+  },
+  "frozen_evidence": [
+    {
+      "name": "Dataset A — historical defense-report campaign",
+      "source_commit": "638a6d7909aefa192d532932ab1095111475021c",
+      "path": "results/urban_roundabout_campaign/combined/",
+      "status": "HISTORICAL_FROZEN",
+      "representative_files": {
+        "density_metrics_by_seed.csv": {
+          "sha256": "296B8B7A658C9C168F4E9B9182A23F0431AD8A499781412B83E976A0B462AC49",
+          "bytes": 67019
+        },
+        "density_decisions.csv": {
+          "sha256": "6F5C1A81326796CF0070EC11E44012555F964D1CE02339D239355E4CF0DEB2FB",
+          "bytes": 8665481
+        }
+      }
+    },
+    {
+      "name": "Dataset B — corrected-final Method B campaign",
+      "source_commit": "0c0c10b3d6cbb2075e430a299e3c18cdf382320a",
+      "path": "results/urban_roundabout_campaign_corrected_final/",
+      "status": "AUTHORITATIVE_FROZEN_FOR_HISTORICAL_METHOD_B_REPORTING",
+      "representative_files": {
+        "combined/density_metrics_by_seed.csv": {
+          "sha256": "3090141874E1A2AB71B0C044E428EBE972EAB4A01789F1151B709BEDC78F8B41",
+          "bytes": 67561
+        },
+        "combined/density_decisions.csv": {
+          "sha256": "BC3BC7050CFF575ECFEE38171AD3C1CDB2A2442E4FAE799C7DCE13C6A6D22E3E",
+          "bytes": 26733285
+        },
+        "effective_config.json": {
+          "sha256": "2969B2F8DDFB13BFFFE20CF203BFDDF251D62A761DC577E9D88D0E07F750CEAD",
+          "bytes": 6638
+        }
+      }
+    }
+  ],
+  "historical_research_refs": [
+    {
+      "name": "Phase 6 placement",
+      "commit": "fdca82f6a3fd5273df454bee709a2800f97f941a",
+      "status": "FROZEN"
+    },
+    {
+      "name": "8-RSU sensing pilot implementation/results",
+      "commit": "387b86c26107e69758ce5007ee700814aef65598",
+      "status": "EXPLORATORY_NO_GO_ON_PRIOR_RESOURCE_GATES"
+    },
+    {
+      "name": "8-RSU pilot closure",
+      "commit": "96a7e903438c7316c25ed5e4b2e2cad433229224",
+      "status": "FROZEN_NEGATIVE_FINDING"
+    },
+    {
+      "name": "Five-validator V5",
+      "commit": "4687266bae35d680d77730b1dd4d929a6ea57900",
+      "status": "EXPLORATORY_NOT_COMPLETE_PBFT"
+    },
+    {
+      "name": "Deterministic coordinator",
+      "commit": "abe80d00a7a9b2bbc8d722c449f4c401827bab8f",
+      "status": "EXPLORATORY"
+    },
+    {
+      "name": "Evidence availability reference",
+      "commit": "2df02a0f17dc4782b833b882edbc3ec30c1e8e8d",
+      "status": "SECURITY_REFERENCE_RESOURCE_NO_GO"
+    },
+    {
+      "name": "Evidence availability optimization",
+      "commit": "944d65b15711c8a79b94b4355c27211148b30ac5",
+      "status": "REJECTED"
+    },
+    {
+      "name": "Single-view safety",
+      "commit": "5c344e0a9a0590c8dbb055208c8a18e86e4ab7f7",
+      "status": "LIMITED_SIMULATOR_BOUNDARY"
+    },
+    {
+      "name": "Evidence omission feasibility",
+      "commit": "d6fa44df28788f3497a0e7e209c28d7b354c7a94",
+      "status": "NO_GO"
+    },
+    {
+      "name": "Sensitivity pilot",
+      "commit": "f52322f54a0bc4aacf46ce00fa640b7c297ebcd1",
+      "status": "EXPLORATORY"
+    },
+    {
+      "name": "Sensitivity closure",
+      "commit": "563dc613e880800cdfe673a7f3f14e20d50176e7",
+      "status": "103_OF_120; 17_NOT_STARTED"
+    },
+    {
+      "name": "Ablation closure",
+      "commit": "26c0de2ec0fd2c3e63a20da9fe585ba34b2c11e5",
+      "status": "48_OF_48; INSECURE_COUNTERFACTUALS_DIAGNOSTIC"
+    }
+  ],
+  "worktree_preservation": {
+    "original_research_worktree": "C:/Users/reemg/OneDrive/Desktop/master/6/v10",
+    "original_research_worktree_state": "Previously inspected dirty with user files and untracked research outputs; untouched",
+    "main_worktree": "C:/Users/reemg/.codex/worktrees/9e5f/v10",
+    "main_worktree_state": "Previously inspected dirty with editorial/chapter artifacts; untouched",
+    "historical_worktrees": "Not removed or modified"
+  },
+  "new_campaign_inputs": {
+    "historical_dataset_b_used_as_input": false,
+    "planned_seed_range": [
+      710001,
+      710010
+    ],
+    "seed_census": "No exact seed-field matches for this range in the clean starting tree tracked docs/results/scripts/configs. Final scan of available archived manifests and trace indexes is mandatory; collision blocks execution until an amended range is committed.",
+    "raw_trace_policy": "New raw traces remain losslessly gzip-compressed outside OneDrive at %LOCALAPPDATA%/VPUFT-RSU8-Rebaseline-2026-11-20/raw_traces; source and archive SHA-256 values are recorded. Historical raw data is not removed."
+  },
+  "integrity_note": "SHA-256 values are worktree-file hashes captured before the experiment. Historical files are not modified. Git blob IDs and source commits remain canonical provenance."
+}

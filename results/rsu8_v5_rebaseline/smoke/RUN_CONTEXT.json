@@ -1,0 +1,26 @@
+{
+  "design": "Scenario5_RSU8_V5_primary_v1",
+  "stage": "smoke",
+  "archive_manifest": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10-rsu8-dual-architecture-2026-11-20\\results\\rsu8_rebaseline\\TRACE_MANIFEST.json",
+  "archive_manifest_sha256": "700de8600f0d6ec1fd71513b802694c9cbea75a30fdc4ed04baa69f1c5430a81",
+  "historical_config_sha256": "2969b2f8ddfb13bfffe20cf203bfddf251d62a761dc577e9d88d0e07f750cead",
+  "effective_baseline_sha256": "49a056fa44d5771cd248ad04a8a8ac66143fa7a20cfc190c62a6a8795fb16640",
+  "validators": [
+    "rsu-1",
+    "rsu-2",
+    "rsu-3",
+    "rsu-4",
+    "rsu-5"
+  ],
+  "sensing_only": [
+    "rsu-6",
+    "rsu-7",
+    "rsu-8"
+  ],
+  "fault_budget": 1,
+  "quorum": 4,
+  "expected_cells": 2,
+  "cpu_policy": "diagnostic_only",
+  "status": "stage_completed",
+  "completed_cells": 2
+}
