@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import shutil
 import sys
 import time
+import traceback
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -39,6 +41,7 @@ VALIDATORS = ("rsu-1", "rsu-2", "rsu-3", "rsu-4", "rsu-5")
 SENSING_ONLY = ("rsu-6", "rsu-7", "rsu-8")
 EPOCH = "rsu8-v5-primary-fixed-epoch-v1"
 MAX_ACTIVE_SECONDS = 6 * 60 * 60
+MAX_CELL_SECONDS = 15 * 60
 MAX_OUTPUT_BYTES = 10_000_000_000
 MIN_FREE_BYTES = 20_000_000_000
 
@@ -110,6 +113,60 @@ def enforce_resource_budget(*, active_seconds: float, output_bytes: int, free_by
         raise RuntimeError("V5 20 GB free-space reserve reached")
 
 
+def _call_in_child(connection, function, args, kwargs) -> None:
+    try:
+        connection.send(("ok", function(*args, **kwargs)))
+    except BaseException:
+        connection.send(("error", traceback.format_exc()))
+    finally:
+        connection.close()
+
+
+def run_with_timeout(function, *, args=(), kwargs=None, timeout_seconds: float):
+    """Run one cell in a killable child; never wait indefinitely inside a cell."""
+    if timeout_seconds <= 0:
+        raise ValueError("timeout_seconds must be positive")
+    context = multiprocessing.get_context("spawn")
+    parent, child = context.Pipe(duplex=False)
+    process = context.Process(target=_call_in_child, args=(child, function, args, kwargs or {}))
+    process.start()
+    child.close()
+    try:
+        if not parent.poll(timeout_seconds):
+            process.terminate()
+            process.join(5)
+            if process.is_alive():
+                process.kill()
+                process.join(5)
+            raise TimeoutError(f"V5 cell timeout after {timeout_seconds} seconds")
+        try:
+            status, value = parent.recv()
+        except EOFError as exc:
+            raise RuntimeError(f"V5 cell exited without a result: exit={process.exitcode}") from exc
+        process.join(5)
+        if status != "ok":
+            raise RuntimeError(f"V5 cell failed in child:\n{value}")
+        return value
+    finally:
+        parent.close()
+
+
+def reconcile_cell_timing(metric: dict, manifest: dict, *, monotonic_seconds: float,
+                          perf_counter_seconds: float) -> tuple[dict, dict]:
+    """Use independently observed parent elapsed time for prospective V5 cells."""
+    clocks_agree = abs(monotonic_seconds - perf_counter_seconds) <= max(
+        1.0, 0.05 * max(monotonic_seconds, perf_counter_seconds)
+    )
+    if not clocks_agree:
+        raise RuntimeError("V5 independent host clocks disagree")
+    for row in (metric, manifest):
+        row["worker_wall_seconds_diagnostic"] = row.get("wall_seconds")
+        row["wall_seconds"] = monotonic_seconds
+        row["host_perf_counter_seconds"] = perf_counter_seconds
+        row["host_clocks_agree"] = clocks_agree
+    return metric, manifest
+
+
 def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: bool = False) -> dict:
     if not archive_manifest.is_file():
         raise FileNotFoundError(archive_manifest)
@@ -155,7 +212,7 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
         "quorum": 4,
         "expected_cells": len(cells),
         "cpu_policy": "diagnostic_only",
-        "caps": {"active_wall_seconds": MAX_ACTIVE_SECONDS,
+        "caps": {"active_wall_seconds": MAX_ACTIVE_SECONDS, "cell_seconds": MAX_CELL_SECONDS,
                  "output_bytes": MAX_OUTPUT_BYTES, "minimum_free_bytes": MIN_FREE_BYTES},
         "status": "running",
     }
@@ -195,17 +252,28 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
                 free_bytes=shutil.disk_usage(output.resolve().anchor).free,
             )
             key = int(cell["density"]), int(cell["seed"])
-            values = execute_architecture_cell(
-                base=base,
-                config=variants[cell["variant_id"]]["config"],
-                variant_id=cell["variant_id"],
-                density=key[0], seed=key[1], layout=cell["layout"],
-                architecture_name=cell["architecture"],
-                trace_record=trace_index[key],
-                expected_validators=VALIDATORS,
-                expected_rsu_count=8,
+            cell_monotonic_start = time.monotonic_ns()
+            cell_perf_start = time.perf_counter_ns()
+            values = run_with_timeout(
+                execute_architecture_cell,
+                kwargs=dict(
+                    base=base,
+                    config=variants[cell["variant_id"]]["config"],
+                    variant_id=cell["variant_id"],
+                    density=key[0], seed=key[1], layout=cell["layout"],
+                    architecture_name=cell["architecture"],
+                    trace_record=trace_index[key],
+                    expected_validators=VALIDATORS,
+                    expected_rsu_count=8,
+                ),
+                timeout_seconds=MAX_CELL_SECONDS,
             )
             metric, decisions, opportunity, availability, common, manifest, evidence = values
+            reconcile_cell_timing(
+                metric, manifest,
+                monotonic_seconds=(time.monotonic_ns() - cell_monotonic_start) / 1e9,
+                perf_counter_seconds=(time.perf_counter_ns() - cell_perf_start) / 1e9,
+            )
             tables["METRICS_BY_SEED"].append(metric)
             tables["CASE_DECISIONS"].extend(decisions)
             tables["FIXED_OPPORTUNITIES"].append(opportunity)

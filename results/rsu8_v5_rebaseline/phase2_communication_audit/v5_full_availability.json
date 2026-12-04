@@ -1,0 +1,139 @@
+{
+  "variant": "v5_full_availability",
+  "security_profile": "signed_evidence_availability",
+  "config_sha256": "49a056fa44d5771cd248ad04a8a8ac66143fa7a20cfc190c62a6a8795fb16640",
+  "case_ids": [
+    "case-urban_roundabout-710001-veh_000-w0000",
+    "case-urban_roundabout-710001-veh_001-w0000",
+    "case-urban_roundabout-710001-veh_004-w0000",
+    "case-urban_roundabout-710001-veh_006-w0000",
+    "case-urban_roundabout-710001-veh_009-w0000",
+    "case-urban_roundabout-710001-veh_011-w0000",
+    "case-urban_roundabout-710001-veh_012-w0000",
+    "case-urban_roundabout-710001-veh_000-w0001"
+  ],
+  "case_count": 8,
+  "original_evidence_items": 133,
+  "message_audit": {
+    "total_attempts": 3391,
+    "total_bytes": 1378912,
+    "retry_attempts": 67,
+    "messages_per_case": 423.875,
+    "messages_per_original_evidence_item": 25.49624060150376,
+    "bytes_per_original_evidence_item": 10367.75939849624,
+    "per_type": {
+      "COMMIT": {
+        "attempts": 20,
+        "bytes": 7040,
+        "retry_attempts": 0
+      },
+      "EVIDENCE_ANNOUNCEMENT": {
+        "attempts": 624,
+        "bytes": 439296,
+        "retry_attempts": 12
+      },
+      "EVIDENCE_ANNOUNCEMENT_RECEIPT": {
+        "attempts": 2714,
+        "bytes": 694784,
+        "retry_attempts": 54
+      },
+      "LEDGER_REPLICATION": {
+        "attempts": 4,
+        "bytes": 4480,
+        "retry_attempts": 0
+      },
+      "PREPARE": {
+        "attempts": 21,
+        "bytes": 7392,
+        "retry_attempts": 1
+      },
+      "PRE_PREPARE": {
+        "attempts": 4,
+        "bytes": 2176,
+        "retry_attempts": 0
+      },
+      "VPUFT_EVIDENCE_BUNDLE": {
+        "attempts": 4,
+        "bytes": 223744,
+        "retry_attempts": 0
+      }
+    }
+  },
+  "metrics": {
+    "TP": 1,
+    "FP": 0,
+    "TN": 6,
+    "FN": 0,
+    "malicious_revocation_recall": 1.0,
+    "latency_p95_ms": 14105.451852714008,
+    "ledger_consistency_delay_p95_ms": 19.09398248208838,
+    "packet_delivery_ratio": 0.9802418165732822,
+    "ledger_blocks": 1,
+    "ledger_consistent": 1,
+    "consensus_liveness_failures": 0,
+    "safety_violations": 0
+  },
+  "fixed_opportunities": {
+    "attack_message_opportunities": 28,
+    "observed_attack_messages": 28,
+    "rsu_observed_attack_messages": 28,
+    "unobserved_attack_messages": 0,
+    "successfully_detected_attack_messages": 10,
+    "missed_attack_messages": 18,
+    "opportunity_detection_recall": 0.35714285714285715,
+    "protected_attack_messages": 15,
+    "protected_opportunity_fraction": 0.5357142857142857
+  },
+  "decision_availability": {
+    "qualified": 1,
+    "successful": 1,
+    "fraction": 1.0,
+    "categories": {
+      "already_terminal": 1,
+      "not_in_denominator": 6,
+      "successful_committed_revocation": 1
+    }
+  },
+  "extension_metrics": {
+    "coordinator_counts": {
+      "rsu-1": 1,
+      "rsu-2": 5,
+      "rsu-3": 0,
+      "rsu-4": 0,
+      "rsu-5": 2
+    },
+    "validator_recheck_failures": 0,
+    "evidence_availability_enabled": true,
+    "evidence_announcement_messages": 624,
+    "evidence_receipt_messages": 2714,
+    "evidence_announcement_batch_messages": 0,
+    "evidence_batch_receipt_messages": 0,
+    "evidence_retrieval_messages": 0,
+    "evidence_guard_checks": 0,
+    "evidence_guard_rejections": 0,
+    "writable_validator_replicas": 5,
+    "readable_rsu_replicas": 5,
+    "transport_audit": {
+      "temporal_inversions": 0,
+      "serialization_overlaps": 0,
+      "mean_queue_delay_ms": 0.07255563011430773,
+      "max_queue_delay_ms": 1.7919999999982394
+    },
+    "cache_transport_audit": {
+      "temporal_inversions": 0,
+      "serialization_overlaps": 0,
+      "mean_queue_delay_ms": 0.0,
+      "max_queue_delay_ms": 0.0
+    }
+  },
+  "host_timing": {
+    "utc_started": "2026-12-04T18:01:25.776159+00:00",
+    "utc_finished": "2026-12-04T18:01:39.304020+00:00",
+    "perf_counter_seconds": 13.4448288,
+    "monotonic_seconds": 13.437,
+    "utc_epoch_seconds": 13.4445183,
+    "architecture_perf_counter_seconds": 13.44281979999505,
+    "clocks_agree": true
+  },
+  "parent_perf_counter_seconds": 21.8416602
+}

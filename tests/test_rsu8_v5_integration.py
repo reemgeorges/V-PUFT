@@ -1,9 +1,11 @@
 from dataclasses import asdict
 
 import pytest
+import time
 
 from scripts.run_rsu8_v5_rebaseline import (
-    build_v5_baseline, enforce_resource_budget, pending_cells, stage_cells,
+    build_v5_baseline, enforce_resource_budget, pending_cells, reconcile_cell_timing,
+    run_with_timeout, stage_cells,
 )
 from vpuft.architectures.distributed_extension import replica_membership
 from vpuft.config import load_config
@@ -67,3 +69,19 @@ def test_full_stage_resource_budget_stops_before_excess_work():
     with pytest.raises(RuntimeError, match="free-space"):
         enforce_resource_budget(active_seconds=0, output_bytes=0,
                                 free_bytes=19_999_999_999)
+
+
+def test_parent_enforces_single_cell_timeout():
+    assert run_with_timeout(pow, args=(2, 3), timeout_seconds=10) == 8
+    with pytest.raises(TimeoutError, match="cell timeout"):
+        run_with_timeout(time.sleep, args=(2,), timeout_seconds=0.1)
+
+
+def test_parent_monotonic_timing_replaces_unreliable_worker_wall_value():
+    metric, manifest = reconcile_cell_timing({"wall_seconds": 10978.719},
+                                             {"wall_seconds": 10978.719},
+                                             monotonic_seconds=35.5,
+                                             perf_counter_seconds=35.6)
+    assert metric["wall_seconds"] == manifest["wall_seconds"] == 35.5
+    assert metric["worker_wall_seconds_diagnostic"] == 10978.719
+    assert manifest["host_clocks_agree"]

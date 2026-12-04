@@ -1,0 +1,145 @@
+{
+  "variant": "v4_reference",
+  "security_profile": "no_evidence_availability_reconciliation",
+  "config_sha256": "6e0059016bca396f2332a31cd9d7d1c715ce9124eac49c55ab5c4df619694487",
+  "case_ids": [
+    "case-urban_roundabout-710001-veh_000-w0000",
+    "case-urban_roundabout-710001-veh_001-w0000",
+    "case-urban_roundabout-710001-veh_004-w0000",
+    "case-urban_roundabout-710001-veh_006-w0000",
+    "case-urban_roundabout-710001-veh_009-w0000",
+    "case-urban_roundabout-710001-veh_011-w0000",
+    "case-urban_roundabout-710001-veh_012-w0000",
+    "case-urban_roundabout-710001-veh_000-w0001",
+    "case-urban_roundabout-710001-veh_001-w0001",
+    "case-urban_roundabout-710001-veh_002-w0001",
+    "case-urban_roundabout-710001-veh_003-w0001",
+    "case-urban_roundabout-710001-veh_004-w0001",
+    "case-urban_roundabout-710001-veh_005-w0001",
+    "case-urban_roundabout-710001-veh_006-w0001",
+    "case-urban_roundabout-710001-veh_007-w0001",
+    "case-urban_roundabout-710001-veh_008-w0001",
+    "case-urban_roundabout-710001-veh_009-w0001",
+    "case-urban_roundabout-710001-veh_010-w0001",
+    "case-urban_roundabout-710001-veh_011-w0001",
+    "case-urban_roundabout-710001-veh_012-w0001"
+  ],
+  "case_count": 20,
+  "original_evidence_items": 409,
+  "message_audit": {
+    "total_attempts": 536,
+    "total_bytes": 515264,
+    "retry_attempts": 7,
+    "messages_per_case": 26.8,
+    "messages_per_original_evidence_item": 1.3105134474327629,
+    "bytes_per_original_evidence_item": 1259.8141809290953,
+    "per_type": {
+      "COMMIT": {
+        "attempts": 49,
+        "bytes": 17248,
+        "retry_attempts": 1
+      },
+      "LEDGER_REPLICATION": {
+        "attempts": 12,
+        "bytes": 13440,
+        "retry_attempts": 0
+      },
+      "PREPARE": {
+        "attempts": 49,
+        "bytes": 17248,
+        "retry_attempts": 1
+      },
+      "PRE_PREPARE": {
+        "attempts": 12,
+        "bytes": 6528,
+        "retry_attempts": 0
+      },
+      "RSU_EVIDENCE_EXCHANGE": {
+        "attempts": 402,
+        "bytes": 283008,
+        "retry_attempts": 5
+      },
+      "VPUFT_EVIDENCE_BUNDLE": {
+        "attempts": 12,
+        "bytes": 177792,
+        "retry_attempts": 0
+      }
+    }
+  },
+  "metrics": {
+    "TP": 4,
+    "FP": 0,
+    "TN": 15,
+    "FN": 0,
+    "malicious_revocation_recall": 1.0,
+    "latency_p95_ms": 14070.440649208376,
+    "ledger_consistency_delay_p95_ms": 12.562558448212345,
+    "packet_delivery_ratio": 0.9869402985074627,
+    "ledger_blocks": 4,
+    "ledger_consistent": 1,
+    "consensus_liveness_failures": 0,
+    "safety_violations": 0
+  },
+  "fixed_opportunities": {
+    "attack_message_opportunities": 72,
+    "observed_attack_messages": 66,
+    "rsu_observed_attack_messages": 55,
+    "unobserved_attack_messages": 6,
+    "successfully_detected_attack_messages": 48,
+    "missed_attack_messages": 24,
+    "opportunity_detection_recall": 0.6666666666666666,
+    "protected_attack_messages": 15,
+    "protected_opportunity_fraction": 0.20833333333333334
+  },
+  "decision_availability": {
+    "qualified": 4,
+    "successful": 4,
+    "fraction": 1.0,
+    "categories": {
+      "already_terminal": 1,
+      "not_in_denominator": 15,
+      "successful_committed_revocation": 4
+    }
+  },
+  "extension_metrics": {
+    "coordinator_counts": {
+      "rsu-1": 5,
+      "rsu-2": 5,
+      "rsu-3": 6,
+      "rsu-4": 4
+    },
+    "validator_recheck_failures": 0,
+    "evidence_availability_enabled": false,
+    "evidence_announcement_messages": 0,
+    "evidence_receipt_messages": 0,
+    "evidence_announcement_batch_messages": 0,
+    "evidence_batch_receipt_messages": 0,
+    "evidence_retrieval_messages": 0,
+    "evidence_guard_checks": 0,
+    "evidence_guard_rejections": 0,
+    "writable_validator_replicas": 4,
+    "readable_rsu_replicas": 4,
+    "transport_audit": {
+      "temporal_inversions": 0,
+      "serialization_overlaps": 0,
+      "mean_queue_delay_ms": 0.1031788478771323,
+      "max_queue_delay_ms": 1.0559999999983916
+    },
+    "cache_transport_audit": {
+      "temporal_inversions": 0,
+      "serialization_overlaps": 0,
+      "mean_queue_delay_ms": 0.0,
+      "max_queue_delay_ms": 0.0
+    }
+  },
+  "host_timing": {
+    "utc_started": "2026-12-04T18:05:36.817342+00:00",
+    "utc_finished": "2026-12-04T18:05:37.376346+00:00",
+    "perf_counter_seconds": 0.4535558,
+    "monotonic_seconds": 0.469,
+    "utc_epoch_seconds": 0.4602883,
+    "architecture_perf_counter_seconds": 0.45285279999370687,
+    "clocks_agree": true
+  },
+  "parent_perf_counter_seconds": 7.3744237
+}

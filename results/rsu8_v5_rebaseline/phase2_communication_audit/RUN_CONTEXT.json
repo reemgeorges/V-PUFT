@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "trace_manifest_sha256": "700de8600f0d6ec1fd71513b802694c9cbea75a30fdc4ed04baa69f1c5430a81",
+  "archive_path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710001\\C8",
+  "trace_sha256": "41a52ce4acfa1180273da0bab4ac2982e05b64888c6d4acb82d20bd6c907f052",
+  "base_config_sha256": "49a056fa44d5771cd248ad04a8a8ac66143fa7a20cfc190c62a6a8795fb16640",
+  "selected_case_ids": [
+    "case-urban_roundabout-710001-veh_000-w0000",
+    "case-urban_roundabout-710001-veh_001-w0000",
+    "case-urban_roundabout-710001-veh_004-w0000",
+    "case-urban_roundabout-710001-veh_006-w0000",
+    "case-urban_roundabout-710001-veh_009-w0000",
+    "case-urban_roundabout-710001-veh_011-w0000",
+    "case-urban_roundabout-710001-veh_012-w0000",
+    "case-urban_roundabout-710001-veh_000-w0001"
+  ],
+  "case_count": 8,
+  "timeout_seconds_per_variant": 300,
+  "completed_variants": [
+    "v4_reference",
+    "v5_without_availability",
+    "v5_full_availability"
+  ]
+}
