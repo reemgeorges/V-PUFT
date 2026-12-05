@@ -1,5 +1,7 @@
 from dataclasses import asdict
+import json
 import sys
+from types import SimpleNamespace
 
 import pytest
 import time
@@ -11,6 +13,7 @@ from scripts.run_rsu8_v5_rebaseline import (
 from vpuft.architectures.distributed_extension import replica_membership
 from vpuft.config import load_config
 from scripts.run_rsu8_rebaseline import canonical_sha
+import scripts.run_rsu8_v5_rebaseline as runner
 
 
 def test_v5_baseline_preserves_dataset_b_decision_rules():
@@ -113,3 +116,122 @@ def test_parent_monotonic_timing_replaces_unreliable_worker_wall_value():
     assert metric["wall_seconds"] == manifest["wall_seconds"] == 35.5
     assert metric["worker_wall_seconds_diagnostic"] == 10978.719
     assert manifest["host_clocks_agree"]
+
+
+def _mocked_campaign(monkeypatch, tmp_path, *, free_memory_bytes=3 * 1024**3):
+    cells = [dict(variant_id="baseline", density=density, seed=710001,
+                  layout="C8", architecture="Distributed") for density in (20, 40, 60)]
+    archive = tmp_path / "trace_manifest.json"
+    archive.write_text(json.dumps({"traces": [
+        {"density": cell["density"], "seed": cell["seed"], "layouts": {"C6": {}, "C8": {}}}
+        for cell in cells
+    ]}), encoding="utf-8")
+    base = build_v5_baseline()
+    monkeypatch.setattr(runner, "build_v5_baseline", lambda **_kwargs: base)
+    monkeypatch.setattr(runner, "effective_variants", lambda _base: {"baseline": {"config": base}})
+    monkeypatch.setattr(runner, "stage_cells", lambda _stage: cells)
+    monkeypatch.setattr(runner, "_trace_archive_ok", lambda _record: True)
+    monkeypatch.setattr(runner, "tree_bytes", lambda _path: 0)
+    monkeypatch.setattr(runner.shutil, "disk_usage", lambda _path: SimpleNamespace(free=30_000_000_000))
+    memory = {"free": free_memory_bytes}
+    monkeypatch.setattr(runner, "available_physical_memory_bytes", lambda: memory["free"], raising=False)
+    calls = []
+
+    def fake_run(_function, *, kwargs, **_options):
+        cell = {key: kwargs[key] for key in ("variant_id", "density", "seed", "layout")}
+        cell["architecture"] = kwargs["architecture_name"]
+        calls.append(cell["density"])
+        metric = {**cell, "wall_seconds": 0.1}
+        decision = {**cell, "case_id": f"case-{cell['density']}"}
+        manifest = {**cell, "status": "completed", "wall_seconds": 0.1}
+        return ((metric, [decision], cell, [], [], manifest, []),
+                {"peak_working_set_bytes": 1000})
+
+    monkeypatch.setattr(runner, "run_with_timeout", fake_run)
+    return archive, tmp_path / "output", memory, calls
+
+
+def test_research_stage_requires_explicit_positive_batch_limit(tmp_path):
+    archive = tmp_path / "archive.json"
+    archive.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="max-cells"):
+        runner.run_stage("primary", archive, tmp_path / "out")
+    with pytest.raises(ValueError, match="max-cells"):
+        runner.run_stage("primary", archive, tmp_path / "out", max_cells=0)
+
+
+def test_batch_pause_resume_and_finish_preserve_completed_cells(monkeypatch, tmp_path):
+    archive, output, _memory, calls = _mocked_campaign(monkeypatch, tmp_path)
+    first = runner.run_stage("primary", archive, output, max_cells=2)
+    assert first["status"] == "paused"
+    assert first["completed_cells"] == 2
+    assert calls == [20, 40]
+    saved = runner.load_rows(output / "primary" / "RUN_MANIFEST.csv")
+    assert [int(row["density"]) for row in saved] == [20, 40]
+
+    second = runner.run_stage("primary", archive, output, max_cells=2, resume=True)
+    assert second["status"] == "stage_completed"
+    assert second["completed_cells"] == second["expected_cells"] == 3
+    assert calls == [20, 40, 60]
+    assert [int(row["density"]) for row in runner.load_rows(output / "primary" / "RUN_MANIFEST.csv")] == [20, 40, 60]
+
+
+def test_low_memory_pauses_without_losing_checkpoint(monkeypatch, tmp_path):
+    archive, output, memory, calls = _mocked_campaign(monkeypatch, tmp_path)
+    runner.run_stage("primary", archive, output, max_cells=1)
+    memory["free"] = 2 * 1024**3 - 1
+    blocked = runner.run_stage("primary", archive, output, max_cells=2, resume=True)
+    assert blocked["status"] == "paused"
+    assert "memory" in blocked["resource_blocker"].lower()
+    assert blocked["completed_cells"] == 1
+    assert calls == [20]
+    assert len(runner.load_rows(output / "primary" / "RUN_MANIFEST.csv")) == 1
+
+
+def test_resume_rejects_changed_trace_manifest(monkeypatch, tmp_path):
+    archive, output, _memory, calls = _mocked_campaign(monkeypatch, tmp_path)
+    runner.run_stage("primary", archive, output, max_cells=1)
+    archive.write_text(archive.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="archive_manifest_sha256"):
+        runner.run_stage("primary", archive, output, max_cells=1, resume=True)
+    assert calls == [20]
+
+
+@pytest.mark.parametrize("field", ["source_sha256", "effective_baseline_sha256"])
+def test_resume_rejects_changed_source_or_config_hash(monkeypatch, tmp_path, field):
+    archive, output, _memory, calls = _mocked_campaign(monkeypatch, tmp_path)
+    runner.run_stage("primary", archive, output, max_cells=1)
+    context_path = output / "primary" / "RUN_CONTEXT.json"
+    saved = json.loads(context_path.read_text(encoding="utf-8"))
+    saved[field] = "changed"
+    context_path.write_text(json.dumps(saved), encoding="utf-8")
+    with pytest.raises(RuntimeError, match=field):
+        runner.run_stage("primary", archive, output, max_cells=1, resume=True)
+    assert calls == [20]
+
+
+def test_cli_requires_positive_batch_limit_and_passes_resume(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(runner, "run_stage", lambda *args, **kwargs: calls.append(kwargs) or {"status": "paused"})
+    monkeypatch.setattr(sys, "argv", ["runner", "--stage", "primary", "--archive-manifest", "archive.json"])
+    with pytest.raises(SystemExit) as missing:
+        runner.main()
+    assert missing.value.code == 2
+    monkeypatch.setattr(sys, "argv", ["runner", "--stage", "primary", "--archive-manifest", "archive.json",
+                                          "--max-cells", "0"])
+    with pytest.raises(SystemExit) as invalid:
+        runner.main()
+    assert invalid.value.code == 2
+    monkeypatch.setattr(sys, "argv", ["runner", "--stage", "primary", "--archive-manifest", "archive.json",
+                                          "--max-cells", "10", "--resume"])
+    runner.main()
+    assert calls == [{"profile": runner.PRIMARY_PROFILE, "resume": True, "max_cells": 10}]
+    assert '"status": "paused"' in capsys.readouterr().out
+
+
+def test_physical_memory_gate_uses_inclusive_two_gib_threshold(monkeypatch):
+    monkeypatch.setattr(runner, "available_physical_memory_bytes", lambda: 2 * 1024**3)
+    assert runner.enforce_physical_memory_budget() == 2 * 1024**3
+    monkeypatch.setattr(runner, "available_physical_memory_bytes", lambda: 2 * 1024**3 - 1)
+    with pytest.raises(runner.InsufficientPhysicalMemory, match="physical memory blocker"):
+        runner.enforce_physical_memory_budget()

@@ -49,6 +49,11 @@ MAX_ACTIVE_SECONDS = 6 * 60 * 60
 MAX_CELL_SECONDS = 15 * 60
 MAX_OUTPUT_BYTES = 10_000_000_000
 MIN_FREE_BYTES = 20_000_000_000
+MIN_AVAILABLE_PHYSICAL_MEMORY_BYTES = 2 * 1024**3
+
+
+class InsufficientPhysicalMemory(RuntimeError):
+    """A cell was not started because the host RAM gate failed."""
 
 
 def build_v5_baseline(*, profile: str = PRIMARY_PROFILE):
@@ -119,6 +124,35 @@ def enforce_resource_budget(*, active_seconds: float, output_bytes: int, free_by
         raise RuntimeError("V5 10 GB output cap reached")
     if free_bytes < MIN_FREE_BYTES:
         raise RuntimeError("V5 20 GB free-space reserve reached")
+
+
+def available_physical_memory_bytes() -> int | None:
+    """Return currently available physical RAM on Windows; other hosts skip this gate."""
+    if sys.platform != "win32":
+        return None
+
+    class MemoryStatus(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+    status = MemoryStatus()
+    status.dwLength = ctypes.sizeof(status)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        raise OSError("GlobalMemoryStatusEx failed")
+    return int(status.ullAvailPhys)
+
+
+def enforce_physical_memory_budget() -> int | None:
+    available = available_physical_memory_bytes()
+    if available is not None and available < MIN_AVAILABLE_PHYSICAL_MEMORY_BYTES:
+        raise InsufficientPhysicalMemory(
+            f"V5 physical memory blocker: {available} bytes available; "
+            f"requires {MIN_AVAILABLE_PHYSICAL_MEMORY_BYTES} bytes before each cell"
+        )
+    return available
 
 
 def _call_in_child(connection, function, args, kwargs) -> None:
@@ -226,7 +260,12 @@ def reconcile_cell_timing(metric: dict, manifest: dict, *, monotonic_seconds: fl
 
 
 def run_stage(stage: str, archive_manifest: Path, output_root: Path, *,
-              profile: str = PRIMARY_PROFILE, resume: bool = False) -> dict:
+              profile: str = PRIMARY_PROFILE, resume: bool = False,
+              max_cells: int | None = None) -> dict:
+    if max_cells is not None and max_cells <= 0:
+        raise ValueError("--max-cells must be a positive integer")
+    if stage in {"primary", "sensitivity", "ablation"} and max_cells is None:
+        raise ValueError(f"--max-cells is required for the {stage} stage")
     if not archive_manifest.is_file():
         raise FileNotFoundError(archive_manifest)
     output = output_root / stage
@@ -271,6 +310,7 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *,
         "fault_budget": 1,
         "quorum": 4,
         "expected_cells": len(cells),
+        "batch_limit": max_cells,
         "cpu_policy": "diagnostic_only",
         "caps": {"active_wall_seconds": MAX_ACTIVE_SECONDS, "cell_seconds": MAX_CELL_SECONDS,
                  "output_bytes": MAX_OUTPUT_BYTES, "minimum_free_bytes": MIN_FREE_BYTES},
@@ -302,15 +342,18 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *,
         prior_active = 0.0
     stage_started = time.monotonic()
     context["completed_cells"] = len(tables["RUN_MANIFEST"])
+    context["executed_this_invocation"] = 0
+    context["remaining_cells"] = len(pending)
     context["active_wall_seconds"] = prior_active
     atomic_json(output / "RUN_CONTEXT.json", context)
     try:
-        for cell in pending:
+        for cell in pending[:max_cells] if max_cells is not None else pending:
             enforce_resource_budget(
                 active_seconds=prior_active + time.monotonic() - stage_started,
                 output_bytes=tree_bytes(output),
                 free_bytes=shutil.disk_usage(output.resolve().anchor).free,
             )
+            enforce_physical_memory_budget()
             key = int(cell["density"]), int(cell["seed"])
             cell_monotonic_start = time.monotonic_ns()
             cell_perf_start = time.perf_counter_ns()
@@ -347,6 +390,8 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *,
             for name, rows in tables.items():
                 save_rows(output / f"{name}.csv", rows)
             context["completed_cells"] = len(tables["RUN_MANIFEST"])
+            context["executed_this_invocation"] += 1
+            context["remaining_cells"] = len(cells) - context["completed_cells"]
             context["active_wall_seconds"] = prior_active + time.monotonic() - stage_started
             atomic_json(output / "RUN_CONTEXT.json", context)
             enforce_resource_budget(
@@ -354,12 +399,17 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *,
                 output_bytes=tree_bytes(output),
                 free_bytes=shutil.disk_usage(output.resolve().anchor).free,
             )
+    except InsufficientPhysicalMemory as exc:
+        context.update(status="paused", resource_blocker=str(exc),
+                       active_wall_seconds=prior_active + time.monotonic() - stage_started)
+        atomic_json(output / "RUN_CONTEXT.json", context)
+        return context
     except Exception as exc:
         context.update(status="failed", failure=repr(exc),
                        active_wall_seconds=prior_active + time.monotonic() - stage_started)
         atomic_json(output / "RUN_CONTEXT.json", context)
         raise
-    context["status"] = "stage_completed"
+    context["status"] = "stage_completed" if context["completed_cells"] == len(cells) else "paused"
     context["active_wall_seconds"] = prior_active + time.monotonic() - stage_started
     atomic_json(output / "RUN_CONTEXT.json", context)
     return context
@@ -371,11 +421,17 @@ def main() -> None:
     parser.add_argument("--archive-manifest", required=True, type=Path)
     parser.add_argument("--profile", choices=(PRIMARY_PROFILE, SIGNED_PROFILE), default=PRIMARY_PROFILE)
     parser.add_argument("--output-root", type=Path)
+    parser.add_argument("--max-cells", type=int)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if args.max_cells is not None and args.max_cells <= 0:
+        parser.error("--max-cells must be positive")
+    if args.stage in {"primary", "sensitivity", "ablation"} and args.max_cells is None:
+        parser.error(f"--max-cells is required for the {args.stage} stage")
     output_root = args.output_root or OUTPUT_ROOT / args.profile
     print(json.dumps(run_stage(args.stage, args.archive_manifest, output_root,
-                               profile=args.profile, resume=args.resume), indent=2))
+                               profile=args.profile, resume=args.resume,
+                               max_cells=args.max_cells), indent=2))
 
 
 if __name__ == "__main__":
