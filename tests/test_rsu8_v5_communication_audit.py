@@ -32,7 +32,7 @@ def test_message_audit_counts_attempts_bytes_and_retries_without_double_counting
 
 
 def test_v4_and_v5_variants_keep_distinct_membership_and_security_profiles():
-    base = build_v5_baseline()
+    base = build_v5_baseline(profile="signed_evidence_availability")
     v4 = build_variant_config(base, "v4_reference")
     v5_simple = build_variant_config(base, "v5_without_availability")
     v5_full = build_variant_config(base, "v5_full_availability")
@@ -46,6 +46,14 @@ def test_v4_and_v5_variants_keep_distinct_membership_and_security_profiles():
     assert v5_simple.weights == v5_full.weights == v4.weights
     assert v5_simple.policies == v5_full.policies == v4.policies
     assert v5_simple.detector == v5_full.detector == v4.detector
+
+
+def test_primary_original_evidence_variant_keeps_historical_handling():
+    signed = build_v5_baseline(profile="signed_evidence_availability")
+    primary = build_variant_config(signed, "v5_primary_original_evidence")
+    assert primary == build_v5_baseline()
+    assert not primary.distributed_extension.evidence_availability_enabled
+    assert primary.pbft.resolved_quorum == 4
 
 
 def test_bounded_case_selection_is_deterministic_and_contains_both_truth_classes():

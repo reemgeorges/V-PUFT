@@ -1,4 +1,5 @@
 from dataclasses import asdict
+import sys
 
 import pytest
 import time
@@ -9,6 +10,7 @@ from scripts.run_rsu8_v5_rebaseline import (
 )
 from vpuft.architectures.distributed_extension import replica_membership
 from vpuft.config import load_config
+from scripts.run_rsu8_rebaseline import canonical_sha
 
 
 def test_v5_baseline_preserves_dataset_b_decision_rules():
@@ -24,6 +26,25 @@ def test_v5_baseline_preserves_dataset_b_decision_rules():
     assert config.distributed_extension.sensing_only_rsu_ids == ("rsu-6", "rsu-7", "rsu-8")
     assert replica_membership(config.pbft.validators, config.simulation.rsu_count,
                               config.distributed_extension.sensing_only_rsu_ids) == config.pbft.validators
+    assert not config.distributed_extension.evidence_availability_enabled
+    assert config.distributed_extension.coordinator_strategy == historical.distributed_extension.coordinator_strategy
+    extension_changes = {key for key, value in asdict(config.distributed_extension).items()
+                         if value != asdict(historical.distributed_extension)[key]}
+    assert extension_changes == {"coordinator_pool", "membership_epoch", "sensing_only_rsu_ids"}
+
+
+def test_signed_availability_is_an_explicit_separate_v5_profile():
+    primary = build_v5_baseline()
+    signed = build_v5_baseline(profile="signed_evidence_availability")
+    assert signed.distributed_extension.evidence_availability_enabled
+    assert signed.pbft == primary.pbft
+    assert signed.weights == primary.weights
+    assert signed.policies == primary.policies
+    assert signed.detector == primary.detector
+    assert canonical_sha(asdict(signed)) == "49a056fa44d5771cd248ad04a8a8ac66143fa7a20cfc190c62a6a8795fb16640"
+    assert canonical_sha(asdict(primary)) == "acf172de3e4e8ccf2f01581c79dc7dd4c202c70e1915d7e8e34d7541216da759"
+    with pytest.raises(ValueError, match="profile"):
+        build_v5_baseline(profile="unknown")
 
 
 def test_v5_stages_are_distinct_and_bounded():
@@ -73,6 +94,13 @@ def test_full_stage_resource_budget_stops_before_excess_work():
 
 def test_parent_enforces_single_cell_timeout():
     assert run_with_timeout(pow, args=(2, 3), timeout_seconds=10) == 8
+    value, usage = run_with_timeout(pow, args=(2, 3), timeout_seconds=10,
+                                    include_resource_usage=True)
+    assert value == 8
+    if sys.platform == "win32":
+        assert usage["peak_working_set_bytes"] > 0
+    else:
+        assert usage["peak_working_set_bytes"] is None
     with pytest.raises(TimeoutError, match="cell timeout"):
         run_with_timeout(time.sleep, args=(2,), timeout_seconds=0.1)
 

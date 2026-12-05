@@ -1,0 +1,53 @@
+{
+  "case_count": 121,
+  "input_sha256": {
+    "results\\rsu8_v5_rebaseline\\phase3_primary_final_validation\\smoke\\CASE_DECISIONS.csv": "be1295854f997974c00cad789ca14b4729f596c70557617580c09274e81cac90",
+    "results\\rsu8_v5_rebaseline\\smoke\\CASE_DECISIONS.csv": "7976ba0b9b81e63393494ddbf53f5474e04ef7bfb9809757e2a71fe850ba312c",
+    "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10-rsu8-dual-architecture-2026-11-20\\results\\rsu8_rebaseline\\CASE_DECISIONS.csv": "8f8eced5052a976e2391f347603039b9a01a1587840001dd2181be60ba266b54",
+    "results\\rsu8_v5_rebaseline\\phase3_primary_protocol_audit_121\\v5_primary_original_evidence.json": "9f5dca6fea3b810cdc3220b25e5ae767a7eb62dbb999c1c569bb70b8729fd5d9"
+  },
+  "primary_false_positive_case_ids": [],
+  "primary_vs_c100": {
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "identity_or_truth_differences": [],
+    "classification_differences": [],
+    "state_or_reason_differences": [
+      "case-urban_roundabout-710001-veh_000-w0000",
+      "case-urban_roundabout-710001-veh_003-w0001",
+      "case-urban_roundabout-710001-veh_006-w0001",
+      "case-urban_roundabout-710001-veh_010-w0001",
+      "case-urban_roundabout-710001-veh_013-w0002",
+      "case-urban_roundabout-710001-veh_016-w0002",
+      "case-urban_roundabout-710001-veh_019-w0002"
+    ]
+  },
+  "primary_vs_signed_extension": {
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "identity_or_truth_differences": [],
+    "classification_differences": [],
+    "state_or_reason_differences": []
+  },
+  "primary_vs_v4_reference": {
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "identity_or_truth_differences": [],
+    "classification_differences": [],
+    "state_or_reason_differences": []
+  },
+  "committed_consensus_count": 7,
+  "pbft_membership_audit": {
+    "validators": [
+      "rsu-1",
+      "rsu-2",
+      "rsu-3",
+      "rsu-4",
+      "rsu-5"
+    ],
+    "resolved_quorum": 4,
+    "checked_messages": 313,
+    "checked_outcomes": 7,
+    "all_membership_and_quorum_checks_passed": true
+  }
+}

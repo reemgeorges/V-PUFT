@@ -7,10 +7,13 @@ completed V4 campaign's inputs or outputs.
 from __future__ import annotations
 
 import argparse
+import ctypes
 import json
 import multiprocessing
+import queue
 import shutil
 import sys
+import threading
 import time
 import traceback
 from dataclasses import asdict, replace
@@ -37,6 +40,8 @@ from scripts.run_rsu8_rebaseline import (
 
 HISTORICAL_CONFIG = ROOT / "results/urban_roundabout_campaign_corrected_final/effective_config.json"
 OUTPUT_ROOT = ROOT / "results/rsu8_v5_rebaseline"
+PRIMARY_PROFILE = "primary_original_evidence"
+SIGNED_PROFILE = "signed_evidence_availability"
 VALIDATORS = ("rsu-1", "rsu-2", "rsu-3", "rsu-4", "rsu-5")
 SENSING_ONLY = ("rsu-6", "rsu-7", "rsu-8")
 EPOCH = "rsu8-v5-primary-fixed-epoch-v1"
@@ -46,7 +51,9 @@ MAX_OUTPUT_BYTES = 10_000_000_000
 MIN_FREE_BYTES = 20_000_000_000
 
 
-def build_v5_baseline():
+def build_v5_baseline(*, profile: str = PRIMARY_PROFILE):
+    if profile not in {PRIMARY_PROFILE, SIGNED_PROFILE}:
+        raise ValueError(f"Unknown V5 profile: {profile}")
     base = load_config(HISTORICAL_CONFIG)
     config = replace(
         base,
@@ -54,11 +61,12 @@ def build_v5_baseline():
                      quorum_size=4, membership_epoch=EPOCH),
         distributed_extension=replace(
             base.distributed_extension,
-            coordinator_strategy="canonical_case_epoch_hash",
+            coordinator_strategy=(base.distributed_extension.coordinator_strategy
+                                  if profile == PRIMARY_PROFILE else "canonical_case_epoch_hash"),
             coordinator_pool=VALIDATORS,
             membership_epoch=EPOCH,
             sensing_only_rsu_ids=SENSING_ONLY,
-            evidence_availability_enabled=True,
+            evidence_availability_enabled=(profile == SIGNED_PROFILE),
             simulator_finalization_guard_enabled=False,
         ),
         simulation=replace(base.simulation, rsu_count=8),
@@ -115,15 +123,47 @@ def enforce_resource_budget(*, active_seconds: float, output_bytes: int, free_by
 
 def _call_in_child(connection, function, args, kwargs) -> None:
     try:
-        connection.send(("ok", function(*args, **kwargs)))
+        value = function(*args, **kwargs)
+        connection.send(("ok", value))
+        # The large result can raise the child's peak during serialization.
+        connection.send(("usage", {"peak_working_set_bytes": _peak_working_set_bytes()}))
     except BaseException:
-        connection.send(("error", traceback.format_exc()))
+        try:
+            connection.send(("error", traceback.format_exc()))
+        except (BrokenPipeError, OSError):
+            pass
     finally:
         connection.close()
 
 
-def run_with_timeout(function, *, args=(), kwargs=None, timeout_seconds: float):
-    """Run one cell in a killable child; never wait indefinitely inside a cell."""
+def _peak_working_set_bytes() -> int | None:
+    """OS-reported peak physical working set of the current Windows process."""
+    if sys.platform != "win32":
+        return None
+
+    class ProcessMemoryCounters(ctypes.Structure):
+        _fields_ = [("cb", ctypes.c_ulong), ("PageFaultCount", ctypes.c_ulong),
+                    ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                    ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                    ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+    counters = ProcessMemoryCounters()
+    counters.cb = ctypes.sizeof(counters)
+    kernel = ctypes.windll.kernel32
+    kernel.GetCurrentProcess.restype = ctypes.c_void_p
+    psapi = ctypes.windll.psapi
+    psapi.GetProcessMemoryInfo.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong]
+    if not psapi.GetProcessMemoryInfo(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        raise OSError("GetProcessMemoryInfo failed")
+    return int(counters.PeakWorkingSetSize)
+
+
+def run_with_timeout(function, *, args=(), kwargs=None, timeout_seconds: float,
+                     include_resource_usage: bool = False):
+    """Bound computation and result transfer by one parent-observed deadline."""
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
     context = multiprocessing.get_context("spawn")
@@ -131,22 +171,40 @@ def run_with_timeout(function, *, args=(), kwargs=None, timeout_seconds: float):
     process = context.Process(target=_call_in_child, args=(child, function, args, kwargs or {}))
     process.start()
     child.close()
+    response_queue = queue.Queue(maxsize=1)
+
+    def receive_result() -> None:
+        try:
+            status, value = parent.recv()
+            if status == "ok":
+                usage_status, usage = parent.recv()
+                if usage_status != "usage":
+                    raise RuntimeError("V5 child did not return resource usage")
+                response_queue.put((status, value, usage))
+            else:
+                response_queue.put((status, value, {}))
+        except (EOFError, OSError, RuntimeError) as exc:
+            response_queue.put(("error", f"V5 child result transfer failed: {exc}", {}))
+
+    threading.Thread(target=receive_result, daemon=True).start()
     try:
-        if not parent.poll(timeout_seconds):
+        try:
+            status, value, usage = response_queue.get(timeout=timeout_seconds)
+        except queue.Empty:
             process.terminate()
             process.join(5)
             if process.is_alive():
                 process.kill()
                 process.join(5)
             raise TimeoutError(f"V5 cell timeout after {timeout_seconds} seconds")
-        try:
-            status, value = parent.recv()
-        except EOFError as exc:
-            raise RuntimeError(f"V5 cell exited without a result: exit={process.exitcode}") from exc
         process.join(5)
+        if process.is_alive():
+            process.terminate()
+            process.join(5)
+            raise RuntimeError("V5 child did not exit after returning its result")
         if status != "ok":
             raise RuntimeError(f"V5 cell failed in child:\n{value}")
-        return value
+        return (value, usage) if include_resource_usage else value
     finally:
         parent.close()
 
@@ -167,7 +225,8 @@ def reconcile_cell_timing(metric: dict, manifest: dict, *, monotonic_seconds: fl
     return metric, manifest
 
 
-def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: bool = False) -> dict:
+def run_stage(stage: str, archive_manifest: Path, output_root: Path, *,
+              profile: str = PRIMARY_PROFILE, resume: bool = False) -> dict:
     if not archive_manifest.is_file():
         raise FileNotFoundError(archive_manifest)
     output = output_root / stage
@@ -175,7 +234,7 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
         raise FileExistsError(f"Refusing to overwrite existing V5 output: {output}")
     if resume and not output.is_dir():
         raise FileNotFoundError(f"No V5 stage to resume: {output}")
-    base = build_v5_baseline()
+    base = build_v5_baseline(profile=profile)
     variants = effective_variants(base)
     trace_manifest = json.loads(archive_manifest.read_text(encoding="utf-8"))
     trace_index = {(int(row["density"]), int(row["seed"])): row
@@ -191,7 +250,8 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
     if not resume:
         output.mkdir(parents=True)
     context = {
-        "design": "Scenario5_RSU8_V5_primary_v1",
+        "design": "Scenario5_RSU8_V5_profiled_v1",
+        "security_profile": profile,
         "stage": stage,
         "archive_manifest": str(archive_manifest.resolve()),
         "archive_manifest_sha256": sha(archive_manifest),
@@ -223,7 +283,7 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
     )
     if resume:
         saved = json.loads((output / "RUN_CONTEXT.json").read_text(encoding="utf-8"))
-        for field in ("design", "stage", "archive_manifest_sha256", "historical_config_sha256",
+        for field in ("design", "security_profile", "stage", "archive_manifest_sha256", "historical_config_sha256",
                       "effective_baseline_sha256", "source_sha256", "validators",
                       "sensing_only", "quorum", "expected_cells"):
             if saved.get(field) != context[field]:
@@ -254,7 +314,7 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
             key = int(cell["density"]), int(cell["seed"])
             cell_monotonic_start = time.monotonic_ns()
             cell_perf_start = time.perf_counter_ns()
-            values = run_with_timeout(
+            values, usage = run_with_timeout(
                 execute_architecture_cell,
                 kwargs=dict(
                     base=base,
@@ -267,8 +327,11 @@ def run_stage(stage: str, archive_manifest: Path, output_root: Path, *, resume: 
                     expected_rsu_count=8,
                 ),
                 timeout_seconds=MAX_CELL_SECONDS,
+                include_resource_usage=True,
             )
             metric, decisions, opportunity, availability, common, manifest, evidence = values
+            metric.update(usage)
+            manifest.update(usage)
             reconcile_cell_timing(
                 metric, manifest,
                 monotonic_seconds=(time.monotonic_ns() - cell_monotonic_start) / 1e9,
@@ -306,11 +369,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Replay frozen C6/C8 sensing traces under V5")
     parser.add_argument("--stage", required=True, choices=("smoke", "primary", "sensitivity", "ablation"))
     parser.add_argument("--archive-manifest", required=True, type=Path)
-    parser.add_argument("--output-root", type=Path, default=OUTPUT_ROOT)
+    parser.add_argument("--profile", choices=(PRIMARY_PROFILE, SIGNED_PROFILE), default=PRIMARY_PROFILE)
+    parser.add_argument("--output-root", type=Path)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run_stage(args.stage, args.archive_manifest, args.output_root,
-                               resume=args.resume), indent=2))
+    output_root = args.output_root or OUTPUT_ROOT / args.profile
+    print(json.dumps(run_stage(args.stage, args.archive_manifest, output_root,
+                               profile=args.profile, resume=args.resume), indent=2))
 
 
 if __name__ == "__main__":

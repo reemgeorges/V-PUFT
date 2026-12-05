@@ -1,0 +1,45 @@
+{
+  "design": "Scenario5_RSU8_V5_profiled_v1",
+  "security_profile": "primary_original_evidence",
+  "stage": "smoke",
+  "archive_manifest": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10-rsu8-dual-architecture-2026-11-20\\results\\rsu8_rebaseline\\TRACE_MANIFEST.json",
+  "archive_manifest_sha256": "700de8600f0d6ec1fd71513b802694c9cbea75a30fdc4ed04baa69f1c5430a81",
+  "historical_config_sha256": "2969b2f8ddfb13bfffe20cf203bfddf251d62a761dc577e9d88d0e07f750cead",
+  "effective_baseline_sha256": "acf172de3e4e8ccf2f01581c79dc7dd4c202c70e1915d7e8e34d7541216da759",
+  "source_sha256": {
+    "scripts/run_rsu8_v5_rebaseline.py": "c757f9d8af0d768bf316cd62b1500ef9d66b297831f72ff7925f5632a235b4a5",
+    "scripts/run_rsu8_rebaseline.py": "c56ab3b0e38ce67d425d73bb9cceb6d37e17d7bd79b568997dcab03feb695283",
+    "scripts/rsu8_rebaseline_harness.py": "6e1037a3ecd63714905b6daac105cf511d5cfa522e6ddfd6fdb853dd4bb45163",
+    "src/vpuft/architectures/distributed_extension.py": "694b0a6565dacf8601b4669ac864ea659562ad12e807d6a01b884f7355a303a0",
+    "src/vpuft/config.py": "aa561e91867a8e8e5b112bba0ddea30377e34c4c156960ef5c0792f04fce2d9c",
+    "src/vpuft/consensus.py": "5d798d9f618bfa9c0af482ebd9f68cad60019b70d8fe92ad552e0cb2e892e8a8",
+    "src/vpuft/evidence_announcement.py": "2588af8475536264b6e5ee2ba952523e5bb58c6618ba4c4f0a4ac8b43a2b888f",
+    "src/vpuft/qualification.py": "5c5f0a1a7052f84051bc67a86bd86d0dbd6c12ab18ff86d8688e3c59ed2c9c9c",
+    "src/vpuft/sumo/runner.py": "d71bc6f31beff736ba79396025b64993e935384bc265e96f127d80023714d75c"
+  },
+  "validators": [
+    "rsu-1",
+    "rsu-2",
+    "rsu-3",
+    "rsu-4",
+    "rsu-5"
+  ],
+  "sensing_only": [
+    "rsu-6",
+    "rsu-7",
+    "rsu-8"
+  ],
+  "fault_budget": 1,
+  "quorum": 4,
+  "expected_cells": 2,
+  "cpu_policy": "diagnostic_only",
+  "caps": {
+    "active_wall_seconds": 21600,
+    "cell_seconds": 900,
+    "output_bytes": 10000000000,
+    "minimum_free_bytes": 20000000000
+  },
+  "status": "stage_completed",
+  "completed_cells": 2,
+  "active_wall_seconds": 36.01499999999942
+}

@@ -34,7 +34,8 @@ from vpuft.crypto import KeyRegistry
 from vpuft.metrics import decision_metrics
 from vpuft.trace import build_trace_bundle
 
-VARIANTS = ("v4_reference", "v5_without_availability", "v5_full_availability")
+PHASE2_VARIANTS = ("v4_reference", "v5_without_availability", "v5_full_availability")
+VARIANTS = (*PHASE2_VARIANTS, "v5_primary_original_evidence")
 DEFAULT_OUTPUT = ROOT / "results/rsu8_v5_rebaseline/phase2_communication_audit"
 DEFAULT_CASES = 8
 DEFAULT_TIMEOUT_SECONDS = 300
@@ -43,6 +44,8 @@ DEFAULT_TIMEOUT_SECONDS = 300
 def build_variant_config(base, variant: str):
     if variant not in VARIANTS:
         raise ValueError(f"Unknown communication audit variant: {variant}")
+    if variant == "v5_primary_original_evidence":
+        return build_v5_baseline()
     if variant == "v4_reference":
         validators = ("rsu-1", "rsu-2", "rsu-3", "rsu-4")
         sensing_only = ("rsu-5", "rsu-6", "rsu-7", "rsu-8")
@@ -123,7 +126,8 @@ def load_selected(manifest_path: Path, count: int):
     if len(match) != 1 or not _trace_archive_ok(match[0]["layouts"]["C8"]):
         raise RuntimeError("Frozen density-20 C8 trace archive failed verification")
     directory = Path(match[0]["layouts"]["C8"]["path"])
-    base = build_v5_baseline()
+    # Phase 2's archived contrasts used the signed-profile coordinator policy.
+    base = build_v5_baseline(profile="signed_evidence_availability")
     events = _read_archived_events(directory)
     bundle = build_trace_bundle(events, KeyRegistry(base.security.deterministic_master_seed),
                                 window_seconds=base.detector.case_window_seconds)
@@ -192,6 +196,19 @@ def run_worker(manifest_path: Path, variant: str, count: int) -> dict:
                     for category in availability)
     successful = availability.count("successful_committed_revocation")
     fixed = _fixed_opportunities(directory, bundle, cases, result, 710001)
+    pbft_types = {"PRE_PREPARE", "PREPARE", "COMMIT"}
+    pbft_messages = [message for message in result.messages if message.message_type in pbft_types]
+    members = set(config.pbft.validators)
+    if any(message.sender not in members or message.receiver not in members for message in pbft_messages):
+        raise RuntimeError("PBFT traffic included a non-validator")
+    if any(outcome.leader not in members or (outcome.committed and
+           (outcome.prepare_votes < config.pbft.resolved_quorum or
+            outcome.commit_votes < config.pbft.resolved_quorum)) for outcome in result.consensus):
+        raise RuntimeError("Consensus outcome violated validator membership or quorum")
+    committed_decisions = {decision.case_id for decision in result.decisions if decision.committed}
+    committed_outcomes = {outcome.case_id for outcome in result.consensus if outcome.committed}
+    if committed_decisions != committed_outcomes:
+        raise RuntimeError("Committed decisions and quorum outcomes differ")
     return {
         "variant": variant,
         "security_profile": "signed_evidence_availability" if config.distributed_extension.evidence_availability_enabled
@@ -202,15 +219,23 @@ def run_worker(manifest_path: Path, variant: str, count: int) -> dict:
         "original_evidence_items": item_count,
         "message_audit": audit_messages(result.messages, original_evidence_items=item_count, case_count=len(cases)),
         "metrics": {key: metrics[key] for key in (
-            "TP", "FP", "TN", "FN", "malicious_revocation_recall", "latency_p95_ms",
+            "TP", "FP", "TN", "FN", "trust_precision", "malicious_revocation_recall",
+            "false_revocation_rate", "trust_f1", "mcc", "consensus_latency_p95_ms", "latency_p95_ms",
             "ledger_consistency_delay_p95_ms", "packet_delivery_ratio", "ledger_blocks",
             "ledger_consistent", "consensus_liveness_failures", "safety_violations",
         )},
+        "pbft_membership_audit": {"validators": list(config.pbft.validators),
+                                  "resolved_quorum": config.pbft.resolved_quorum,
+                                  "checked_messages": len(pbft_messages),
+                                  "checked_outcomes": len(result.consensus),
+                                  "all_membership_and_quorum_checks_passed": True},
         "fixed_opportunities": fixed,
         "decision_availability": {"qualified": qualified, "successful": successful,
                                   "fraction": successful / qualified if qualified else None,
                                   "categories": dict(sorted((x, availability.count(x)) for x in set(availability)))},
-        "decisions": [{"case_id": decision.case_id, "committed": bool(decision.committed),
+        "decisions": [{"case_id": decision.case_id, "vehicle_id": decision.vehicle_id,
+                       "ground_truth_malicious": truth[decision.case_id],
+                       "committed": bool(decision.committed),
                        "new_state": decision.new_state.value, "reason": decision.reason}
                       for decision in result.decisions],
         "consensus": [{"case_id": outcome.case_id, "committed": bool(outcome.committed),
@@ -228,7 +253,8 @@ def run_worker(manifest_path: Path, variant: str, count: int) -> dict:
     }
 
 
-def run_parent(manifest_path: Path, output: Path, *, count: int, timeout: int) -> dict:
+def run_parent(manifest_path: Path, output: Path, *, count: int, timeout: int,
+               variants=PHASE2_VARIANTS) -> dict:
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite audit output: {output}")
     base, directory, _bundle, cases = load_selected(manifest_path, count)
@@ -241,11 +267,11 @@ def run_parent(manifest_path: Path, output: Path, *, count: int, timeout: int) -
                "base_config_sha256": canonical_sha(asdict(base)),
                "selected_case_ids": [case.case_id for case in cases],
                "case_count": count, "timeout_seconds_per_variant": timeout,
-               "completed_variants": []}
+               "requested_variants": list(variants), "completed_variants": []}
     atomic_json(output / "RUN_CONTEXT.json", context)
     variant_records = {}
     try:
-        for variant in VARIANTS:
+        for variant in variants:
             started = time.perf_counter_ns()
             command = [sys.executable, "-m", "scripts.audit_rsu8_v5_communication", "--worker",
                        "--trace-manifest", str(manifest_path), "--variant", variant,
@@ -260,16 +286,17 @@ def run_parent(manifest_path: Path, output: Path, *, count: int, timeout: int) -
             variant_records[variant] = record
             context["completed_variants"].append(variant)
             atomic_json(output / "RUN_CONTEXT.json", context)
-        atomic_json(output / "DECISION_COMPARISON.json", {
-            "v4_vs_v5_without_availability": decision_differences(
-                variant_records["v4_reference"]["decisions"],
-                variant_records["v5_without_availability"]["decisions"],
-            ),
-            "v5_without_vs_full_availability": decision_differences(
-                variant_records["v5_without_availability"]["decisions"],
-                variant_records["v5_full_availability"]["decisions"],
-            ),
-        })
+        if set(PHASE2_VARIANTS) <= set(variants):
+            atomic_json(output / "DECISION_COMPARISON.json", {
+                "v4_vs_v5_without_availability": decision_differences(
+                    variant_records["v4_reference"]["decisions"],
+                    variant_records["v5_without_availability"]["decisions"],
+                ),
+                "v5_without_vs_full_availability": decision_differences(
+                    variant_records["v5_without_availability"]["decisions"],
+                    variant_records["v5_full_availability"]["decisions"],
+                ),
+            })
     except Exception as exc:
         context.update(status="failed", failure=repr(exc))
         atomic_json(output / "RUN_CONTEXT.json", context)
@@ -285,6 +312,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--cases", type=int, default=DEFAULT_CASES)
     parser.add_argument("--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS)
+    parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=PHASE2_VARIANTS)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--variant", choices=VARIANTS, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -296,7 +324,7 @@ def main() -> None:
         print(json.dumps(run_worker(args.trace_manifest, args.variant, args.cases), allow_nan=False))
     else:
         print(json.dumps(run_parent(args.trace_manifest, args.output, count=args.cases,
-                                    timeout=args.timeout_seconds), indent=2))
+                                    timeout=args.timeout_seconds, variants=args.variants), indent=2))
 
 
 if __name__ == "__main__":

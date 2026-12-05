@@ -1,0 +1,1294 @@
+{
+  "variant": "v5_primary_original_evidence",
+  "security_profile": "no_evidence_availability_reconciliation",
+  "config_sha256": "acf172de3e4e8ccf2f01581c79dc7dd4c202c70e1915d7e8e34d7541216da759",
+  "case_ids": [
+    "case-urban_roundabout-710001-veh_000-w0000",
+    "case-urban_roundabout-710001-veh_001-w0000",
+    "case-urban_roundabout-710001-veh_004-w0000",
+    "case-urban_roundabout-710001-veh_006-w0000",
+    "case-urban_roundabout-710001-veh_009-w0000",
+    "case-urban_roundabout-710001-veh_011-w0000",
+    "case-urban_roundabout-710001-veh_012-w0000",
+    "case-urban_roundabout-710001-veh_000-w0001",
+    "case-urban_roundabout-710001-veh_001-w0001",
+    "case-urban_roundabout-710001-veh_002-w0001",
+    "case-urban_roundabout-710001-veh_003-w0001",
+    "case-urban_roundabout-710001-veh_004-w0001",
+    "case-urban_roundabout-710001-veh_005-w0001",
+    "case-urban_roundabout-710001-veh_006-w0001",
+    "case-urban_roundabout-710001-veh_007-w0001",
+    "case-urban_roundabout-710001-veh_008-w0001",
+    "case-urban_roundabout-710001-veh_009-w0001",
+    "case-urban_roundabout-710001-veh_010-w0001",
+    "case-urban_roundabout-710001-veh_011-w0001",
+    "case-urban_roundabout-710001-veh_012-w0001",
+    "case-urban_roundabout-710001-veh_013-w0001",
+    "case-urban_roundabout-710001-veh_014-w0001",
+    "case-urban_roundabout-710001-veh_015-w0001",
+    "case-urban_roundabout-710001-veh_016-w0001",
+    "case-urban_roundabout-710001-veh_017-w0001",
+    "case-urban_roundabout-710001-veh_000-w0002",
+    "case-urban_roundabout-710001-veh_001-w0002",
+    "case-urban_roundabout-710001-veh_002-w0002",
+    "case-urban_roundabout-710001-veh_003-w0002",
+    "case-urban_roundabout-710001-veh_004-w0002",
+    "case-urban_roundabout-710001-veh_005-w0002",
+    "case-urban_roundabout-710001-veh_006-w0002",
+    "case-urban_roundabout-710001-veh_007-w0002",
+    "case-urban_roundabout-710001-veh_008-w0002",
+    "case-urban_roundabout-710001-veh_009-w0002",
+    "case-urban_roundabout-710001-veh_010-w0002",
+    "case-urban_roundabout-710001-veh_011-w0002",
+    "case-urban_roundabout-710001-veh_012-w0002",
+    "case-urban_roundabout-710001-veh_013-w0002",
+    "case-urban_roundabout-710001-veh_014-w0002",
+    "case-urban_roundabout-710001-veh_015-w0002",
+    "case-urban_roundabout-710001-veh_016-w0002",
+    "case-urban_roundabout-710001-veh_017-w0002",
+    "case-urban_roundabout-710001-veh_018-w0002",
+    "case-urban_roundabout-710001-veh_019-w0002",
+    "case-urban_roundabout-710001-veh_000-w0003",
+    "case-urban_roundabout-710001-veh_001-w0003",
+    "case-urban_roundabout-710001-veh_002-w0003",
+    "case-urban_roundabout-710001-veh_003-w0003",
+    "case-urban_roundabout-710001-veh_004-w0003",
+    "case-urban_roundabout-710001-veh_005-w0003",
+    "case-urban_roundabout-710001-veh_006-w0003",
+    "case-urban_roundabout-710001-veh_007-w0003",
+    "case-urban_roundabout-710001-veh_008-w0003",
+    "case-urban_roundabout-710001-veh_009-w0003",
+    "case-urban_roundabout-710001-veh_010-w0003",
+    "case-urban_roundabout-710001-veh_011-w0003",
+    "case-urban_roundabout-710001-veh_012-w0003",
+    "case-urban_roundabout-710001-veh_013-w0003",
+    "case-urban_roundabout-710001-veh_014-w0003",
+    "case-urban_roundabout-710001-veh_015-w0003",
+    "case-urban_roundabout-710001-veh_016-w0003",
+    "case-urban_roundabout-710001-veh_017-w0003",
+    "case-urban_roundabout-710001-veh_018-w0003",
+    "case-urban_roundabout-710001-veh_019-w0003",
+    "case-urban_roundabout-710001-veh_000-w0004",
+    "case-urban_roundabout-710001-veh_001-w0004",
+    "case-urban_roundabout-710001-veh_002-w0004",
+    "case-urban_roundabout-710001-veh_003-w0004",
+    "case-urban_roundabout-710001-veh_004-w0004",
+    "case-urban_roundabout-710001-veh_005-w0004",
+    "case-urban_roundabout-710001-veh_006-w0004",
+    "case-urban_roundabout-710001-veh_007-w0004",
+    "case-urban_roundabout-710001-veh_008-w0004",
+    "case-urban_roundabout-710001-veh_009-w0004",
+    "case-urban_roundabout-710001-veh_010-w0004",
+    "case-urban_roundabout-710001-veh_011-w0004",
+    "case-urban_roundabout-710001-veh_012-w0004",
+    "case-urban_roundabout-710001-veh_013-w0004",
+    "case-urban_roundabout-710001-veh_014-w0004",
+    "case-urban_roundabout-710001-veh_015-w0004",
+    "case-urban_roundabout-710001-veh_016-w0004",
+    "case-urban_roundabout-710001-veh_017-w0004",
+    "case-urban_roundabout-710001-veh_018-w0004",
+    "case-urban_roundabout-710001-veh_019-w0004",
+    "case-urban_roundabout-710001-veh_000-w0005",
+    "case-urban_roundabout-710001-veh_001-w0005",
+    "case-urban_roundabout-710001-veh_002-w0005",
+    "case-urban_roundabout-710001-veh_003-w0005",
+    "case-urban_roundabout-710001-veh_004-w0005",
+    "case-urban_roundabout-710001-veh_005-w0005",
+    "case-urban_roundabout-710001-veh_006-w0005",
+    "case-urban_roundabout-710001-veh_007-w0005",
+    "case-urban_roundabout-710001-veh_008-w0005",
+    "case-urban_roundabout-710001-veh_009-w0005",
+    "case-urban_roundabout-710001-veh_010-w0005",
+    "case-urban_roundabout-710001-veh_011-w0005",
+    "case-urban_roundabout-710001-veh_012-w0005",
+    "case-urban_roundabout-710001-veh_013-w0005",
+    "case-urban_roundabout-710001-veh_014-w0005",
+    "case-urban_roundabout-710001-veh_016-w0005",
+    "case-urban_roundabout-710001-veh_017-w0005",
+    "case-urban_roundabout-710001-veh_018-w0005",
+    "case-urban_roundabout-710001-veh_019-w0005",
+    "case-urban_roundabout-710001-veh_000-w0006",
+    "case-urban_roundabout-710001-veh_001-w0006",
+    "case-urban_roundabout-710001-veh_002-w0006",
+    "case-urban_roundabout-710001-veh_003-w0006",
+    "case-urban_roundabout-710001-veh_004-w0006",
+    "case-urban_roundabout-710001-veh_005-w0006",
+    "case-urban_roundabout-710001-veh_006-w0006",
+    "case-urban_roundabout-710001-veh_007-w0006",
+    "case-urban_roundabout-710001-veh_008-w0006",
+    "case-urban_roundabout-710001-veh_009-w0006",
+    "case-urban_roundabout-710001-veh_010-w0006",
+    "case-urban_roundabout-710001-veh_011-w0006",
+    "case-urban_roundabout-710001-veh_013-w0006",
+    "case-urban_roundabout-710001-veh_016-w0006",
+    "case-urban_roundabout-710001-veh_017-w0006",
+    "case-urban_roundabout-710001-veh_018-w0006",
+    "case-urban_roundabout-710001-veh_019-w0006"
+  ],
+  "case_count": 121,
+  "original_evidence_items": 5092,
+  "message_audit": {
+    "total_attempts": 3987,
+    "total_bytes": 3690336,
+    "retry_attempts": 72,
+    "messages_per_case": 32.950413223140494,
+    "messages_per_original_evidence_item": 0.78299293008641,
+    "bytes_per_original_evidence_item": 724.7321288295366,
+    "per_type": {
+      "COMMIT": {
+        "attempts": 141,
+        "bytes": 49632,
+        "retry_attempts": 1
+      },
+      "LEDGER_REPLICATION": {
+        "attempts": 28,
+        "bytes": 31360,
+        "retry_attempts": 0
+      },
+      "PREPARE": {
+        "attempts": 144,
+        "bytes": 50688,
+        "retry_attempts": 4
+      },
+      "PRE_PREPARE": {
+        "attempts": 28,
+        "bytes": 15232,
+        "retry_attempts": 0
+      },
+      "RSU_EVIDENCE_EXCHANGE": {
+        "attempts": 3618,
+        "bytes": 2547072,
+        "retry_attempts": 67
+      },
+      "VPUFT_EVIDENCE_BUNDLE": {
+        "attempts": 28,
+        "bytes": 996352,
+        "retry_attempts": 0
+      }
+    }
+  },
+  "metrics": {
+    "TP": 7,
+    "FP": 0,
+    "TN": 79,
+    "FN": 2,
+    "trust_precision": 1.0,
+    "malicious_revocation_recall": 0.7777777777777778,
+    "false_revocation_rate": 0.0,
+    "trust_f1": 0.8750000000000001,
+    "mcc": 0.8709611863929517,
+    "consensus_latency_p95_ms": 105.01387831548641,
+    "latency_p95_ms": 14116.2297361343,
+    "ledger_consistency_delay_p95_ms": 18.89766195767688,
+    "packet_delivery_ratio": 0.981941309255079,
+    "ledger_blocks": 7,
+    "ledger_consistent": 1,
+    "consensus_liveness_failures": 0,
+    "safety_violations": 0
+  },
+  "pbft_membership_audit": {
+    "validators": [
+      "rsu-1",
+      "rsu-2",
+      "rsu-3",
+      "rsu-4",
+      "rsu-5"
+    ],
+    "resolved_quorum": 4,
+    "checked_messages": 313,
+    "checked_outcomes": 7,
+    "all_membership_and_quorum_checks_passed": true
+  },
+  "fixed_opportunities": {
+    "attack_message_opportunities": 399,
+    "observed_attack_messages": 393,
+    "rsu_observed_attack_messages": 320,
+    "unobserved_attack_messages": 6,
+    "successfully_detected_attack_messages": 198,
+    "missed_attack_messages": 201,
+    "opportunity_detection_recall": 0.49624060150375937,
+    "protected_attack_messages": 129,
+    "protected_opportunity_fraction": 0.3233082706766917
+  },
+  "decision_availability": {
+    "qualified": 7,
+    "successful": 7,
+    "fraction": 1.0,
+    "categories": {
+      "already_terminal": 5,
+      "insufficient_evidence": 2,
+      "not_in_denominator": 107,
+      "successful_committed_revocation": 7
+    }
+  },
+  "decisions": [
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0000",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0000",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0000",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0000",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "suspected",
+      "reason": "insufficient_weighted_margin"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0000",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0000",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_012-w0000",
+      "vehicle_id": "veh_012",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0001",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0001",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_002-w0001",
+      "vehicle_id": "veh_002",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0001",
+      "vehicle_id": "veh_003",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0001",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_005-w0001",
+      "vehicle_id": "veh_005",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0001",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_007-w0001",
+      "vehicle_id": "veh_007",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_008-w0001",
+      "vehicle_id": "veh_008",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0001",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0001",
+      "vehicle_id": "veh_010",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0001",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_012-w0001",
+      "vehicle_id": "veh_012",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0001",
+      "vehicle_id": "veh_013",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "suspected",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_014-w0001",
+      "vehicle_id": "veh_014",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_015-w0001",
+      "vehicle_id": "veh_015",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0001",
+      "vehicle_id": "veh_016",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "quarantined",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_017-w0001",
+      "vehicle_id": "veh_017",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0002",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0002",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_002-w0002",
+      "vehicle_id": "veh_002",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0002",
+      "vehicle_id": "veh_003",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0002",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_005-w0002",
+      "vehicle_id": "veh_005",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0002",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_007-w0002",
+      "vehicle_id": "veh_007",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_008-w0002",
+      "vehicle_id": "veh_008",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0002",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0002",
+      "vehicle_id": "veh_010",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0002",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_012-w0002",
+      "vehicle_id": "veh_012",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0002",
+      "vehicle_id": "veh_013",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_014-w0002",
+      "vehicle_id": "veh_014",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_015-w0002",
+      "vehicle_id": "veh_015",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0002",
+      "vehicle_id": "veh_016",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_017-w0002",
+      "vehicle_id": "veh_017",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_018-w0002",
+      "vehicle_id": "veh_018",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_019-w0002",
+      "vehicle_id": "veh_019",
+      "ground_truth_malicious": true,
+      "committed": true,
+      "new_state": "revoked",
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0003",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0003",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_002-w0003",
+      "vehicle_id": "veh_002",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0003",
+      "vehicle_id": "veh_003",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0003",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_005-w0003",
+      "vehicle_id": "veh_005",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0003",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_007-w0003",
+      "vehicle_id": "veh_007",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_008-w0003",
+      "vehicle_id": "veh_008",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0003",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0003",
+      "vehicle_id": "veh_010",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0003",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_012-w0003",
+      "vehicle_id": "veh_012",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0003",
+      "vehicle_id": "veh_013",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_014-w0003",
+      "vehicle_id": "veh_014",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_015-w0003",
+      "vehicle_id": "veh_015",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0003",
+      "vehicle_id": "veh_016",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_017-w0003",
+      "vehicle_id": "veh_017",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_018-w0003",
+      "vehicle_id": "veh_018",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_019-w0003",
+      "vehicle_id": "veh_019",
+      "ground_truth_malicious": true,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0004",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0004",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_002-w0004",
+      "vehicle_id": "veh_002",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0004",
+      "vehicle_id": "veh_003",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0004",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_005-w0004",
+      "vehicle_id": "veh_005",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0004",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_007-w0004",
+      "vehicle_id": "veh_007",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_008-w0004",
+      "vehicle_id": "veh_008",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0004",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0004",
+      "vehicle_id": "veh_010",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0004",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_012-w0004",
+      "vehicle_id": "veh_012",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0004",
+      "vehicle_id": "veh_013",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_014-w0004",
+      "vehicle_id": "veh_014",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_015-w0004",
+      "vehicle_id": "veh_015",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0004",
+      "vehicle_id": "veh_016",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_017-w0004",
+      "vehicle_id": "veh_017",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_018-w0004",
+      "vehicle_id": "veh_018",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_019-w0004",
+      "vehicle_id": "veh_019",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0005",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0005",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_002-w0005",
+      "vehicle_id": "veh_002",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0005",
+      "vehicle_id": "veh_003",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0005",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_005-w0005",
+      "vehicle_id": "veh_005",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0005",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_007-w0005",
+      "vehicle_id": "veh_007",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_008-w0005",
+      "vehicle_id": "veh_008",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0005",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0005",
+      "vehicle_id": "veh_010",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0005",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_012-w0005",
+      "vehicle_id": "veh_012",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0005",
+      "vehicle_id": "veh_013",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_014-w0005",
+      "vehicle_id": "veh_014",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0005",
+      "vehicle_id": "veh_016",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_017-w0005",
+      "vehicle_id": "veh_017",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_018-w0005",
+      "vehicle_id": "veh_018",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_019-w0005",
+      "vehicle_id": "veh_019",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0006",
+      "vehicle_id": "veh_000",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_001-w0006",
+      "vehicle_id": "veh_001",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_002-w0006",
+      "vehicle_id": "veh_002",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0006",
+      "vehicle_id": "veh_003",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_004-w0006",
+      "vehicle_id": "veh_004",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_005-w0006",
+      "vehicle_id": "veh_005",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0006",
+      "vehicle_id": "veh_006",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_007-w0006",
+      "vehicle_id": "veh_007",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_008-w0006",
+      "vehicle_id": "veh_008",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_009-w0006",
+      "vehicle_id": "veh_009",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0006",
+      "vehicle_id": "veh_010",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_011-w0006",
+      "vehicle_id": "veh_011",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0006",
+      "vehicle_id": "veh_013",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0006",
+      "vehicle_id": "veh_016",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_017-w0006",
+      "vehicle_id": "veh_017",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_018-w0006",
+      "vehicle_id": "veh_018",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "trusted",
+      "reason": "insufficient_independent_evidence_diversity"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_019-w0006",
+      "vehicle_id": "veh_019",
+      "ground_truth_malicious": false,
+      "committed": false,
+      "new_state": "revoked",
+      "reason": "already_revoked_terminal_state"
+    }
+  ],
+  "consensus": [
+    {
+      "case_id": "case-urban_roundabout-710001-veh_000-w0000",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_003-w0001",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_006-w0001",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_010-w0001",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_013-w0002",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_016-w0002",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    },
+    {
+      "case_id": "case-urban_roundabout-710001-veh_019-w0002",
+      "committed": true,
+      "prepare_votes": 5,
+      "commit_votes": 5,
+      "view": 0,
+      "reason": "committed"
+    }
+  ],
+  "extension_metrics": {
+    "coordinator_counts": {
+      "rsu-1": 25,
+      "rsu-2": 17,
+      "rsu-3": 31,
+      "rsu-4": 18,
+      "rsu-5": 30
+    },
+    "validator_recheck_failures": 0,
+    "evidence_availability_enabled": false,
+    "evidence_announcement_messages": 0,
+    "evidence_receipt_messages": 0,
+    "evidence_announcement_batch_messages": 0,
+    "evidence_batch_receipt_messages": 0,
+    "evidence_retrieval_messages": 0,
+    "evidence_guard_checks": 0,
+    "evidence_guard_rejections": 0,
+    "writable_validator_replicas": 5,
+    "readable_rsu_replicas": 5,
+    "transport_audit": {
+      "temporal_inversions": 0,
+      "serialization_overlaps": 0,
+      "mean_queue_delay_ms": 0.4886982830657644,
+      "max_queue_delay_ms": 35.46715532694833
+    },
+    "cache_transport_audit": {
+      "temporal_inversions": 0,
+      "serialization_overlaps": 0,
+      "mean_queue_delay_ms": 0.0,
+      "max_queue_delay_ms": 0.0
+    }
+  },
+  "host_timing": {
+    "utc_started": "2026-12-04T19:10:56.233970+00:00",
+    "utc_finished": "2026-12-04T19:10:59.463436+00:00",
+    "perf_counter_seconds": 3.114445,
+    "monotonic_seconds": 3.125,
+    "utc_epoch_seconds": 3.1266242,
+    "architecture_perf_counter_seconds": 3.1104081999947084,
+    "clocks_agree": true
+  },
+  "parent_perf_counter_seconds": 9.6199178
+}
