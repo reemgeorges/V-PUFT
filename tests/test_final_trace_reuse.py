@@ -33,3 +33,16 @@ def test_trace_loader_rejects_wrong_hash_before_replay(tmp_path):
     altered.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="hash mismatch"):
         load_verified_c8_events(altered, 20, 710001)
+
+
+@pytest.mark.skipif(not MANIFEST.exists(), reason="local C8 manifest unavailable")
+def test_paired_c6_case_times_are_verified_for_reference_random_draws():
+    from vpuft.final_trace import load_verified_paired_c6_case_times
+
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if not Path(manifest["source_manifest"]).exists():
+        pytest.skip("historical paired C6 trace unavailable")
+    times = load_verified_paired_c6_case_times(MANIFEST, 20, 710001)
+    assert times
+    assert all(case_id.startswith("case-urban_roundabout-710001-") for case_id in times)
+    assert all(opened >= 0 for opened in times.values())

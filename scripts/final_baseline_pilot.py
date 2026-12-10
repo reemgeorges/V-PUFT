@@ -78,7 +78,8 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
         from vpuft.architectures.distributed_extension import DistributedRSUExtendedVPUFT
         from vpuft.crypto import KeyRegistry
         from vpuft.final_rsu8 import build_primary_original_evidence_config
-        from vpuft.final_trace import load_verified_c8_events
+        from vpuft.final_trace import load_verified_c8_events, load_verified_paired_c6_case_times
+        from vpuft.final_central_crn import central_availability_draws, paired_central_availability
         from vpuft.metrics import decision_metrics
         from vpuft.trace import build_trace_bundle
 
@@ -105,7 +106,14 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
 
         architecture.engine.qualify = record_qualification
         started = time.monotonic()
-        result = architecture.run(cases, seed)
+        if architecture_name == "A0":
+            paired_times = load_verified_paired_c6_case_times(trace_manifest, density, seed)
+            paired_times.update({case.case_id: float(case.opened_at) for case in cases})
+            draws = central_availability_draws(paired_times, seed)
+            with paired_central_availability(draws, cases, expected_seed=seed + 911):
+                result = architecture.run(cases, seed)
+        else:
+            result = architecture.run(cases, seed)
         wall_seconds = time.monotonic() - started
         if len(result.decisions) != len(cases):
             raise RuntimeError("Replay did not return one decision per case")
@@ -120,7 +128,10 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
                    "effective_config_sha256": hashlib.sha256(json.dumps(
                        _jsonable(config), ensure_ascii=False, sort_keys=True,
                        separators=(",", ":")).encode("utf-8")).hexdigest(),
-                   "profile": "primary_original_evidence", "pilot_only": True}
+                   "profile": "primary_original_evidence", "pilot_only": True,
+                   "central_availability_crn_policy": (
+                       "union_case_id_sorted_open_time_case_id_v1" if architecture_name == "A0"
+                       else "not_applicable")}
         destination = Path(staging)
         _write(destination / "RUN_CONTEXT.json", context)
         _write(destination / "metrics.json", metrics)
