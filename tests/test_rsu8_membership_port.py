@@ -3,6 +3,10 @@ from dataclasses import replace
 import pytest
 
 from vpuft.config import PBFTConfig, load_config
+from vpuft.crypto import KeyRegistry
+from vpuft.network import SimulatedTransport
+from vpuft.config import NetworkConfig
+from vpuft.consensus import PBFTConsensus
 
 
 VALIDATORS = tuple(f"rsu-{index}" for index in range(1, 6))
@@ -47,3 +51,27 @@ def test_membership_digest_changes_with_epoch_or_member():
     assert config.membership_digest != replace(
         config, validators=("rsu-1", "rsu-2", "rsu-3", "rsu-4", "rsu-9")
     ).membership_digest
+
+
+def test_vote_payload_is_bound_to_membership_and_epoch():
+    from vpuft.consensus import consensus_vote_payload
+
+    config = PBFTConfig(validators=VALIDATORS, quorum_size=4)
+    arguments = {"case_id": "case-1", "view": 0, "phase": "COMMIT", "digest": "abc"}
+    original = consensus_vote_payload(config, **arguments)
+    assert original["membership_digest"] == config.membership_digest
+    assert original != consensus_vote_payload(replace(config, membership_epoch="epoch-2"), **arguments)
+    assert original != consensus_vote_payload(
+        replace(config, validators=("rsu-1", "rsu-2", "rsu-3", "rsu-4", "rsu-9")), **arguments
+    )
+
+
+def test_five_validator_consensus_requires_four_commit_votes():
+    config = PBFTConfig(validators=VALIDATORS, quorum_size=4)
+    consensus = PBFTConsensus(
+        config, SimulatedTransport(NetworkConfig(packet_delivery_ratio=1.0), seed=17), KeyRegistry()
+    )
+    assert consensus.quorum == 4
+    outcome = consensus.finalize(case_id="case-1", payload={"decision": "revoke"}, started_at=0.0)
+    assert outcome.committed
+    assert outcome.commit_votes >= 4
