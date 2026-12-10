@@ -33,3 +33,7 @@ results/full_campaign/topology_architecture_summary.csv
 results/extension_*/
 results/density_architecture_campaign/
 results/density_smoke_check/
+
+# Recoverable local Git bundle; listed and hashed in Phase 0 manifests.
+research_archive/final_research_*.bundle
+research_archive/local_changes_*.zip

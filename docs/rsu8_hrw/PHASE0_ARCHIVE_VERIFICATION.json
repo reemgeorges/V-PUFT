@@ -1,0 +1,13 @@
+{
+  "manifest": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10-rsu8-dual-architecture-2026-11-20\\results\\rsu8_rebaseline\\TRACE_MANIFEST.json",
+  "manifest_sha256": "700de8600f0d6ec1fd71513b802694c9cbea75a30fdc4ed04baa69f1c5430a81",
+  "checked": {
+    "trace_pairs": 50,
+    "layouts": 100,
+    "archives": 800,
+    "plain_files": 300,
+    "scenario_files": 90
+  },
+  "failures": [],
+  "status": "verified"
+}
