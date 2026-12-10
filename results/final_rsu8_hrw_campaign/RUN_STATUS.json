@@ -1,0 +1,63 @@
+{
+  "active_blocker": "RAM below 2 GiB baseline-pilot gate",
+  "active_cell": null,
+  "active_runner_identity": null,
+  "campaign_id": "final-rsu8-hrw-ps-dataset-c-v1",
+  "completed_verified_cells": 0,
+  "current_commit": "2289e502a8ad2cdee4c4044fc1c4c169fa9a272c",
+  "current_environment_identifier": "local-windows",
+  "current_phase": "Phase 3 baseline equivalence pending",
+  "durable_output_location": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_rsu8_hrw_campaign",
+  "exact_safe_resume_command": "& 'C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10\\.venv\\Scripts\\python.exe' scripts/final_baseline_pilot.py --trace-manifest results/final_rsu8_hrw_campaign/TRACE_MANIFEST.json --density 20 --seed 710001 --architecture A1 --output results/final_rsu8_hrw_campaign/pilots/baseline_A1_d20_s710001",
+  "expected_cells": 582,
+  "failed_cells": 0,
+  "last_progress_timestamp_utc": "2026-12-10T19:20:49.117305+00:00",
+  "next_required_action": "Run A0/A1 matched baseline pilots when the resource gate passes; compare before HRW integration",
+  "pending_cells": 582,
+  "resource_state": {
+    "available_ram_bytes": 1166413824,
+    "cell_resource_gate_passed": false,
+    "environment_identifier": "local-windows",
+    "free_disk_bytes": 54486441984,
+    "measured_at_utc": "2026-12-10T19:20:49.117305+00:00",
+    "measurement_scope": "host available RAM and campaign-volume free disk; no cell launched",
+    "required_free_disk_bytes": 20000000000,
+    "required_ram_bytes": 2147483648
+  },
+  "retry_count": 0,
+  "scientific_results_present": false,
+  "status_by_sensitivity_factor": {
+    "fault": {
+      "completed_verified": 0,
+      "planned": 48
+    },
+    "freshness": {
+      "completed_verified": 0,
+      "planned": 48
+    },
+    "margin": {
+      "completed_verified": 0,
+      "planned": 96
+    },
+    "pdr": {
+      "completed_verified": 0,
+      "planned": 48
+    },
+    "primary": {
+      "completed_verified": 0,
+      "planned": 150
+    },
+    "recovery_timeout": {
+      "completed_verified": 0,
+      "planned": 64
+    },
+    "required_sources": {
+      "completed_verified": 0,
+      "planned": 48
+    },
+    "weights": {
+      "completed_verified": 0,
+      "planned": 80
+    }
+  }
+}
