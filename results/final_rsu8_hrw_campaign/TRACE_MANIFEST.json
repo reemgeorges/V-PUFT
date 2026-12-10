@@ -1,0 +1,657 @@
+{
+  "source_manifest": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10-rsu8-dual-architecture-2026-11-20\\results\\rsu8_rebaseline\\TRACE_MANIFEST.json",
+  "source_manifest_sha256": "700de8600f0d6ec1fd71513b802694c9cbea75a30fdc4ed04baa69f1c5430a81",
+  "prior_verification": "C:\\Users\\reemg\\v10-final-hrw\\docs\\rsu8_hrw\\PHASE0_ARCHIVE_VERIFICATION.json",
+  "traces": [
+    {
+      "density": 20,
+      "seed": 710001,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710001\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "c91de665f6a8da0b6d06505a09007754202a50f8b2eb768b87e1694ec719f255",
+        "generated_messages.csv.gz": "1b2fb33f0654f65845c9f6ac000742bc13e39de31c2c37f1cbc35c5754485c88",
+        "mobility_trace.csv.gz": "a9ea98cba32ecee2291a043156f4c6e14df66257966ef800c1a5ac89332cbfca",
+        "shared_detection_trace.jsonl.gz": "41a52ce4acfa1180273da0bab4ac2982e05b64888c6d4acb82d20bd6c907f052"
+      },
+      "trace_hash": "428b64c752d7dfd2849cfb27bdae443d83217ae64f7e7f30905a2d5c7ec74bd3"
+    },
+    {
+      "density": 20,
+      "seed": 710002,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710002\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "d6a6500f63bd34980922a1e9bf561aac6e957d38c6b276774d170e8823e7b558",
+        "generated_messages.csv.gz": "5deee6dbe8243b193117634ab6f013aa18b5c653aa4447e8d793c03ee00f1a5d",
+        "mobility_trace.csv.gz": "7e2bfd8cec8fc57c9e80612a6844eaa69f9e0968615d9a0f2b348d6090940dee",
+        "shared_detection_trace.jsonl.gz": "012a2132bb695f32e05288a622c0973ac58a8a5c865a00449319f49aee7c0a20"
+      },
+      "trace_hash": "b3fa663ed2badf77a4f01898ec07380146d329cc1b500957ea518411c439aec9"
+    },
+    {
+      "density": 20,
+      "seed": 710003,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710003\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "99361939d3bbb394822eaa43bc8e50797be1620f0375654bdf42b83a59988a31",
+        "generated_messages.csv.gz": "79bc5437774fe439419ca45a4b0e4a4aabb9975b23d9a13d57b231242a1f507e",
+        "mobility_trace.csv.gz": "4914731bb9e3c621daf2158ad950134cbeda4200a10876698f837963bff42f42",
+        "shared_detection_trace.jsonl.gz": "d0772151bb1c7a41652edd30f778b07e6ce3bc12702bd26e15cc47ec6ef9479f"
+      },
+      "trace_hash": "943fe2af199d1aa582b0909dbb13fd8098733c2ac35d5262dd5df00fb6bf25ed"
+    },
+    {
+      "density": 20,
+      "seed": 710004,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710004\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "71171b881cbf00e0595d50764370c001ad68cc20349e3309b01271b7226484a6",
+        "generated_messages.csv.gz": "168e5601eb32091a8accfb8448059911bf6877f4eded18430e0080f14913b0a7",
+        "mobility_trace.csv.gz": "a2c9bfb78a01f775be2a1c208134dd0fb2d70718353613e7b0a6f19a1c9622ad",
+        "shared_detection_trace.jsonl.gz": "077da05140632cdc02133f9aac0f61d2097e91e487a0e11b34859d33ac73c70a"
+      },
+      "trace_hash": "932484a0275ce21ff8de2a263e1912cf5014d1a29037849944b27977ccef1cf0"
+    },
+    {
+      "density": 20,
+      "seed": 710005,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710005\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "8b2332704258b37ed5da94c09db2940688add6840d42fbc897391954d978f495",
+        "generated_messages.csv.gz": "907e8ea92a9903b41235d3e03e78e89c26a04aec737654d5b7ce6b604d5d4199",
+        "mobility_trace.csv.gz": "5b0206707509d3a17e6386d0cf11a2fb3813fe069830c22cd717eab8f4d22b36",
+        "shared_detection_trace.jsonl.gz": "2a5fb23b68b024ce24dea6d809aca00b2bf7e3e8f25e31c4822ee1b000a67a78"
+      },
+      "trace_hash": "f2b801485638049678ca0d8462bc079b525427f429ee2e23cdf8caf5380b4276"
+    },
+    {
+      "density": 20,
+      "seed": 710006,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710006\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "e5513a0b19905037b29ca3c8b9586f63e81bae85e8f6a85050a194805242ce5d",
+        "generated_messages.csv.gz": "5d85a2b0a2b37cd782d22887a63cbe812a737ecaafca3cbf97b72269b5402ff0",
+        "mobility_trace.csv.gz": "b375d907edb86a242d68fce84b7c817583a4bb2202164d21db9c744efc7ea2f5",
+        "shared_detection_trace.jsonl.gz": "c5ec3e9bd5b8d2d6808049039fd75ccc98a006eba06f11acd4d2ae184f1d3f48"
+      },
+      "trace_hash": "219d555a7b4b4edb4a76a83431cf77fb3a36c5d1ed145fd24c00ed5d5dd7764b"
+    },
+    {
+      "density": 20,
+      "seed": 710007,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710007\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "bad71ee51ce916862c27d6663fd83624db9598f7af588eff1e9ab4f2bfc4668e",
+        "generated_messages.csv.gz": "65c1de105f0da393a4ae5e4e671822e3b6f40c4fa31106db1b4a22f54fb22838",
+        "mobility_trace.csv.gz": "30eff86bbb2826912a44c486dc3327b4cee0d3ef29a13f951aed20d1418fc944",
+        "shared_detection_trace.jsonl.gz": "6e8635737833771ee8bb512477ea801728c011a01ec73304d20dbe397045f8ad"
+      },
+      "trace_hash": "4e317980d5e82345dfd1cc7b3b1266f2f43cf5e2bcf1ac22cbf37d9ecf4fe1d4"
+    },
+    {
+      "density": 20,
+      "seed": 710008,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710008\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "a354dff0498e48afe7bbd51bd3d1014b84ed5a933f5ab46614c738d394d2b7ee",
+        "generated_messages.csv.gz": "1a8357d1bedd48b234ec560eae13c1ca5e895698347ef0c67e6870eef814fd46",
+        "mobility_trace.csv.gz": "7be8098436241baaa6d3b54b9c1f506c3de6bcc20a884ef0a66aebf2474c09e0",
+        "shared_detection_trace.jsonl.gz": "128a6719b23e30db9fa69ad77a314d416617b4a36200dba9515a818648e74e03"
+      },
+      "trace_hash": "12d0fa4a2b0218b83dc141579564b3443f8e2ec95054a5fe45a2ad66d2bb7f6e"
+    },
+    {
+      "density": 20,
+      "seed": 710009,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710009\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "161f0968f26f8a439c93de5f9cc2939468def14028ee29f76a0f69abd18f683c",
+        "generated_messages.csv.gz": "bddebabe34015e056010cfbce0bf4b19709ba8e1b9fadba9a1def874eb1971b3",
+        "mobility_trace.csv.gz": "f7cf99821a99efcb063622e13dcd13689db2223b51f6208443bee748361c049b",
+        "shared_detection_trace.jsonl.gz": "335025c219aa4177df862e674d6aebcf00a6a18113d163ff29c0ad394c6cdc2c"
+      },
+      "trace_hash": "c9cf62f96c48b82ef2479c94f34d80299784799a87449aa8010097d4ecbb858d"
+    },
+    {
+      "density": 20,
+      "seed": 710010,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710010\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "c30440b60d7cb44130b4b1b943a8d4a2a10e483216747513a1ebebe3d7bf8df4",
+        "generated_messages.csv.gz": "8cd70d5e44bdfd05d97886984b9c033076ac8801d3d15db884e7bfdc51ff327c",
+        "mobility_trace.csv.gz": "4545ad49d0569667a0e03df738242fc94d54fb419793a6a5b442f547867255e2",
+        "shared_detection_trace.jsonl.gz": "d7b10022a4b6f9ddfaff95568ab57b44e216fa005ce7ab401d9a988f16817437"
+      },
+      "trace_hash": "b6f8838db4f620bf463a54b91cf38489f0f1d4055ace164e869dac42919dae6e"
+    },
+    {
+      "density": 40,
+      "seed": 710001,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710001\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "dda04fec8bce4f64cfd16305fc659ff3e9b1f669d6027bcb327ca6e892bdf7f9",
+        "generated_messages.csv.gz": "a7187655d1a7d720e01bf30674f51cf656119c4065a6d9790212d4db0d39e79e",
+        "mobility_trace.csv.gz": "6a821ae0be3b590cca47d2cbee4587c852cb040133d6f468fb910420b49c0d65",
+        "shared_detection_trace.jsonl.gz": "41596e425fcb208b07ae0681f11ea8ae5385cebdf0f691e4b273951e7f580bb4"
+      },
+      "trace_hash": "52c124b5d4a85658193f774b9cc0898afdbb528a5f5241db88ddaf66d8573294"
+    },
+    {
+      "density": 40,
+      "seed": 710002,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710002\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "98c1a977c2a65f015634aed2c610231d0052d25daa42108220c87fbb9d90acaf",
+        "generated_messages.csv.gz": "c22fcb3af4cc73a39f93609c14393d023bb407cc6a898315032130fb91a6b45e",
+        "mobility_trace.csv.gz": "40e220eb62f3eeff4f1cd609ba5624f05863fdb29db7ba9a66485e9cf7338a58",
+        "shared_detection_trace.jsonl.gz": "8fb5de01e631553a52656631d6c903b61bacc999bac1cd90d5deb9d750436b1d"
+      },
+      "trace_hash": "cabc80b0706ac60115012d79f423478d3e500e05e0074467462d99f2b69c74dd"
+    },
+    {
+      "density": 40,
+      "seed": 710003,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710003\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "401fe89fbd04f2c9f63eb976d0368a67219cd507a4649e848d3e0b8e8305bf67",
+        "generated_messages.csv.gz": "083508b917609617d44ecc68cfb469227a49ffb421ad6ca156fe44fc8f5f8559",
+        "mobility_trace.csv.gz": "5debd0449210904e630f4cb7c9c8094c6623edadea188039795299a2d2a2d43f",
+        "shared_detection_trace.jsonl.gz": "dde983f577b00d94a7e9cb7761952b2d8092be3c0b8882351ecb5db616846497"
+      },
+      "trace_hash": "2fba3127df404db488b183ac15eb115c1891d4cf17321a6fb3241a83350787f5"
+    },
+    {
+      "density": 40,
+      "seed": 710004,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710004\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "0d8d22deebb771c757a3d47d50a4f19d16b38e34f23efb906ea98bd901a69791",
+        "generated_messages.csv.gz": "b85378088714e5e5db51164e9f8cd536d14e09b8d49280d6096a64f03f6aaa32",
+        "mobility_trace.csv.gz": "25995a6990ead379ea59bad50aa8b1c5a4b07b21e34094a7f2d246df84a1cb64",
+        "shared_detection_trace.jsonl.gz": "965cd07931555c8fd3b0ced922c579224d564a5f245d980353c24eff7e744c1b"
+      },
+      "trace_hash": "5b9f3a997e564274ac782e7b062339f40f97035af14033a2abe059dfce5d24da"
+    },
+    {
+      "density": 40,
+      "seed": 710005,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710005\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "26c4514fe50f4f101bd736053e1054b340c5c9cf851fa78b058205c640dab44f",
+        "generated_messages.csv.gz": "be06f48bd1867a68494ae3037b26cbde4689fa738eb2f6dcda11d0390e0017f1",
+        "mobility_trace.csv.gz": "bca5547d2f500df14a7b4f79a3f2277a1d8a09d4872d24ce1420e0c13ed5f769",
+        "shared_detection_trace.jsonl.gz": "b5d930e2ca2cc4707b24186f7e21d17b219c03179962f1be8bbbf11010b859ca"
+      },
+      "trace_hash": "73ed7de671a49c25bb6a1ac75b4fb3d78e6f27e821c1a7c3373bdd8daa4c388b"
+    },
+    {
+      "density": 40,
+      "seed": 710006,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710006\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "c70d09b922e015d3a42767efa94cb4c70106001a81e5f9a8826d30ce6430aacf",
+        "generated_messages.csv.gz": "5428ba5ac1f1b002694fa27f05bab3a207385cf71b420f8842072639677aef59",
+        "mobility_trace.csv.gz": "682f7e1b136da9f8ced6ea2fec6071d526335d89bcf3efe0198f9cd523ba265e",
+        "shared_detection_trace.jsonl.gz": "dc4ce3a77ad63e3d3164d9bf78681a293b9863863e5170e372b3803dffc2642b"
+      },
+      "trace_hash": "d51375eb29f6608117aae7b59c50a74d1fda8a1a97f36279e72f1868e1f34054"
+    },
+    {
+      "density": 40,
+      "seed": 710007,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710007\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "c616c5cd6929e38a946f06df3284ab45b91591a9d6f7bab321d4a7ece3d2ef22",
+        "generated_messages.csv.gz": "bc25c814e5fd356d26671d2cfb1c2fab55f59cb2458c8d3fbf15a3d1b66a4cb0",
+        "mobility_trace.csv.gz": "a2610e1c247e5af9ed3be69e3d8a9679e8ed994db7ffe9ab95ee01704c56b267",
+        "shared_detection_trace.jsonl.gz": "b1642b6b5e50e9216efb481f5a2075c58c1ac9d7e9b5ac6d4d3939bd6602f742"
+      },
+      "trace_hash": "ded7c28b866effdb94dcee609257b7cf6e18a7e300761c81414ed803f7ccf8c2"
+    },
+    {
+      "density": 40,
+      "seed": 710008,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710008\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "4be970002d9321c056c2e35324a0d55ffa36d7bd99b088ef4212be50eceab8d3",
+        "generated_messages.csv.gz": "c3323fda5f2a46cd9b05ec269d47ea353999a9dea92b15bf8d5c53b636894f45",
+        "mobility_trace.csv.gz": "ce8447fda0152a471e2ade922392ecc90059f951595a4e1953d28a142c43e500",
+        "shared_detection_trace.jsonl.gz": "db4a3e985f6a52a4fc92342147326343bc5824c95ed06dac7bcf3b40422871ba"
+      },
+      "trace_hash": "06616cba1831374a7387f5fc6558438a4d17aab9c992cb6606c73984d2f13aea"
+    },
+    {
+      "density": 40,
+      "seed": 710009,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710009\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "68a5447c3c00de5de8b87ed8281ddbf7519139d2e66e17c67dca6f71fbc76984",
+        "generated_messages.csv.gz": "c8c7c50af401f46908afb547dd6a5f2eada25fc8434f7b86cb88f7d1983cbb15",
+        "mobility_trace.csv.gz": "6c7ec9efaa69aa24f7df37033fb4a9b8e2e8ea10a4c00cf1ed0c3504b169bcaf",
+        "shared_detection_trace.jsonl.gz": "5000897cbd0dfc7c8c1ad49ce67802fcde24923fd56f50ebd8c703d2fef970c2"
+      },
+      "trace_hash": "17ca2df65b3f2e30abdf3bbf01c8295b30a337a6629fdda142fcd21ef05740bf"
+    },
+    {
+      "density": 40,
+      "seed": 710010,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_40\\seed_710010\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "4ea874b02b1b33d891c237a84ff55a4891dfdf493f2d5a736b91052c73965774",
+        "generated_messages.csv.gz": "fc8638fb6569c372074413c867eaf9b1c2cd4eb8dbee2ab04c4c2bf35a4b2526",
+        "mobility_trace.csv.gz": "89be7af438ad999017676128444ae47b6a9be46d6e52fac2cb2baa8db760450f",
+        "shared_detection_trace.jsonl.gz": "c45b85fd1acb2035289a73160abcb2810ab2a787d01afbf907f12299ddb3e83e"
+      },
+      "trace_hash": "31191c725fb58d3838086710bff3ab6c1e059a85365c2bbc5dda461667d132c8"
+    },
+    {
+      "density": 60,
+      "seed": 710001,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710001\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "5484979e6f7f8dd004d45d09f130f5668d00ec20a4cb43b2256b76ee5e1ad345",
+        "generated_messages.csv.gz": "8434afc885cbcdd3829ae2d8b31eff9e8c2ee9108f4942795fcea2410e4167d2",
+        "mobility_trace.csv.gz": "614c8621f9f68833da9117ea4ecda9a382946e340e10ece87685612973a804f5",
+        "shared_detection_trace.jsonl.gz": "5bc91ca5bc2ab5ebbbe5e68744dd6762509f57520ca5b9915838ee6e977f54a0"
+      },
+      "trace_hash": "60f5be39971527d8505d85a14e6a088490841dbd4b1c3a74e1a3c83c5042a9ff"
+    },
+    {
+      "density": 60,
+      "seed": 710002,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710002\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "d6bdb3a56f78553c2fd90fd0f3b2aa3cda0387d8b43f8baad82e5c039246b000",
+        "generated_messages.csv.gz": "d661ace7233034c85131a18a5b1fd6bdc421aeb94d33697975bcd2b148a8aed2",
+        "mobility_trace.csv.gz": "20408fb4e3e36aca648493bb5d347664a9be483786505ef12fa4c4ca0cad9aa5",
+        "shared_detection_trace.jsonl.gz": "7463d01c1b211874a6eb00f28509050e94caa10be477b64e22697e003a62e28a"
+      },
+      "trace_hash": "12909f764b2120169032c939ac4a97031c1b35306b6938b2276a95c8eab32066"
+    },
+    {
+      "density": 60,
+      "seed": 710003,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710003\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "093871d4ea9a12d1118637420701e822817d842a2b956268c31aa71a2341ce38",
+        "generated_messages.csv.gz": "36767ccc81c408d368ef2102ea86600b176c94671d3f9df5404c907175284d3c",
+        "mobility_trace.csv.gz": "c87dd18e9663af52c8acc317c8b5dd872706bc1ca8c92405e8aeef89cd3e2122",
+        "shared_detection_trace.jsonl.gz": "c1038eb2d6d40595bc7d07e7cc1fd88ad720e610f2d2c1c4a44553d2f68e3283"
+      },
+      "trace_hash": "34e565fbbed06429ab55e50f5b05ac9c97fc3505f226873b86fa5adb558520aa"
+    },
+    {
+      "density": 60,
+      "seed": 710004,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710004\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "f917aebb186ba85e33b7d7ab1b35ccc1e53a358ebf67dc46b84c013339717564",
+        "generated_messages.csv.gz": "836c76cd06918dd87c3fa7ec7d5b135f2a56a22d58ee4cb1b261c62093471f5a",
+        "mobility_trace.csv.gz": "dc2cd5bc573dae383ead3138bb22401bbba2e18834a94c346fa42067f359425a",
+        "shared_detection_trace.jsonl.gz": "8ff52f0904a26289d47b665282649292deef4b8095d5057045ac23ec88bf229f"
+      },
+      "trace_hash": "528670bda836f7e1f21dd123ad81c0516e5a1821a71976546c8bdeb62b56ba02"
+    },
+    {
+      "density": 60,
+      "seed": 710005,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710005\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "40a952c09b91192ffa4657c2ecb8267cd82a7b6d4ff3c37f2e0778637ef5c5f1",
+        "generated_messages.csv.gz": "8c3cbe29cc04d06fab1f17402985bfa8f03aaf7b9c7ca3715eaf9f404d6f22b4",
+        "mobility_trace.csv.gz": "26b02b5492e434d65707a6e094d52808a9cfa21adb2f888e91e2fc58f6520358",
+        "shared_detection_trace.jsonl.gz": "243ce06a97d67e1f2e8c193e38cfda15f825161f82f73148bc14309e0d675371"
+      },
+      "trace_hash": "959679206306cd9950c9551d280b15730653ba0060a9e3618165116601248b40"
+    },
+    {
+      "density": 60,
+      "seed": 710006,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710006\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "0a3b6896338c6b4c1598a654d8b6a124864091d75ec77de77518c6acd4be457f",
+        "generated_messages.csv.gz": "9963b19407f3a3e969e813c2ffeb2fc8ae755c40664ae08a0050c73f67b85325",
+        "mobility_trace.csv.gz": "2ffe4af33369fd9cb9e9d211d36e4dc873162dfa0224a4b0fefbacf10f433233",
+        "shared_detection_trace.jsonl.gz": "b9b8f8874b86b8a0d633a0c8c88e80763a35460355ac4bf72a5e58a4bfb85804"
+      },
+      "trace_hash": "c8e0bc5ef49c532a51278259ac600fd6addbf7036532d8850523fbf57bd2af53"
+    },
+    {
+      "density": 60,
+      "seed": 710007,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710007\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "6520e1e1f00423669390a00ca77c583947843d86f82750cdc0d83705df5b8118",
+        "generated_messages.csv.gz": "4c5a5e7dc609036eeac4f91b609385396d069786e424b1268772cb18d54103b4",
+        "mobility_trace.csv.gz": "3fbd63c2688d60758ed2223674ed05b138d2bba2378f31e6954de1b3f365b46a",
+        "shared_detection_trace.jsonl.gz": "c27168717f153ca4776ed0dffbedf4fa0d5875c673b4acfbe6758289138f0016"
+      },
+      "trace_hash": "da398f8582dca424412b19b59663412d872b732a2c01a1cc21217308c4a30fe8"
+    },
+    {
+      "density": 60,
+      "seed": 710008,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710008\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "1d5bc3ea0e86995c355ad15fbebbbe1f831fb49daaac13e6552b0e1d594bfbaf",
+        "generated_messages.csv.gz": "11caef51957e12d72e3fdf04f74cf7e47a1aa43b7f3592ffd92a417cad4c9c0b",
+        "mobility_trace.csv.gz": "7d7899619a19f66335520a51554bce007ff74e0fd03e2f56798dda0cdd435c55",
+        "shared_detection_trace.jsonl.gz": "3533aacf692744a61e8957c907f5e1a6307665ded9bc392b90aecc4fd26dd0d9"
+      },
+      "trace_hash": "074f5531c25a3fc0baf6f3b4ab036a87810042672abcf259d7c377bb8b46e0b3"
+    },
+    {
+      "density": 60,
+      "seed": 710009,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710009\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "8ca1eeb4ccd76cd3904f5f14f36e2244a0eefff7848ceb26f35f45ed1c099e6c",
+        "generated_messages.csv.gz": "70ad41e317bdea28a8610cb79a42670188a15123c91d5d8350edbfa53b246bb8",
+        "mobility_trace.csv.gz": "b163a244bb8524d7869f6e73a260b1482dab3aff5bd4ae0755984fe6794ce67b",
+        "shared_detection_trace.jsonl.gz": "0199fb868d600c0d213e26ad58441ef2e6041b25483b774a97ea231f54cfff70"
+      },
+      "trace_hash": "6558cf55087be94fe1c1e939c09de581fba850bba1ab5a33edfcd158ad46e33d"
+    },
+    {
+      "density": 60,
+      "seed": 710010,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_60\\seed_710010\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "f49f432499465709c3d1368651db132e557d771305a385fc5a650866e390ddac",
+        "generated_messages.csv.gz": "99d83238bd34cb4b5d767dc3210b36302cf094e58eaf2bd8ad45873d77f62c60",
+        "mobility_trace.csv.gz": "d9b628e88b61b79c99252f663ae98cc488e46aa7e0ed8f3870a1e89187930349",
+        "shared_detection_trace.jsonl.gz": "61a2d07b997d5231f1a30819dd4d8c89ba0303233c0364225dcb6d2d25738bed"
+      },
+      "trace_hash": "de623438de6677f8d86dae08038976d55bfe11d7a64b42464acd25c09b88b0fa"
+    },
+    {
+      "density": 80,
+      "seed": 710001,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710001\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "3e57d5eeef3ea4b10efb8b7dc9d0df91b935feead68b96d3fd15c5a50883cd4d",
+        "generated_messages.csv.gz": "33d36914622f547daa7f1f5baaaeab295503dddd65eae50ae5d3bbfdb5d1f3e0",
+        "mobility_trace.csv.gz": "0680c5f11da4cd46c9bad80791c4824d5c78d09f9b0bea508ed070e8ff621cfb",
+        "shared_detection_trace.jsonl.gz": "e78639f136c1d5370aaee868501dbc69394de83b46f667b7b051ff13d66983ed"
+      },
+      "trace_hash": "19a0f4e22519e57b796c1a05769b30d2d19e576dc7912d9c308553538cc9a794"
+    },
+    {
+      "density": 80,
+      "seed": 710002,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710002\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "1520e55500c756691cc29997af54a3209cb2006d517722dc8459e5ac65502931",
+        "generated_messages.csv.gz": "e7000fcb046eb37cd7e943ca6dbf00226a21c48ad2980ececf148b37a60be251",
+        "mobility_trace.csv.gz": "486656b46626d7e9435de404aa0eb3f5792f340f640f962804032d010a38a991",
+        "shared_detection_trace.jsonl.gz": "61cc49af962d27d8d466577fd6be1a7cb580d5399a2dee2fb61cb859caa136c8"
+      },
+      "trace_hash": "f754aca1072df16f613e6b8f529c0a1ad79a559c3e6e8e9521976ef424e88dca"
+    },
+    {
+      "density": 80,
+      "seed": 710003,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710003\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "d51117fb75585c53b56ba569df86449b31dc20b8cb02d6660d47c6407db827c4",
+        "generated_messages.csv.gz": "1bbf05444f809ff566b4a16eb52b35ce8628fd66e32cb5482c6608ed82d97268",
+        "mobility_trace.csv.gz": "3785e36c1861b98c80ca18803102a648e8dbfe5cdc52e4b89b316216d4d7b6dc",
+        "shared_detection_trace.jsonl.gz": "386fbd28c3bd3d8fb6719f122b4ea748346977928782cc2b8c6a61225283c0d7"
+      },
+      "trace_hash": "e9c466f291bc06f1e3bae347a37cf17602749460d99bee7b26c8cfad598ce4ee"
+    },
+    {
+      "density": 80,
+      "seed": 710004,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710004\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "785a6830018a49b82867c7ef41472042b5f0c42f05e3157df78019f4e4204274",
+        "generated_messages.csv.gz": "c9b45ed73a7c5e642a9216829bd2075af14fe036b6330970c87e9d6e07dbe80d",
+        "mobility_trace.csv.gz": "17ff1bae32b8d1cdf2b885472fc89900996f70e8d51c58ab0b348b7080c8b3ba",
+        "shared_detection_trace.jsonl.gz": "81f4e641bacf24b08580ada23d7aa121d48a27a7a4af4e1fc7c09aa4f16d1193"
+      },
+      "trace_hash": "6bd5979c9c709db18ca63d116c830b6f340a5fb17fd916a5004b9d8e410de35b"
+    },
+    {
+      "density": 80,
+      "seed": 710005,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710005\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "8eafe600b638d02f3dd549a2e34f35e3b5fc835c71a2b2239e30aef25b18d3f0",
+        "generated_messages.csv.gz": "9e4d0ff80033f849962dad822b5f70611369b80e2434e35a3d3b985375acd826",
+        "mobility_trace.csv.gz": "0a01c210917011d6563b76d38b92e31f87ddb37b084a1a8681390c46545aa3bd",
+        "shared_detection_trace.jsonl.gz": "bc9c5c696dc9da48a93537a3c6b0045d6bfde247e97837bbd3f8944bbbc8d642"
+      },
+      "trace_hash": "0fc08e26c015b701c96712fe75f9805f4fadb7b36cd23b8ac6f249a4712ff201"
+    },
+    {
+      "density": 80,
+      "seed": 710006,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710006\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "6a6d877fbebbb3d3e9ad33ff32512d27a8047318a808fc0d2b3297c6d33a8605",
+        "generated_messages.csv.gz": "f69dd93ea4581dea765441569e32305a47737e87558d59c409331ae6b0e93b7e",
+        "mobility_trace.csv.gz": "50bf6e378e8fa7c792504101d3570e765f672716d6dbf15a6ba5712e1b32eb42",
+        "shared_detection_trace.jsonl.gz": "44bbd3625be41fc7e30e9056c171c0736146ee1cba582f296a0e46ba85c23e53"
+      },
+      "trace_hash": "a39f2c1b51fc0a777ddac5b412124454a76fe320a07b0a3d4866358b9b360634"
+    },
+    {
+      "density": 80,
+      "seed": 710007,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710007\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "d51a66762f2044e0f423da1515e4adccfcffefa2686da3830b93c31e0e7d70cb",
+        "generated_messages.csv.gz": "73726ada5f7616b45df9db7a01e8c32f3c34ea59e54dc8b35aa5358d7d3b036e",
+        "mobility_trace.csv.gz": "2c84a0fb8a755f616f4be8fb5d6ac3168841ebb0cf8317e3fb05eeca717e828a",
+        "shared_detection_trace.jsonl.gz": "7a9c81f1c442b4ff11b706f776cb91f54b072a3b959149bca8f353962ce25fff"
+      },
+      "trace_hash": "6fc6a408a0aedfd9969f0a4170e5fb89b4ef98b75ae31096e85d980729a5ed8d"
+    },
+    {
+      "density": 80,
+      "seed": 710008,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710008\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "f1e0c1f7c2352e6e91bb155edc1b9e6a957c8b46dcc63c304d727ced5033ad4a",
+        "generated_messages.csv.gz": "7ed62b1ccbf85ad13af1e47d4549d590ffb9df3b83e3329ee614783106a9aaec",
+        "mobility_trace.csv.gz": "da0c998c4c9c80afe9752d619b64977b4b85024c49bdf64575bc54c19c40c116",
+        "shared_detection_trace.jsonl.gz": "a0cbf2dfdb55b8b7b7a2425e5ab716fd5395fb5362f878f37de979bea0e07548"
+      },
+      "trace_hash": "974e2a510c49c2b87c89ea2d6258cec4a68ca6868b4ed28be42254181cd40564"
+    },
+    {
+      "density": 80,
+      "seed": 710009,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710009\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "9d3e78738d50df4bfb93902c9aa4a728925185fa2fbdaf572c3e8a63c2b48034",
+        "generated_messages.csv.gz": "45ac4c95cfb56c0cc93afee303df198405d414379f52ab7a59670870ef405e0b",
+        "mobility_trace.csv.gz": "89a45c5fef880ec7ddfa77ae88fdeea73739848f196b558be53993a676b7404a",
+        "shared_detection_trace.jsonl.gz": "618cc8241e9e3f64d9cf96364ec98ba0b48f0968ed0f37b59e984bc91ac16da5"
+      },
+      "trace_hash": "95455140b68c33bd2e99f9b3e18e20e57bf7491f336572fffd16f174c927aa5f"
+    },
+    {
+      "density": 80,
+      "seed": 710010,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_80\\seed_710010\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "a77321606ac55403b5968dc4f3b3dc2c2f3222a4c0a87a73a6149dd68adbe4c7",
+        "generated_messages.csv.gz": "204e0d7aca2a583ec5383295e8388e0200e0098c5861563e6a60252114a194d3",
+        "mobility_trace.csv.gz": "505b9b85b208b1272381809b1344ba036c21a58ba31e8ca07c7768e9840922bd",
+        "shared_detection_trace.jsonl.gz": "ce916c454151833b6cffb33a887f76b59f17d94a35bfb40cad90b0e92f9778b5"
+      },
+      "trace_hash": "5fb6a417b50c893f36cd1e47ace732677e4f816829b70d358abebe8fc2bad8fd"
+    },
+    {
+      "density": 100,
+      "seed": 710001,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710001\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "cc5b7be3eb04ad772f2f57f6e495a4dfbc8e7e10b28e6b00ae3d90a592304cc1",
+        "generated_messages.csv.gz": "4cd2d7830ef4e105c0add0a090864b4bf801677bebd94fd7bac109d9ecfdc38a",
+        "mobility_trace.csv.gz": "32c41946d7eff0917bf70e4c33e38e1742fdd8bbbd9261a92c8ffcf208a0f474",
+        "shared_detection_trace.jsonl.gz": "c0990b2c721f5f23b33009f2ae9d76b6ba0a99a3ec649c3c52f901430b295bd9"
+      },
+      "trace_hash": "93e4a38e3581ada8feaad8f368655218c91d8431c32ff29d259ba85b265cdd90"
+    },
+    {
+      "density": 100,
+      "seed": 710002,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710002\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "d3f32b9be0328dbf67dbd6d7a7f27944652d2730fb7648832bb37e2104737397",
+        "generated_messages.csv.gz": "55bbdeafc600595fc50f1a69abace1f54395e4154f5ea1c809002205734530f3",
+        "mobility_trace.csv.gz": "8188cdf10e27060f93799d47996e7d14cdd106b67beff98b6a5634636e895409",
+        "shared_detection_trace.jsonl.gz": "ef0e395422f76d3bcec40fc806d99725961ee530095408b8384a407644249df8"
+      },
+      "trace_hash": "5a0ce911ea5e3163691432892ecb490e22fc6a2c3f2610b57eb6d7c875c251c8"
+    },
+    {
+      "density": 100,
+      "seed": 710003,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710003\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "20961e64734991e9eb3cc071356e7bb19b46c40d903bf6fcc7c9787ff6f169ce",
+        "generated_messages.csv.gz": "acc77b5e7fdabffc9f5c4dd522db6b40c90bba0f2c82efb19e889a446fc7dee1",
+        "mobility_trace.csv.gz": "28340a99ff9dde43fc0ce4e26a7dbca3b64409b8e83dcc72713971c0a43bc396",
+        "shared_detection_trace.jsonl.gz": "2dd4ebb784c25d4bf7851549d924d9b259b6d5feaec95496b8400a32a428e19f"
+      },
+      "trace_hash": "fa362cf0d198958404662b95fbee095e42673ad6f6d336465df31f094595dee8"
+    },
+    {
+      "density": 100,
+      "seed": 710004,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710004\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "5a5f6f1b1788d0e85502945a947b0de3ab69db8f274b9eb56a25dbb35b3a40ea",
+        "generated_messages.csv.gz": "63d795882c0d4b03513f4e36e1949a2f3b242010cd1a6f7079769a362de7b695",
+        "mobility_trace.csv.gz": "2565a522c31bc3b9bd25703ec843da2e09e29cdb096f2412325d13e296e06d0d",
+        "shared_detection_trace.jsonl.gz": "40197bc8d84e5f305d638e13602e34490d2149710f254e5afe57ec364988f598"
+      },
+      "trace_hash": "ce021c6ebf07aef83c77cb5d70911f2f1e89f3e8b6ddcb9d8820f62c88e5a683"
+    },
+    {
+      "density": 100,
+      "seed": 710005,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710005\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "985e16a7c293452d1c9231d193a5c9e8485d7195ba5fe3dffcfe5cc65fa648c4",
+        "generated_messages.csv.gz": "71458b2eb4c15a6e9311b5e97a06842b541e25bd7919f634a85a5e0a5ab6173d",
+        "mobility_trace.csv.gz": "4d557fe5a9b4d497c94dbe3ca6ade2f173fa5266b0dc9194175feae80568ae78",
+        "shared_detection_trace.jsonl.gz": "33aec0d5821dfe1a6d37fa083e6153f356cd0f7a9f3b9b51e960f13225a88d47"
+      },
+      "trace_hash": "c81bfcf35535d15050192b586b88b9744ca20de2fe3fe4a123677391976d54f6"
+    },
+    {
+      "density": 100,
+      "seed": 710006,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710006\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "70fe812ac157902bdb9cede22df171834f8a10aa5d4f0000741d2e0d32e119ad",
+        "generated_messages.csv.gz": "a79396ab5ae621462a07bf4b1a7f5a98fecb28f0ef01037abf1d336c8ff26d9d",
+        "mobility_trace.csv.gz": "e19ed1359ed115dcbc08f42a08da33f7f74514a632d8cb2219b3ef2842901995",
+        "shared_detection_trace.jsonl.gz": "3afae63bb9afa000e9e969cbac80ec803a130c45d3f46227f1fece8844938cc7"
+      },
+      "trace_hash": "844c174756d2667fa35d3869b5cf62d6ccc91d4a91c7a163cf2ebbc4c7f2a715"
+    },
+    {
+      "density": 100,
+      "seed": 710007,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710007\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "2a9a180beb0481af4bc0f635a3a59f57b9b2eae9f19d32053019aaeae39253dc",
+        "generated_messages.csv.gz": "94f3e3d7aeab0733519cee9d2c5f3acd98895036a79878ecf4279ee00bd04c8d",
+        "mobility_trace.csv.gz": "d1c5ff7cf09acebaae3a7b28e0ffad911e64422e92b5263c21bdd4c7740a44c7",
+        "shared_detection_trace.jsonl.gz": "09d746f9de068f9319e68d72aa3204725be6d12a1d258971c1fc671124bb5c86"
+      },
+      "trace_hash": "da4f1cadbe3c86ec2c2bdeae163b1c28422ea4f53228d3b654baf377c17822cc"
+    },
+    {
+      "density": 100,
+      "seed": 710008,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710008\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "5315ac12e4789f2eb3ad974cc1cc6b2dba85d9228fe6d941ec9c2d4eb624b25f",
+        "generated_messages.csv.gz": "720bcfabaf7c7acdc5d8d44fde2a854300e1ed42ad86ec9966279df3ff4a7926",
+        "mobility_trace.csv.gz": "ee2c46a9338dfbf4308f50f14ff2e261dd59d11bc328d2f8e8e03aafabf0fcc1",
+        "shared_detection_trace.jsonl.gz": "dec8f0efb3ced5306188e091a6e04a21adc701a0cb89022fed22eb6ab04b106a"
+      },
+      "trace_hash": "420d2338530f1b881862ff2eddc268156363c9599b27b2c42cfe92b0d1754ff1"
+    },
+    {
+      "density": 100,
+      "seed": 710009,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710009\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "8b2f98b03574539a7666ecc5468704514c92bb9d08a56652ed3a418bddffcfa1",
+        "generated_messages.csv.gz": "714471b964e2d34c9bec6d26c4db78a19ec5a9584608de6d1c2e7ea424e1ddbc",
+        "mobility_trace.csv.gz": "81d0ac5600b36376a1bc3bd5153c6ea2bb565ea66c59b2c92c895571ea4e6f41",
+        "shared_detection_trace.jsonl.gz": "76a5545b54a9ebef9460d05e61229066f914d7b79d1a5a73e07afb90334c7460"
+      },
+      "trace_hash": "cb9c44d8e827619d3bc0cba37826abc5a9c40aa6c2b0d8666266517ca3b8bcff"
+    },
+    {
+      "density": 100,
+      "seed": 710010,
+      "layout": "C8",
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_100\\seed_710010\\C8",
+      "input_source_sha256": {
+        "attack_ground_truth.csv.gz": "1fd717343fc215f7e992734f772a4e49eb7fc0c8f72b3f8320a89271e12aae86",
+        "generated_messages.csv.gz": "732ead5e652e2ca73c116586aad7612c0d4638d00af67743c110755789cf724e",
+        "mobility_trace.csv.gz": "4cccd0f6c1a4e23b287767d8ac221e8c904aa3937134ea33d52844c71488f637",
+        "shared_detection_trace.jsonl.gz": "ae341525c11802ff176476b15564e904dc37ed85dc362cfa2be25af5d9e4bd58"
+      },
+      "trace_hash": "b011c05a9e09796afd889e014faff6f7ef5c73e9a3fa0ebee046ca2d679f554d"
+    }
+  ]
+}
