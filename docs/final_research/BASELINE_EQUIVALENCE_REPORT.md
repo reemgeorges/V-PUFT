@@ -20,6 +20,14 @@ C cell has run. The pilot will not bypass the 2 GiB available-RAM threshold.
   for both C100 and Distributed. The reference records C100 P95 E2E
   14,157.012590687404 ms and 42.88429752066116 messages/case. These are
   historical observations, not calibration targets.
+- The prepared clean A1 configuration serializes to SHA-256
+  `98e825b30461b224285763c7d6dc6a915a78fd38851b64d0d916450150aced82`,
+  which differs from the V5 full-object hash above. Direct source inspection
+  shows that V5 serializes additional abandoned evidence-availability fields
+  and uses its own membership epoch. The frozen evidence, detector, policy, and
+  network fields must be compared field by field; a full-object hash mismatch
+  alone is not a scientific decision-rule mismatch. Runtime equivalence is
+  still unproven.
 
 ## Prepared replay
 

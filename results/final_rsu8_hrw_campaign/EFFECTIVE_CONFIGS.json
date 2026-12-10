@@ -1,0 +1,17 @@
+{
+  "A0": {
+    "backhaul_ms": 100.0,
+    "base": "frozen_dataset_b_effective_config",
+    "config_sha256": "48b201383a757ec55913978b02390e978ff69cbf0c9c8b42760d229b3cfac823"
+  },
+  "A1": {
+    "base": "frozen_dataset_b_effective_config",
+    "config_sha256": "98e825b30461b224285763c7d6dc6a915a78fd38851b64d0d916450150aced82",
+    "coordinator_strategy": "first_observer_then_hash"
+  },
+  "A2": {
+    "status": "pending_hrw_integration_and_timeout_freeze"
+  },
+  "sensitivity_effective_configs": "pending_runtime_commit_and_timeout_freeze",
+  "status": "partial_baseline_only"
+}

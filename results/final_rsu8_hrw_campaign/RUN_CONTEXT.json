@@ -1,0 +1,11 @@
+{
+  "campaign_id": "final-rsu8-hrw-ps-dataset-c-v1",
+  "completed_verified_cells": 0,
+  "expected_cells": 582,
+  "layout": "C8",
+  "no_experiment_executed_by_bootstrap": true,
+  "prepared_from_commit": "e5a7eec06fdfeedb5e58667c69aa0a81b62f94d1",
+  "runtime_cell_ids_pending_code_and_effective_config_freeze": true,
+  "status": "planned_only",
+  "trace_manifest_sha256": "600971d68d923305aa2a22e327d68f5eeb853b58a84cc8e7404be4190d6d32ea"
+}
