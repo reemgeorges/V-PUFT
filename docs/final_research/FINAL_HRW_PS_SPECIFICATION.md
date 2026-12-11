@@ -1,9 +1,9 @@
 # HRW-Based Primary–Standby Evidence Coordination
 
-Status: approved design, with deterministic ranking implemented and tested. The
-architecture is **not yet integrated** into the simulator; Phase 3 baseline
-equivalence must pass first. This document records the protocol contract for
-implementation and validation.
+Status: Phase 3 matched baseline gate passed. Deterministic ranking and the
+normal A2 forwarding path are implemented and tested. Reactive recovery,
+fault injection, timeout calibration, and campaign execution remain pending.
+This document records the protocol contract for implementation and validation.
 
 ## Scientific scope
 
@@ -82,7 +82,7 @@ are outside this study.
 
 ## Validation gate
 
-No Dataset C cell may run until matched A0/A1 baseline equivalence is examined,
-the HRW normal and fault tests pass, the timeout is frozen, and the resource
-gate passes. The present implementation covers only ranking and trace/pilot
-preparation, so no HRW outcome is yet measured.
+No Dataset C cell may run until the HRW normal and fault tests pass, the timeout
+is frozen, and the resource gate passes. Four A0/A1 matched baseline pilots
+pass the V5 comparison. The present A2 implementation has only the normal
+forwarding path; no HRW Dataset C outcome is yet measured.

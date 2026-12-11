@@ -36,3 +36,12 @@ def build_primary_original_evidence_config() -> ResearchConfig:
         if getattr(final, field) != getattr(frozen, field):
             raise RuntimeError(f"Frozen Dataset B scientific field changed: {field}")
     return final
+
+
+def build_hrw_ps_config() -> ResearchConfig:
+    """Use the frozen C8 baseline with HRW assignment enabled."""
+    baseline = build_primary_original_evidence_config()
+    result = replace(baseline, distributed_extension=replace(
+        baseline.distributed_extension, coordinator_strategy="hrw_primary_standby"))
+    result.validate()
+    return result

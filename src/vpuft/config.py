@@ -265,7 +265,9 @@ class ResearchConfig:
             raise ValueError("malicious_ratio must be within [0, 1]")
         if not 0 <= self.security.compromised_witness_ratio <= 1:
             raise ValueError("compromised_witness_ratio must be within [0, 1]")
-        if self.distributed_extension.coordinator_strategy not in {"first_observer_then_hash", "case_hash"}:
+        if self.distributed_extension.coordinator_strategy not in {
+            "first_observer_then_hash", "case_hash", "hrw_primary_standby"
+        }:
             raise ValueError("Unsupported distributed coordinator strategy")
         sensing_only = tuple(self.distributed_extension.sensing_only_rsu_ids)
         if len(set(sensing_only)) != len(sensing_only):
