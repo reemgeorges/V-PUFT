@@ -74,13 +74,16 @@ def _write(path: Path, value) -> None:
 def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str,
             staging: str, code_commit: str, hrw_fault_profile: str,
             hrw_delivery_timeout_seconds: float | None,
-            hrw_progress_timeout_seconds: float | None, connection) -> None:
+            hrw_progress_timeout_seconds: float | None, connection,
+            cell: dict | None = None) -> None:
     try:
         from vpuft.architectures.centralized import CentralizedVPUFT
         from vpuft.architectures.distributed_extension import DistributedRSUExtendedVPUFT
+        from vpuft.architectures.original_fault import DistributedOriginalFaultVPUFT
         from vpuft.architectures.hrw_ps import DistributedHRWPSVPUFT
         from vpuft.crypto import KeyRegistry
         from vpuft.final_rsu8 import build_primary_original_evidence_config, build_hrw_ps_config
+        from vpuft.final_cell_config import build_effective_cell_config
         from vpuft.final_trace import load_verified_c8_events, load_verified_paired_c6_case_times
         from vpuft.final_central_crn import central_availability_draws, paired_central_availability
         from vpuft.hrw_recovery import HRWPSSettings
@@ -88,24 +91,34 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
         from vpuft.trace import build_trace_bundle
 
         events, trace_hash = load_verified_c8_events(trace_manifest, density, seed)
-        base = (build_hrw_ps_config() if architecture_name == "A2"
-                else build_primary_original_evidence_config())
-        config = (replace(base, network=replace(base.network, central_backhaul_extra_latency_ms=100.0))
-                  if architecture_name == "A0" else base)
+        if cell is None:
+            base = (build_hrw_ps_config() if architecture_name == "A2"
+                    else build_primary_original_evidence_config())
+            config = (replace(base, network=replace(
+                base.network, central_backhaul_extra_latency_ms=100.0))
+                if architecture_name == "A0" else base)
+            cell_settings = None
+        else:
+            if cell["architecture"] != architecture_name or cell["density"] != density or cell["seed"] != seed:
+                raise ValueError("Cell identity differs from worker inputs")
+            config, cell_settings = build_effective_cell_config(cell)
         keys = KeyRegistry(config.security.deterministic_master_seed)
         bundle = build_trace_bundle(events, keys, window_seconds=15.0)
         cases = bundle.rsu_cases
         if not cases or bundle.seed != seed:
             raise ValueError("C8 replay has no matching runtime RSU cases")
-        hrw_settings = (HRWPSSettings(
+        fault_settings = (HRWPSSettings(
             fault_profile=hrw_fault_profile,
             delivery_timeout_seconds=hrw_delivery_timeout_seconds,
             progress_timeout_seconds=hrw_progress_timeout_seconds,
-        ) if architecture_name == "A2" else None)
+        ) if cell is None and (architecture_name == "A2" or
+             (architecture_name == "A1" and hrw_fault_profile != "normal"))
+             else cell_settings)
         architecture = (CentralizedVPUFT(config, keys) if architecture_name == "A0"
-                        else DistributedHRWPSVPUFT(config, keys, settings=hrw_settings)
+                        else DistributedHRWPSVPUFT(config, keys, settings=fault_settings)
                         if architecture_name == "A2"
-                        else DistributedRSUExtendedVPUFT(config, keys))
+                        else DistributedOriginalFaultVPUFT(config, keys, settings=fault_settings)
+                        if fault_settings else DistributedRSUExtendedVPUFT(config, keys))
         qualifications = []
         original_qualify = architecture.engine.qualify
 
@@ -140,15 +153,21 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
                    "effective_config_sha256": hashlib.sha256(json.dumps(
                        _jsonable(config), ensure_ascii=False, sort_keys=True,
                        separators=(",", ":")).encode("utf-8")).hexdigest(),
-                   "profile": ("hrw_ps_recovery_pilot" if hrw_settings and hrw_settings.recovery_enabled
+                   "profile": ("hrw_ps_recovery_pilot" if architecture_name == "A2"
+                               and fault_settings and fault_settings.recovery_enabled
                                else "hrw_ps_normal_path_only" if architecture_name == "A2"
+                               else "original_coordinator_fault_pilot" if fault_settings
                                else "primary_original_evidence"),
-                   "pilot_only": True,
-                   "hrw_settings": _jsonable(hrw_settings) if hrw_settings else None,
-                   "hrw_settings_sha256": (hashlib.sha256(json.dumps(
-                       _jsonable(hrw_settings), sort_keys=True,
+                   "pilot_only": cell is None,
+                   "campaign_cell": cell is not None,
+                   "stage": cell["stage"] if cell else None,
+                   "sensitivity_factor": cell.get("sensitivity_factor", "") if cell else None,
+                   "sensitivity_level": cell.get("sensitivity_level", "baseline") if cell else None,
+                   "coordinator_fault_settings": _jsonable(fault_settings) if fault_settings else None,
+                   "coordinator_fault_settings_sha256": (hashlib.sha256(json.dumps(
+                       _jsonable(fault_settings), sort_keys=True,
                        separators=(",", ":")).encode("utf-8")).hexdigest()
-                       if hrw_settings else None),
+                       if fault_settings else None),
                    "central_availability_crn_policy": (
                        "union_case_id_sorted_open_time_case_id_v1" if architecture_name == "A0"
                        else "not_applicable")}
@@ -188,10 +207,14 @@ def run_pilot(trace_manifest: Path, density: int, seed: int, architecture: str,
         raise ValueError("Pilot architecture must be A0, A1, or A2")
     if timeout_seconds <= 0:
         raise ValueError("Timeout must be positive")
-    if architecture != "A2" and (hrw_fault_profile != "normal" or
+    if architecture == "A0" and (hrw_fault_profile != "normal" or
                                   hrw_delivery_timeout_seconds is not None or
                                   hrw_progress_timeout_seconds is not None):
-        raise ValueError("HRW settings require architecture A2")
+        raise ValueError("Coordinator fault settings require distributed architecture")
+    if architecture == "A1" and hrw_fault_profile == "normal" and (
+            hrw_delivery_timeout_seconds is not None or
+            hrw_progress_timeout_seconds is not None):
+        raise ValueError("Normal A1 must use its frozen baseline configuration")
     trace_manifest = Path(trace_manifest).resolve()
     output = Path(output).resolve()
     if output.exists():

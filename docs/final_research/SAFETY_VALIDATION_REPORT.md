@@ -22,9 +22,22 @@ the 582-cell manifest and from all final scientific claims. The prior
 binding and is preserved for audit. The corrected output is in its `_v2`
 directory.
 
-Remaining gates: equivalent A1 fault injection, resource tests at low,
-medium, and high density, frozen timeout, a full campaign runner with per-cell
-resource gates and verified resume, and all 582 valid cells. The directed
+An A1 fault wrapper now injects the same named coordinator-function faults
+into a fixed validator identity while retaining the original A1 protocol for
+normal cells. In the density-20 ACK-stall pilot, 25 A1 cases targeted that
+coordinator, each producing an explicit pre-QE failure; 76 modeled fault ACK
+attempts were recorded. This pilot is also excluded from Dataset C. The
+normal A1 implementation was not replaced. The complete lightweight suite
+passed 103 tests with one slow live pilot deselected.
+
+A2 normal resource pilots at densities 20, 60, and 100 with the proposed
+timeouts had zero recovery activations. Their Method B confusion counts were,
+respectively, (TP, FP, TN, FN) = (7, 0, 79, 2), (20, 0, 237, 6), and
+(30, 0, 393, 14). These values are retained as diagnostic observations.
+
+Remaining gates: a full campaign runner with per-cell resource gates and
+verified resume, additional peak-memory diagnostics, and all 582 valid
+cells. The directed
 omission test confirms that ACK and status progress cannot prove that the
 collector submitted all evidence. This mechanism is not a Byzantine-safe
 view-change or evidence-availability guarantee.

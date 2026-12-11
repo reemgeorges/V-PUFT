@@ -114,6 +114,7 @@ class DistributedRSUExtendedVPUFT(Architecture):
         coordinator_counts = {validator: 0 for validator in validators}
         hrw_settings = getattr(self, "hrw_settings", None)
         hrw_recovery = bool(hrw_settings and hrw_settings.recovery_enabled)
+        original_fault_settings = getattr(self, "original_fault_settings", None)
         counters["hrw_recovery_activations"] = 0
         counters["hrw_false_recovery_activations"] = 0
         counters["hrw_recovered_attestations"] = 0
@@ -414,6 +415,45 @@ class DistributedRSUExtendedVPUFT(Architecture):
         def case_ready(ctx: dict) -> None:
             if ctx.get("finalization_started"):
                 return
+            if ctx.get("original_fault_active"):
+                profile = original_fault_settings.fault_profile
+                if profile == "transient_delay" and not ctx.get("transient_delay_elapsed"):
+                    if not ctx.get("transient_delay_scheduled"):
+                        ctx["transient_delay_scheduled"] = True
+
+                        def original_delayed_ready(ctx=ctx):
+                            ctx["transient_delay_elapsed"] = True
+                            case_ready(ctx)
+
+                        scheduler.schedule(
+                            max(scheduler.now, ctx["case"].opened_at + 15.0)
+                            + 2.0 * original_fault_settings.progress_timeout_seconds,
+                            original_delayed_ready, phase_rank=30,
+                            case_order_index=ctx["index"],
+                            key=f"original-transient-ready:{ctx['case'].case_id}",
+                        )
+                    return
+                if profile in {"coordinator_crash", "ack_then_stall"}:
+                    ctx["finalization_started"] = True
+                    case = ctx["case"]
+                    previous = self.state_machine.get(case.vehicle_id).state
+                    decisions.append(TrustDecision(
+                        case_id=case.case_id, vehicle_id=case.vehicle_id,
+                        architecture=self.name, previous_state=previous,
+                        new_state=previous, detected_at=ctx["detected_at"],
+                        qualified_at=None, finalized_at=None,
+                        ledger_available_at=None, decision_margin=0.0,
+                        committed=False, reason=f"injected_{profile}",
+                        metadata={
+                            "evidence_coordinator": ctx["coordinator"],
+                            "coordinator_function_failed": True,
+                            "pre_qe_failure": True,
+                            "attempted_attestations": len(ctx["clean"].attestations),
+                            "arrived_attestations": len(ctx["delivered_attestations"]),
+                            "validator_requalification": False,
+                        },
+                    ))
+                    return
             if hrw_recovery and ctx.get("fault_active") and ctx.get("coordinator") == ctx.get("primary"):
                 profile = hrw_settings.fault_profile
                 if profile in {"coordinator_crash", "ack_then_stall"}:
@@ -548,6 +588,39 @@ class DistributedRSUExtendedVPUFT(Architecture):
                 "pending": len(clean.attestations),
                 "delivered_attestations": [],
             }
+            if original_fault_settings is not None:
+                ctx["original_fault_active"] = (
+                    original_fault_settings.fault_profile != "normal"
+                    and coordinator == original_fault_settings.fault_target_validator_id
+                )
+
+            def original_forwarding_done(*, ctx=ctx, case=case, index=index) -> None:
+                if (ctx.get("original_fault_active")
+                        and original_fault_settings.fault_profile == "ack_then_stall"):
+                    for source_rsu in {att.validator_rsu_id for att in ctx["clean"].attestations}:
+                        if source_rsu == ctx["coordinator"]:
+                            continue
+                        transport.send_async(
+                            message_type="FAULT_INJECTION_ACK",
+                            sender=ctx["coordinator"], receiver=source_rsu,
+                            case_id=case.case_id, sent_at=scheduler.now,
+                            size_bytes=96,
+                            random_key=f"original-fault-ack:{case.case_id}:{source_rsu}",
+                            on_complete=lambda _message, _resolved_at: None,
+                            case_order_index=index, phase_rank=25,
+                        )
+                ready_at = scheduler.now
+                if (ctx.get("original_fault_active")
+                        and original_fault_settings.fault_profile != "transient_delay"):
+                    timeout = (original_fault_settings.delivery_timeout_seconds
+                               if original_fault_settings.fault_profile == "coordinator_crash"
+                               else original_fault_settings.progress_timeout_seconds)
+                    ready_at = max(ready_at, case.opened_at + 15.0) + timeout
+                scheduler.schedule(
+                    ready_at, lambda ctx=ctx: case_ready(ctx),
+                    phase_rank=30, case_order_index=index,
+                    key=f"distributed-ready:{case.case_id}",
+                )
 
             if hrw_recovery:
                 standby = self._select_standby(clean)
@@ -738,22 +811,19 @@ class DistributedRSUExtendedVPUFT(Architecture):
             for attestation in clean.attestations:
                 if attestation.validator_rsu_id == coordinator:
                     def local_complete(*, ctx=ctx, attestation=attestation,
-                                       forwarding_done=forwarding_done if hrw_recovery else None) -> None:
-                        if not (hrw_recovery and ctx["fault_active"] and
-                                hrw_settings.fault_profile == "coordinator_crash"):
+                                       forwarding_done=forwarding_done if hrw_recovery else None,
+                                       original_forwarding_done=original_forwarding_done) -> None:
+                        if not ((hrw_recovery and ctx["fault_active"] and
+                                 hrw_settings.fault_profile == "coordinator_crash")
+                                or (ctx.get("original_fault_active") and
+                                    original_fault_settings.fault_profile == "coordinator_crash")):
                             ctx["delivered_attestations"].append(attestation)
                         ctx["pending"] -= 1
                         if ctx["pending"] == 0:
                             if hrw_recovery:
                                 forwarding_done()
                             else:
-                                scheduler.schedule(
-                                    scheduler.now,
-                                    lambda ctx=ctx: case_ready(ctx),
-                                    phase_rank=30,
-                                    case_order_index=ctx["index"],
-                                    key=f"distributed-ready:{ctx['case'].case_id}",
-                                )
+                                original_forwarding_done()
 
                     scheduler.schedule(
                         attestation.observed_at,
@@ -766,10 +836,13 @@ class DistributedRSUExtendedVPUFT(Architecture):
 
                 def evidence_complete(message, _resolved_at, *, ctx=ctx, attestation=attestation,
                                       forwarding_done=forwarding_done if hrw_recovery else None,
-                                      activate_recovery=activate_recovery if hrw_recovery else None) -> None:
+                                      activate_recovery=activate_recovery if hrw_recovery else None,
+                                      original_forwarding_done=original_forwarding_done) -> None:
                     if (message.delivered_at is not None and not
-                            (hrw_recovery and ctx["fault_active"] and
-                             hrw_settings.fault_profile == "coordinator_crash")):
+                            ((hrw_recovery and ctx["fault_active"] and
+                              hrw_settings.fault_profile == "coordinator_crash")
+                             or (ctx.get("original_fault_active") and
+                                 original_fault_settings.fault_profile == "coordinator_crash"))):
                         ctx["delivered_attestations"].append(attestation)
                     if hrw_recovery and message.delivered_at is None:
                         activate_recovery()
@@ -778,13 +851,7 @@ class DistributedRSUExtendedVPUFT(Architecture):
                         if hrw_recovery:
                             forwarding_done()
                         else:
-                            scheduler.schedule(
-                                scheduler.now,
-                                lambda ctx=ctx: case_ready(ctx),
-                                phase_rank=30,
-                                case_order_index=ctx["index"],
-                                key=f"distributed-ready:{ctx['case'].case_id}",
-                            )
+                            original_forwarding_done()
 
                 transport.send_async(
                     message_type="RSU_EVIDENCE_EXCHANGE",
