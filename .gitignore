@@ -37,3 +37,6 @@ results/density_smoke_check/
 # Recoverable local Git bundle; listed and hashed in Phase 0 manifests.
 research_archive/final_research_*.bundle
 research_archive/local_changes_*.zip
+
+# Large local Phase 3 baseline pilot outputs; compact status stays versioned.
+results/final_rsu8_hrw_campaign/pilots/

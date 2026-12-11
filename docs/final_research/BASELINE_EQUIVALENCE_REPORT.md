@@ -1,8 +1,9 @@
-# Clean RSU8 baseline equivalence — pending live pilot
+# Clean RSU8 baseline equivalence — three pilots passed
 
-**Gate status: BLOCKED by the measured RAM preflight.** No equivalence pass is
-claimed, no `baseline-rsu8-original` reference has been created, and no Dataset
-C cell has run. The pilot will not bypass the 2 GiB available-RAM threshold.
+**Gate status: INCOMPLETE.** Three matched pilots pass; the density-100 A0 pilot
+is pending because the measured available RAM fell below 2 GiB. No final
+equivalence pass is claimed, no `baseline-rsu8-original` reference has been
+created, and no Dataset C cell has run.
 
 ## Reference provenance
 
@@ -54,4 +55,25 @@ discrepancy and its cause before declaring equivalence. A mismatch may arise
 from a deliberate security correction; it must not be hidden by threshold
 tuning.
 
-The live baseline result and comparison table are **not yet available**.
+## Measured pilot comparisons
+
+Each result was produced by one isolated child process from C8 density/seed
+input, then checked against the read-only V5 `primary_original_evidence`
+reference. The comparison verifies the pilot output SHA-256 manifest, raw trace
+hash, 40 comparable metrics, all case IDs and ground truth, ten decision fields
+per case, first QE result per case, and delivered evidence row content keyed by
+case, root, source, and observation time. The comparison does not yet compare
+AttestationID directly. Host runtime is excluded because it is diagnostic.
+
+| Pilot | V5 comparison | Metrics | Decision fields | First QE cases | Delivered evidence rows | TP/FP/TN/FN |
+|---|---|---:|---:|---:|---:|---|
+| A0, d20, 710001 | PASS | 40 | 1,210 | 121 | 5,092 | 7/0/79/2 |
+| A1, d20, 710001 | PASS | 40 | 1,210 | 121 | 5,092 | 7/0/79/2 |
+| A1, d100, 710001 | PASS | 40 | 5,740 | 574 | 20,779 | 30/0/393/14 |
+| A0, d100, 710001 | PENDING | — | — | — | — | — |
+
+The three `REFERENCE_COMPARISON.json` records and each complete pilot directory
+are preserved under `results/final_rsu8_hrw_campaign/pilots/`. These are
+diagnostic Phase 3 outputs, **not** cells in the 582-cell Dataset C manifest.
+The two completed density-20 pilots will not be rerun. The pending density-100
+A0 pilot must pass the resource preflight before execution.
