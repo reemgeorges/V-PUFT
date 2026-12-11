@@ -74,7 +74,7 @@ def main() -> int:
     python = Path(sys.executable).resolve()
     next_pilot = next_baseline_pilot(CAMPAIGN / "pilots")
     if next_pilot is None:
-        resume = "Baseline pilot set complete; validate report and freeze clean RSU8 baseline"
+        resume = f"& '{python}' scripts/record_final_campaign_preflight.py"
     else:
         architecture, density, seed = next_pilot
         basename = f"baseline_{architecture}_d{density}_s{seed}"
@@ -87,7 +87,8 @@ def main() -> int:
     status = {
         "campaign_id": spec["campaign_id"],
         "current_commit": commit,
-        "current_phase": "Phase 3 baseline equivalence pending",
+        "current_phase": ("Phase 3 baseline equivalence pending" if next_pilot
+                          else "Phase 4 HRW-PS integration"),
         "current_environment_identifier": resource["environment_identifier"],
         "active_runner_identity": None,
         "active_cell": None,
@@ -105,12 +106,12 @@ def main() -> int:
         },
         "last_progress_timestamp_utc": now,
         "resource_state": resource,
-        "active_blocker": blocker or "Baseline equivalence gate has not passed",
+        "active_blocker": blocker if next_pilot else None,
         "retry_count": 0,
         "exact_safe_resume_command": resume,
         "durable_output_location": str(CAMPAIGN),
         "next_required_action": ("Run and compare the next baseline pilot after the resource gate passes"
-                                 if next_pilot else "Review complete pilot set and freeze clean RSU8 baseline"),
+                                 if next_pilot else "Freeze clean RSU8 baseline and integrate HRW-PS"),
         "scientific_results_present": False,
     }
     write_atomic(CAMPAIGN / "RESOURCE_PROFILE.json", resource)

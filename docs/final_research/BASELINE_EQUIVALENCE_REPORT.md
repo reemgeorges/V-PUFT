@@ -1,9 +1,10 @@
-# Clean RSU8 baseline equivalence — three pilots passed
+# Clean RSU8 baseline equivalence — matched pilot gate passed
 
-**Gate status: INCOMPLETE.** Three matched pilots pass; the density-100 A0 pilot
-is pending because the measured available RAM fell below 2 GiB. No final
-equivalence pass is claimed, no `baseline-rsu8-original` reference has been
-created, and no Dataset C cell has run.
+**Gate status: PASS for the four preregistered matched pilots.** A0 and A1 at
+densities 20 and 100, seed 710001, match the V5 `primary_original_evidence`
+reference on all recorded comparable fields. This is a pilot equivalence gate,
+not a claim that every possible trace produces identical results. No Dataset C
+cell has run.
 
 ## Reference provenance
 
@@ -70,10 +71,23 @@ AttestationID directly. Host runtime is excluded because it is diagnostic.
 | A0, d20, 710001 | PASS | 40 | 1,210 | 121 | 5,092 | 7/0/79/2 |
 | A1, d20, 710001 | PASS | 40 | 1,210 | 121 | 5,092 | 7/0/79/2 |
 | A1, d100, 710001 | PASS | 40 | 5,740 | 574 | 20,779 | 30/0/393/14 |
-| A0, d100, 710001 | PENDING | — | — | — | — | — |
+| A0, d100, 710001 | PASS | 40 | 5,740 | 574 | 20,779 | 30/0/393/14 |
 
-The three `REFERENCE_COMPARISON.json` records and each complete pilot directory
+The four `REFERENCE_COMPARISON.json` records and each complete pilot directory
 are preserved under `results/final_rsu8_hrw_campaign/pilots/`. These are
 diagnostic Phase 3 outputs, **not** cells in the 582-cell Dataset C manifest.
-The two completed density-20 pilots will not be rerun. The pending density-100
-A0 pilot must pass the resource preflight before execution.
+The completed pilots will not be rerun. The baseline reference is to be tagged
+at the validated clean implementation commit before HRW-PS integration.
+
+## Scope and limits of the gate
+
+The 40 matched metrics include TP/TN/FP/FN, Method B precision/recall/FRR/F1/MCC,
+messages, bytes, PDR, simulated latency, consensus success and liveness counts,
+ledger blocks, and ledger consistency delay. Case IDs, ground truth, ten trust
+decision fields per case, first QE outcomes and reasons, and delivered evidence
+rows also match. The pilot stores complete consensus and transport records;
+the historical compact reference does not expose every individual consensus
+message for byte-for-byte comparison. AttestationID is retained in the pilot
+input cases; the historical delivered-evidence CSV row comparison uses case,
+root, source, observation time, and evidence fields rather than AttestationID.
+Those distinctions remain explicit for the final validation audit.

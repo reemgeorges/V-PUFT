@@ -1,9 +1,9 @@
 {
-  "available_ram_bytes": 1454358528,
-  "cell_resource_gate_passed": false,
+  "available_ram_bytes": 3671773184,
+  "cell_resource_gate_passed": true,
   "environment_identifier": "local-windows",
-  "free_disk_bytes": 53897437184,
-  "measured_at_utc": "2026-12-11T09:59:51.234031+00:00",
+  "free_disk_bytes": 59482210304,
+  "measured_at_utc": "2026-12-11T10:13:44.382905+00:00",
   "measurement_scope": "host available RAM and campaign-volume free disk; no cell launched",
   "required_free_disk_bytes": 20000000000,
   "required_ram_bytes": 2147483648
