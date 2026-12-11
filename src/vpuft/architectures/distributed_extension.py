@@ -112,6 +112,13 @@ class DistributedRSUExtendedVPUFT(Architecture):
             "evidence_guard_rejections": 0,
         }
         coordinator_counts = {validator: 0 for validator in validators}
+        hrw_settings = getattr(self, "hrw_settings", None)
+        hrw_recovery = bool(hrw_settings and hrw_settings.recovery_enabled)
+        counters["hrw_recovery_activations"] = 0
+        counters["hrw_false_recovery_activations"] = 0
+        counters["hrw_recovered_attestations"] = 0
+        counters["hrw_deliberate_omissions"] = 0
+        counters["hrw_buffer_overflow_attestations"] = 0
 
         ordered_cases = sorted(cases, key=lambda item: (item.opened_at, item.case_id))
         case_order = {case.case_id: index for index, case in enumerate(ordered_cases)}
@@ -405,8 +412,41 @@ class DistributedRSUExtendedVPUFT(Architecture):
                 )
 
         def case_ready(ctx: dict) -> None:
+            if ctx.get("finalization_started"):
+                return
+            if hrw_recovery and ctx.get("fault_active") and ctx.get("coordinator") == ctx.get("primary"):
+                profile = hrw_settings.fault_profile
+                if profile in {"coordinator_crash", "ack_then_stall"}:
+                    return
+                if profile == "transient_delay" and not ctx.get("transient_delay_elapsed"):
+                    if not ctx.get("transient_delay_scheduled"):
+                        ctx["transient_delay_scheduled"] = True
+
+                        def delayed_ready(ctx=ctx):
+                            ctx["transient_delay_elapsed"] = True
+                            case_ready(ctx)
+
+                        scheduler.schedule(
+                            max(scheduler.now, ctx["case"].opened_at + 15.0)
+                            + 2.0 * hrw_settings.progress_timeout_seconds,
+                            delayed_ready, phase_rank=30, case_order_index=ctx["index"],
+                            key=f"hrw-transient-ready:{ctx['case'].case_id}",
+                        )
+                    return
+            ctx["finalization_started"] = True
+            ctx["progress"] = True
             case = ctx["case"]
             clean = ctx["clean"]
+            if (hrw_recovery and ctx.get("fault_active")
+                    and hrw_settings.fault_profile == "deliberate_omission"
+                    and ctx["coordinator"] == ctx["primary"]
+                    and ctx["delivered_attestations"]):
+                # Directed limitation test only: the coordinator hides one
+                # received attestation while honestly reporting case progress.
+                omitted = min(ctx["delivered_attestations"],
+                              key=lambda att: att.attestation_id)
+                ctx["delivered_attestations"].remove(omitted)
+                counters["hrw_deliberate_omissions"] += 1
             delivered_case = self.subset_case(clean, ctx["delivered_attestations"])
             ctx["delivered_case"] = delivered_case
             ctx["qualified_at"] = scheduler.now
@@ -509,6 +549,182 @@ class DistributedRSUExtendedVPUFT(Architecture):
                 "delivered_attestations": [],
             }
 
+            if hrw_recovery:
+                standby = self._select_standby(clean)
+                ctx.update({
+                    "primary": coordinator,
+                    "standby": standby,
+                    "fault_active": (hrw_settings.fault_profile != "normal" and
+                                     coordinator == hrw_settings.fault_target_validator_id),
+                    "recovery_active": False,
+                    "finalization_started": False,
+                    "progress": False,
+                    "acked_sources": set(),
+                    "buffered_by_rsu": {},
+                })
+                for att in clean.attestations:
+                    buffer = ctx["buffered_by_rsu"].setdefault(att.validator_rsu_id, [])
+                    if len(buffer) < hrw_settings.local_buffer_limit:
+                        buffer.append(att)
+                    else:
+                        counters["hrw_buffer_overflow_attestations"] += 1
+
+                def activate_recovery(*, ctx=ctx, case=case, index=index) -> None:
+                    if ctx["recovery_active"]:
+                        return
+                    ctx["recovery_active"] = True
+                    counters["hrw_recovery_activations"] += 1
+                    if ctx["finalization_started"]:
+                        counters["hrw_false_recovery_activations"] += 1
+                        return
+                    groups = ctx["buffered_by_rsu"]
+                    remaining = {"count": len(groups)}
+                    recovered: dict[str, object] = {}
+
+                    def complete_source() -> None:
+                        remaining["count"] -= 1
+                        if remaining["count"] == 0:
+                            ctx["coordinator"] = ctx["standby"]
+                            ctx["delivered_attestations"] = list(recovered.values())
+                            counters["hrw_recovered_attestations"] += len(recovered)
+                            scheduler.schedule(
+                                scheduler.now, lambda ctx=ctx: case_ready(ctx),
+                                phase_rank=30, case_order_index=index,
+                                key=f"hrw-recovered-ready:{case.case_id}",
+                            )
+
+                    if not groups:
+                        ctx["coordinator"] = ctx["standby"]
+                        scheduler.schedule(scheduler.now, lambda ctx=ctx: case_ready(ctx),
+                                           phase_rank=30, case_order_index=index,
+                                           key=f"hrw-empty-recovery:{case.case_id}")
+                        return
+                    for source_rsu, buffered in groups.items():
+                        if (ctx["fault_active"] and hrw_settings.fault_profile == "coordinator_crash"
+                                and source_rsu == ctx["primary"]):
+                            complete_source()
+                            continue
+
+                        def evidence_response(message, _resolved_at, *, buffered=buffered):
+                            if message.delivered_at is not None:
+                                for att in buffered:
+                                    recovered.setdefault(att.attestation_id, att)
+                            complete_source()
+
+                        def request_complete(message, _resolved_at, *, source_rsu=source_rsu,
+                                             buffered=buffered):
+                            if message.delivered_at is None:
+                                complete_source()
+                                return
+                            transport.send_async(
+                                message_type="HRW_RECOVERY_EVIDENCE",
+                                sender=source_rsu, receiver=ctx["standby"],
+                                case_id=case.case_id, sent_at=scheduler.now,
+                                size_bytes=max(704, 704 * len(buffered)),
+                                random_key=f"hrw-recovery-evidence:{case.case_id}:{source_rsu}",
+                                on_complete=evidence_response, case_order_index=index,
+                                phase_rank=20,
+                            )
+
+                        if source_rsu == ctx["standby"]:
+                            for att in buffered:
+                                recovered.setdefault(att.attestation_id, att)
+                            complete_source()
+                        else:
+                            transport.send_async(
+                                message_type="HRW_RECOVERY_REQUEST",
+                                sender=ctx["standby"], receiver=source_rsu,
+                                case_id=case.case_id, sent_at=scheduler.now,
+                                size_bytes=128,
+                                random_key=f"hrw-recovery-request:{case.case_id}:{source_rsu}",
+                                on_complete=request_complete, case_order_index=index,
+                                phase_rank=20,
+                            )
+
+                def send_status_query(source_rsu: str, *, ctx=ctx, case=case, index=index,
+                                      activate_recovery=activate_recovery) -> None:
+                    if ctx["recovery_active"]:
+                        return
+
+                    def query_complete(message, _resolved_at):
+                        if message.delivered_at is None:
+                            activate_recovery()
+                            return
+                        reported_progress = bool(ctx["progress"])
+
+                        def response_complete(response, _response_at,
+                                              *, activate_recovery=activate_recovery):
+                            if response.delivered_at is None or not reported_progress:
+                                activate_recovery()
+
+                        transport.send_async(
+                            message_type="HRW_STATUS_RESPONSE",
+                            sender=ctx["primary"], receiver=source_rsu,
+                            case_id=case.case_id, sent_at=scheduler.now,
+                            size_bytes=96,
+                            random_key=f"hrw-status-response:{case.case_id}:{source_rsu}",
+                            on_complete=response_complete, case_order_index=index,
+                            phase_rank=25,
+                        )
+
+                    transport.send_async(
+                        message_type="HRW_STATUS_QUERY",
+                        sender=source_rsu, receiver=ctx["primary"],
+                        case_id=case.case_id, sent_at=scheduler.now,
+                        size_bytes=96,
+                        random_key=f"hrw-status-query:{case.case_id}:{source_rsu}",
+                        on_complete=query_complete, case_order_index=index,
+                        phase_rank=25,
+                    )
+
+                def forwarding_done(*, ctx=ctx, case=case, index=index,
+                                    send_status_query=send_status_query) -> None:
+                    if ctx["recovery_active"]:
+                        return
+                    if ctx["fault_active"] and hrw_settings.fault_profile == "coordinator_crash":
+                        return
+                    for source_rsu in ctx["buffered_by_rsu"]:
+                        if source_rsu == ctx["primary"]:
+                            continue
+
+                        def ack_complete(message, _resolved_at, *, source_rsu=source_rsu,
+                                         send_status_query=send_status_query):
+                            if message.delivered_at is None:
+                                return
+                            ctx["acked_sources"].add(source_rsu)
+                            scheduler.schedule(
+                                max(scheduler.now, case.opened_at + 15.0)
+                                + hrw_settings.progress_timeout_seconds,
+                                lambda source_rsu=source_rsu: send_status_query(source_rsu),
+                                phase_rank=25, case_order_index=index,
+                                key=f"hrw-progress-timeout:{case.case_id}:{source_rsu}",
+                            )
+
+                        transport.send_async(
+                            message_type="HRW_EVIDENCE_ACK",
+                            sender=ctx["primary"], receiver=source_rsu,
+                            case_id=case.case_id, sent_at=scheduler.now,
+                            size_bytes=96,
+                            random_key=f"hrw-evidence-ack:{case.case_id}:{source_rsu}",
+                            on_complete=ack_complete, case_order_index=index,
+                            phase_rank=25,
+                        )
+                    scheduler.schedule(scheduler.now, lambda ctx=ctx: case_ready(ctx),
+                                       phase_rank=30, case_order_index=index,
+                                       key=f"distributed-ready:{case.case_id}")
+
+                for source_rsu in ctx["buffered_by_rsu"]:
+                    if source_rsu == coordinator:
+                        continue
+                    scheduler.schedule(
+                        case.opened_at + 15.0 + hrw_settings.delivery_timeout_seconds,
+                        lambda source_rsu=source_rsu, ctx=ctx,
+                               activate_recovery=activate_recovery: (
+                            activate_recovery() if source_rsu not in ctx["acked_sources"] else None),
+                        phase_rank=26, case_order_index=index,
+                        key=f"hrw-delivery-timeout:{case.case_id}:{source_rsu}",
+                    )
+
             if not clean.attestations:
                 scheduler.schedule(
                     case.opened_at,
@@ -521,17 +737,23 @@ class DistributedRSUExtendedVPUFT(Architecture):
 
             for attestation in clean.attestations:
                 if attestation.validator_rsu_id == coordinator:
-                    def local_complete(*, ctx=ctx, attestation=attestation) -> None:
-                        ctx["delivered_attestations"].append(attestation)
+                    def local_complete(*, ctx=ctx, attestation=attestation,
+                                       forwarding_done=forwarding_done if hrw_recovery else None) -> None:
+                        if not (hrw_recovery and ctx["fault_active"] and
+                                hrw_settings.fault_profile == "coordinator_crash"):
+                            ctx["delivered_attestations"].append(attestation)
                         ctx["pending"] -= 1
                         if ctx["pending"] == 0:
-                            scheduler.schedule(
-                                scheduler.now,
-                                lambda ctx=ctx: case_ready(ctx),
-                                phase_rank=30,
-                                case_order_index=ctx["index"],
-                                key=f"distributed-ready:{ctx['case'].case_id}",
-                            )
+                            if hrw_recovery:
+                                forwarding_done()
+                            else:
+                                scheduler.schedule(
+                                    scheduler.now,
+                                    lambda ctx=ctx: case_ready(ctx),
+                                    phase_rank=30,
+                                    case_order_index=ctx["index"],
+                                    key=f"distributed-ready:{ctx['case'].case_id}",
+                                )
 
                     scheduler.schedule(
                         attestation.observed_at,
@@ -542,18 +764,27 @@ class DistributedRSUExtendedVPUFT(Architecture):
                     )
                     continue
 
-                def evidence_complete(message, _resolved_at, *, ctx=ctx, attestation=attestation) -> None:
-                    if message.delivered_at is not None:
+                def evidence_complete(message, _resolved_at, *, ctx=ctx, attestation=attestation,
+                                      forwarding_done=forwarding_done if hrw_recovery else None,
+                                      activate_recovery=activate_recovery if hrw_recovery else None) -> None:
+                    if (message.delivered_at is not None and not
+                            (hrw_recovery and ctx["fault_active"] and
+                             hrw_settings.fault_profile == "coordinator_crash")):
                         ctx["delivered_attestations"].append(attestation)
+                    if hrw_recovery and message.delivered_at is None:
+                        activate_recovery()
                     ctx["pending"] -= 1
                     if ctx["pending"] == 0:
-                        scheduler.schedule(
-                            scheduler.now,
-                            lambda ctx=ctx: case_ready(ctx),
-                            phase_rank=30,
-                            case_order_index=ctx["index"],
-                            key=f"distributed-ready:{ctx['case'].case_id}",
-                        )
+                        if hrw_recovery:
+                            forwarding_done()
+                        else:
+                            scheduler.schedule(
+                                scheduler.now,
+                                lambda ctx=ctx: case_ready(ctx),
+                                phase_rank=30,
+                                case_order_index=ctx["index"],
+                                key=f"distributed-ready:{ctx['case'].case_id}",
+                            )
 
                 transport.send_async(
                     message_type="RSU_EVIDENCE_EXCHANGE",
@@ -600,6 +831,11 @@ class DistributedRSUExtendedVPUFT(Architecture):
             state_recoveries=counters["recoveries"],
             extension_metrics={
                 "coordinator_counts": coordinator_counts,
+                "hrw_recovery_activations": counters["hrw_recovery_activations"],
+                "hrw_false_recovery_activations": counters["hrw_false_recovery_activations"],
+                "hrw_recovered_attestations": counters["hrw_recovered_attestations"],
+                "hrw_deliberate_omissions": counters["hrw_deliberate_omissions"],
+                "hrw_buffer_overflow_attestations": counters["hrw_buffer_overflow_attestations"],
                 "validator_recheck_failures": counters["recheck_failures"],
                 "evidence_guard_checks": counters["evidence_guard_checks"],
                 "evidence_guard_rejections": counters["evidence_guard_rejections"],

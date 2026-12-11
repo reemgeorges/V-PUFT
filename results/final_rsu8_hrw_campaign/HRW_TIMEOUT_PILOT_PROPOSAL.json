@@ -1,0 +1,41 @@
+{
+  "case_window_seconds": 15.0,
+  "delivery_samples": 17153,
+  "delivery_seconds": {
+    "max": 0.026865768290491587,
+    "p95": 0.0162198725063206,
+    "p99": 0.018878115473578986,
+    "p99_9": 0.021930193290542365
+  },
+  "first_qualification_samples": 525,
+  "measured_at_utc": "2026-12-11T10:23:27.452187+00:00",
+  "progress_after_window_seconds": {
+    "max": 0.0,
+    "p99_9": 0.0
+  },
+  "proposed_delivery_timeout_seconds": 0.094,
+  "proposed_progress_timeout_seconds": 0.144,
+  "selection_rule": "ceil_ms(2 * measured evidence-hop p99.9 + 50 ms); progress=ceil_ms(max(post-window qualification p99.9, 2 * hop p99.9) + 100 ms)",
+  "source_pilots": [
+    {
+      "architecture": "A1",
+      "code_commit": "e745cd0402517f0621515d6e277180094a87d01c",
+      "delivered_samples": 3551,
+      "density": 20,
+      "first_qualification_samples": 88,
+      "seed": 710001,
+      "trace_hash": "428b64c752d7dfd2849cfb27bdae443d83217ae64f7e7f30905a2d5c7ec74bd3"
+    },
+    {
+      "architecture": "A1",
+      "code_commit": "e745cd0402517f0621515d6e277180094a87d01c",
+      "delivered_samples": 13602,
+      "density": 100,
+      "first_qualification_samples": 437,
+      "seed": 710001,
+      "trace_hash": "93e4a38e3581ada8feaad8f368655218c91d8431c32ff29d259ba85b265cdd90"
+    }
+  ],
+  "status": "pilot_calibration_proposal_not_yet_frozen",
+  "uses_recall_or_outcomes_to_select_timeout": false
+}

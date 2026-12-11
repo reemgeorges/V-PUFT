@@ -72,19 +72,24 @@ def _write(path: Path, value) -> None:
 
 
 def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str,
-            staging: str, code_commit: str, connection) -> None:
+            staging: str, code_commit: str, hrw_fault_profile: str,
+            hrw_delivery_timeout_seconds: float | None,
+            hrw_progress_timeout_seconds: float | None, connection) -> None:
     try:
         from vpuft.architectures.centralized import CentralizedVPUFT
         from vpuft.architectures.distributed_extension import DistributedRSUExtendedVPUFT
+        from vpuft.architectures.hrw_ps import DistributedHRWPSVPUFT
         from vpuft.crypto import KeyRegistry
-        from vpuft.final_rsu8 import build_primary_original_evidence_config
+        from vpuft.final_rsu8 import build_primary_original_evidence_config, build_hrw_ps_config
         from vpuft.final_trace import load_verified_c8_events, load_verified_paired_c6_case_times
         from vpuft.final_central_crn import central_availability_draws, paired_central_availability
+        from vpuft.hrw_recovery import HRWPSSettings
         from vpuft.metrics import decision_metrics
         from vpuft.trace import build_trace_bundle
 
         events, trace_hash = load_verified_c8_events(trace_manifest, density, seed)
-        base = build_primary_original_evidence_config()
+        base = (build_hrw_ps_config() if architecture_name == "A2"
+                else build_primary_original_evidence_config())
         config = (replace(base, network=replace(base.network, central_backhaul_extra_latency_ms=100.0))
                   if architecture_name == "A0" else base)
         keys = KeyRegistry(config.security.deterministic_master_seed)
@@ -92,7 +97,14 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
         cases = bundle.rsu_cases
         if not cases or bundle.seed != seed:
             raise ValueError("C8 replay has no matching runtime RSU cases")
+        hrw_settings = (HRWPSSettings(
+            fault_profile=hrw_fault_profile,
+            delivery_timeout_seconds=hrw_delivery_timeout_seconds,
+            progress_timeout_seconds=hrw_progress_timeout_seconds,
+        ) if architecture_name == "A2" else None)
         architecture = (CentralizedVPUFT(config, keys) if architecture_name == "A0"
+                        else DistributedHRWPSVPUFT(config, keys, settings=hrw_settings)
+                        if architecture_name == "A2"
                         else DistributedRSUExtendedVPUFT(config, keys))
         qualifications = []
         original_qualify = architecture.engine.qualify
@@ -128,7 +140,15 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
                    "effective_config_sha256": hashlib.sha256(json.dumps(
                        _jsonable(config), ensure_ascii=False, sort_keys=True,
                        separators=(",", ":")).encode("utf-8")).hexdigest(),
-                   "profile": "primary_original_evidence", "pilot_only": True,
+                   "profile": ("hrw_ps_recovery_pilot" if hrw_settings and hrw_settings.recovery_enabled
+                               else "hrw_ps_normal_path_only" if architecture_name == "A2"
+                               else "primary_original_evidence"),
+                   "pilot_only": True,
+                   "hrw_settings": _jsonable(hrw_settings) if hrw_settings else None,
+                   "hrw_settings_sha256": (hashlib.sha256(json.dumps(
+                       _jsonable(hrw_settings), sort_keys=True,
+                       separators=(",", ":")).encode("utf-8")).hexdigest()
+                       if hrw_settings else None),
                    "central_availability_crn_policy": (
                        "union_case_id_sorted_open_time_case_id_v1" if architecture_name == "A0"
                        else "not_applicable")}
@@ -138,6 +158,7 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
         _write(destination / "decisions.json", result.decisions)
         _write(destination / "evidence.json", result.evidence_rows)
         _write(destination / "consensus.json", result.consensus)
+        _write(destination / "extension_metrics.json", result.extension_metrics)
         _write(destination / "messages.json", result.messages)
         _write(destination / "qualifications.json", qualifications)
         _write(destination / "cases.json", [
@@ -159,11 +180,18 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
 
 
 def run_pilot(trace_manifest: Path, density: int, seed: int, architecture: str,
-              output: Path, *, timeout_seconds: int = 900) -> None:
-    if architecture not in {"A0", "A1"}:
-        raise ValueError("Baseline pilot architecture must be A0 or A1")
+              output: Path, *, timeout_seconds: int = 900,
+              hrw_fault_profile: str = "normal",
+              hrw_delivery_timeout_seconds: float | None = None,
+              hrw_progress_timeout_seconds: float | None = None) -> None:
+    if architecture not in {"A0", "A1", "A2"}:
+        raise ValueError("Pilot architecture must be A0, A1, or A2")
     if timeout_seconds <= 0:
         raise ValueError("Timeout must be positive")
+    if architecture != "A2" and (hrw_fault_profile != "normal" or
+                                  hrw_delivery_timeout_seconds is not None or
+                                  hrw_progress_timeout_seconds is not None):
+        raise ValueError("HRW settings require architecture A2")
     trace_manifest = Path(trace_manifest).resolve()
     output = Path(output).resolve()
     if output.exists():
@@ -181,7 +209,10 @@ def run_pilot(trace_manifest: Path, density: int, seed: int, architecture: str,
     ctx = multiprocessing.get_context("spawn")
     parent, child = ctx.Pipe(duplex=False)
     process = ctx.Process(target=_worker, args=(str(trace_manifest), density, seed,
-                                                architecture, str(staging), code_commit, child))
+                                                architecture, str(staging), code_commit,
+                                                hrw_fault_profile,
+                                                hrw_delivery_timeout_seconds,
+                                                hrw_progress_timeout_seconds, child))
     process.start()
     child.close()
     process.join(timeout_seconds)
@@ -203,12 +234,19 @@ def main() -> int:
     parser.add_argument("--trace-manifest", type=Path, required=True)
     parser.add_argument("--density", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--architecture", choices=("A0", "A1"), required=True)
+    parser.add_argument("--architecture", choices=("A0", "A1", "A2"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout-seconds", type=int, default=900)
+    parser.add_argument("--hrw-fault-profile", default="normal",
+                        choices=("normal", "coordinator_crash", "ack_then_stall", "transient_delay"))
+    parser.add_argument("--hrw-delivery-timeout-seconds", type=float)
+    parser.add_argument("--hrw-progress-timeout-seconds", type=float)
     args = parser.parse_args()
     run_pilot(args.trace_manifest, args.density, args.seed, args.architecture,
-              args.output, timeout_seconds=args.timeout_seconds)
+              args.output, timeout_seconds=args.timeout_seconds,
+              hrw_fault_profile=args.hrw_fault_profile,
+              hrw_delivery_timeout_seconds=args.hrw_delivery_timeout_seconds,
+              hrw_progress_timeout_seconds=args.hrw_progress_timeout_seconds)
     print(args.output.resolve())
     return 0
 

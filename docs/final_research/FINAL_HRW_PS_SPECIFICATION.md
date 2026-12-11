@@ -1,9 +1,10 @@
 # HRW-Based Primary–Standby Evidence Coordination
 
-Status: Phase 3 matched baseline gate passed. Deterministic ranking and the
-normal A2 forwarding path are implemented and tested. Reactive recovery,
-fault injection, timeout calibration, and campaign execution remain pending.
-This document records the protocol contract for implementation and validation.
+Status: Phase 3 matched baseline gate passed. Deterministic ranking, normal
+A2 forwarding, and an initial reactive recovery implementation are tested.
+Timeout values remain a pilot proposal; the resource and fault validation gate
+has not yet frozen them. No Dataset C campaign cell has run.
+This document records the protocol contract and its current validation state.
 
 ## Scientific scope
 
@@ -84,5 +85,23 @@ are outside this study.
 
 No Dataset C cell may run until the HRW normal and fault tests pass, the timeout
 is frozen, and the resource gate passes. Four A0/A1 matched baseline pilots
-pass the V5 comparison. The present A2 implementation has only the normal
-forwarding path; no HRW Dataset C outcome is yet measured.
+pass the V5 comparison. The current A2 prototype models evidence ACKs,
+bounded status checks, and source retrieval after suspected coordinator failure.
+It retains one logical finalization context per case. Directed tests cover
+crash, ACK then stall, transient delay, deliberate omission, no-QE progress,
+bounded source buffers, duplicate triggers, and quorum. The deliberate
+omission test demonstrates that an acknowledged selective omission can evade
+the status mechanism. One validator offline still requires four commit votes;
+two offline validators produce no commit and exceed the assumed fault budget.
+
+The calibration proposal uses 26,751 delivered evidence-hop observations and
+788 first-qualification observations from A1 density 20, 60, and 100 pilots.
+It proposes 0.094 s delivery timeout and 0.144 s progress timeout, using a
+fixed latency-margin rule and no Recall or test-set outcomes. These values
+are not frozen until resource and fault validation finishes. Diagnostic A2
+pilots at density 20, seed 710001 are preserved outside Dataset C. The
+corrected normal pilot produced TP=7, FP=0, TN=79, FN=2 with zero recovery
+activations; scoped crash, ACK-stall, and transient-delay pilots each produced
+TP=6, FP=0, TN=83, FN=3 and 29 recovery activations. These are pilot
+observations, not campaign findings. An earlier recovery pilot is invalid due
+to a corrected cross-case callback binding bug and remains preserved for audit.
