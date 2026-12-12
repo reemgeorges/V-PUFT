@@ -1,0 +1,26 @@
+{
+  "diagnostic_id": "hrw-ps-recovery-v2-16-cell",
+  "expected_cells": 16,
+  "frozen_campaign": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_rsu8_hrw_campaign",
+  "frozen_commit": "3066e2d5822f94595aa7a7617a3e8bd2e0b645e1",
+  "implementation_commit": "aa3a7e5832bc43856409daeed6cf1b3759265aa6",
+  "matrix": {
+    "architectures": [
+      "A1",
+      "A2"
+    ],
+    "densities": [
+      20,
+      100
+    ],
+    "profiles": [
+      "normal",
+      "coordinator_crash",
+      "ack_then_stall",
+      "transient_delay"
+    ],
+    "seed": 710001
+  },
+  "scientific_config": "frozen baseline per matching Dataset C reference cell",
+  "trace_manifest_sha256": "0b10054447ac1e435750d15c140e78308b6b74344c8403ef65adb2d8f9cacc25"
+}

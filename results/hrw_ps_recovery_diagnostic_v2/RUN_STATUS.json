@@ -1,0 +1,12 @@
+{
+  "active_blocker": null,
+  "active_cell": null,
+  "completed_verified_cells": 16,
+  "diagnostic_id": "hrw-ps-recovery-v2-16-cell",
+  "expected_cells": 16,
+  "implementation_commit": "aa3a7e5832bc43856409daeed6cf1b3759265aa6",
+  "last_progress_utc": "2026-12-12T11:51:43.842935+00:00",
+  "output_dir": "C:\\Users\\reemg\\v10-final-hrw\\results\\hrw_ps_recovery_diagnostic_v2",
+  "pending_cells": 0,
+  "safe_resume_command": "& 'C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10\\.venv\\Scripts\\python.exe' scripts/run_hrw_recovery_diagnostic.py resume"
+}

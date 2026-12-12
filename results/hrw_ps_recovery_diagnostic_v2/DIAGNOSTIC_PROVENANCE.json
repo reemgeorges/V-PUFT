@@ -1,0 +1,10 @@
+{
+  "activations_sha256": "0226583f1736126fc4ce0c717965f9f5626644a73504141781d41d8c7d3f32b8",
+  "analysis_script_sha256": "916af83561dcaa294cb39ae164972a36d57cad5a5f8c04591a42e3f383508eca",
+  "diagnostic_cells": 16,
+  "frozen_commit": "3066e2d5822f94595aa7a7617a3e8bd2e0b645e1",
+  "frozen_manifest_sha256": "721986e146dbddc83e5272416ad4cbfce28db9f8b5bf4ca25c1f7b71ea29a966",
+  "implementation_commit": "aa3a7e5832bc43856409daeed6cf1b3759265aa6",
+  "manifest_sha256": "ed8c90848bf4da56e1a5ec865e46e686fced4dce453af0ee7eb5818c68683b00",
+  "metrics_sha256": "d60fe4d0c64459f82b82534802342a6644229fcbed5aad56bffd9bbdeaed6f7b"
+}
