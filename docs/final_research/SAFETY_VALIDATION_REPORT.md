@@ -41,3 +41,18 @@ cells. The directed
 omission test confirms that ACK and status progress cannot prove that the
 collector submitted all evidence. This mechanism is not a Byzantine-safe
 view-change or evidence-availability guarantee.
+
+## Final campaign update (12 December 2026)
+
+The remaining runner and resource gates were implemented and used. All 582
+Dataset C cells completed with independently verified SHA-256 outputs, including
+all 96 margin cells. The current non-slow historical and HRW-PS test suite
+passed **105 tests**, with one slow live pilot deselected. Postprocessing
+recomputed Method B confusion counts and message/byte totals in every cell,
+and evaluated fixed opportunities from all 50 shared raw C8 traces.
+
+The final audit records two unavailable measurements: the saved outputs do not
+associate every recovery activation with a result and latency, and do not
+record every arrival before deduplication. Exact per-activation recovery
+success/latency and duplicate arrival/processing rates therefore cannot be
+reported from this immutable campaign. See `FINAL_COMPLETION_AUDIT.json`.

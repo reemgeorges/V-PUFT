@@ -1,0 +1,31 @@
+{
+  "completion_audit_path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_rsu8_hrw_campaign\\FINAL_COMPLETION_AUDIT.json",
+  "completion_audit_status": "BLOCKED",
+  "fixed_opportunities_raw_trace_cells": 582,
+  "fixed_opportunities_trace_groups": 50,
+  "limitations": [
+    "Coordinator election and announcement counts are structural zero because no such message types occur in saved outputs",
+    "The saved outputs count activations and recovered attestations but do not identify every activation-to-outcome pair. No experimental cell may be rerun under the approved checkpoint policy.",
+    "The saved schema does not record every pre-dedup arrival and per-attestation processing decision. Inferring zero from deduplicated output would be invalid.",
+    "Explicitly outside scope of the approved simulator-level design."
+  ],
+  "message_and_byte_accounting_per_cell": true,
+  "method_b_recomputed_per_cell": true,
+  "primary_pairs": 150,
+  "sensitivity_rows": 384,
+  "simulation_commit": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+  "six_factor_aggregate_rows": 116,
+  "stage_counts": {
+    "fault": 48,
+    "freshness": 48,
+    "margin": 96,
+    "pdr": 48,
+    "primary": 150,
+    "recovery_timeout": 64,
+    "required_sources": 48,
+    "weights": 80
+  },
+  "status": "PASS",
+  "trace_matched_paired_cells": true,
+  "verified_cells": 582
+}

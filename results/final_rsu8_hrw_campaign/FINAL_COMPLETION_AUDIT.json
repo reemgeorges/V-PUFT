@@ -1,0 +1,132 @@
+{
+  "campaign_id": "final-rsu8-hrw-ps-dataset-c-v1",
+  "generated_at_utc": "2026-12-12T07:34:49.529127+00:00",
+  "simulation_code_commit": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+  "status": "BLOCKED",
+  "counts": {
+    "PASS": 18,
+    "BLOCKED": 2
+  },
+  "checks": [
+    {
+      "requirement": "Historical archive recoverability",
+      "status": "PASS",
+      "evidence": "ARCHIVE_VERIFICATION_REPORT.md",
+      "note": ""
+    },
+    {
+      "requirement": "Clean RSU8 baseline equivalence",
+      "status": "PASS",
+      "evidence": "BASELINE_EQUIVALENCE_REPORT.md",
+      "note": ""
+    },
+    {
+      "requirement": "All 582 cells SHA-256 verified",
+      "status": "PASS",
+      "evidence": "FINAL_CELL_VERIFICATION.json; RUN_MANIFEST.csv",
+      "note": ""
+    },
+    {
+      "requirement": "Full frozen stage and factor matrix",
+      "status": "PASS",
+      "evidence": "RUN_MANIFEST.csv",
+      "note": ""
+    },
+    {
+      "requirement": "C8 throughout and no invalid cell",
+      "status": "PASS",
+      "evidence": "RUN_MANIFEST.csv",
+      "note": ""
+    },
+    {
+      "requirement": "Five validators, QB=4/5, sensing-only separation",
+      "status": "PASS",
+      "evidence": "RSU8_INVARIANTS_REPORT.md",
+      "note": ""
+    },
+    {
+      "requirement": "Frozen weights and policies unchanged",
+      "status": "PASS",
+      "evidence": "effective_config.json",
+      "note": ""
+    },
+    {
+      "requirement": "Method B recomputation for every cell",
+      "status": "PASS",
+      "evidence": "FINAL_VALIDATION_REPORT.json; FINAL_METRICS_BY_SEED.csv",
+      "note": ""
+    },
+    {
+      "requirement": "Fixed Opportunity evaluation from all shared traces",
+      "status": "PASS",
+      "evidence": "FINAL_FIXED_OPPORTUNITIES.csv",
+      "note": ""
+    },
+    {
+      "requirement": "Six sensitivity factors and margin qualification pathways",
+      "status": "PASS",
+      "evidence": "FINAL_SENSITIVITY_SUMMARY.csv; FINAL_MARGIN_QUALIFICATION_PATHWAYS.csv",
+      "note": ""
+    },
+    {
+      "requirement": "No coordinator election or announcement messages",
+      "status": "PASS",
+      "evidence": "FINAL_COMMUNICATION_BREAKDOWN.csv",
+      "note": ""
+    },
+    {
+      "requirement": "All required scientific CSVs saved",
+      "status": "PASS",
+      "evidence": "results/final_rsu8_hrw_campaign/",
+      "note": ""
+    },
+    {
+      "requirement": "All requested report formats saved",
+      "status": "PASS",
+      "evidence": "docs/final_research/",
+      "note": ""
+    },
+    {
+      "requirement": "All analysis CSV hashes match provenance",
+      "status": "PASS",
+      "evidence": "FINAL_PROVENANCE_MANIFEST.json",
+      "note": ""
+    },
+    {
+      "requirement": "All final report hashes match provenance",
+      "status": "PASS",
+      "evidence": "FINAL_PROVENANCE_MANIFEST.json",
+      "note": ""
+    },
+    {
+      "requirement": "Dataset B working files unchanged",
+      "status": "PASS",
+      "evidence": "git diff --name-only -- results/urban_roundabout_campaign_corrected_final",
+      "note": ""
+    },
+    {
+      "requirement": "HRW determinism and safety directed tests",
+      "status": "PASS",
+      "evidence": "105 non-slow pytest tests passed on 2026-12-12; SAFETY_VALIDATION_REPORT.md",
+      "note": ""
+    },
+    {
+      "requirement": "Exact per-activation recovery success and latency",
+      "status": "BLOCKED",
+      "evidence": "Saved aggregate extension metrics and message events",
+      "note": "The saved outputs count activations and recovered attestations but do not identify every activation-to-outcome pair. No experimental cell may be rerun under the approved checkpoint policy."
+    },
+    {
+      "requirement": "Exact duplicate arrival and processing rates",
+      "status": "BLOCKED",
+      "evidence": "Saved cases/evidence/messages files",
+      "note": "The saved schema does not record every pre-dedup arrival and per-attestation processing decision. Inferring zero from deduplicated output would be invalid."
+    },
+    {
+      "requirement": "Production Byzantine-safe recovery scope explicitly limited",
+      "status": "PASS",
+      "evidence": "FINAL_HRW_PS_SPECIFICATION.md; CLAIMS_AND_LIMITATIONS.md",
+      "note": "A distributed Byzantine locking proof is explicitly outside the approved simulator-level scope."
+    }
+  ]
+}

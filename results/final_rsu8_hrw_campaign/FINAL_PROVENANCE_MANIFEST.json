@@ -1,0 +1,51 @@
+{
+  "analysis_script_sha256": "4d0ddb5b1729f848ed4db08db96849af44efd6dfbd559f1a53d344f617a3e3b3",
+  "artifacts": {
+    "FINAL_ARCHITECTURE_SUMMARY.csv": "231079928175d92efc90d23ea9255c0aae7c7a7e572631f1c7e25d807546548a",
+    "FINAL_ATTACK_SUMMARY.csv": "f9bda528bc6906bc901cab3ff93215218ef498c04a5a1cffd37a1fe9c565b40a",
+    "FINAL_COMMUNICATION_BREAKDOWN.csv": "b9d2bef7ac29e4d03c601771d02083a6a15dfba79294d405f8b9cc186ef4bb06",
+    "FINAL_COMPLETION_AUDIT.json": "17536a49b4237db27f295d95328f0a2c7f40a132e963a9bed20d8327f2499b0d",
+    "FINAL_CONFUSION_MATRICES.csv": "8d2c802cc30fba0209390bbadd19f276e397b870fc0996ea9bd9982ebe269e22",
+    "FINAL_COORDINATOR_LOAD.csv": "9cbf0c66846497be3b62bbddd2aa2be9ade2e5370e0aadd53d6c613a2d17a384",
+    "FINAL_COORDINATOR_RECOVERY.csv": "8565180a3b134c645a696f21dccc2e410d288b1ec0940abc1451fb695bebb731",
+    "FINAL_DECISION_AVAILABILITY.csv": "425a1c3e5c9b6b1df4c693ae2e81310583126d8fbf329b18a4589e2988e46f2e",
+    "FINAL_FIXED_OPPORTUNITIES.csv": "9f9b8e74067f24283c895b0b0238e63b578ade20b821324e51a5012332c14155",
+    "FINAL_MARGIN_QUALIFICATION_PATHWAYS.csv": "5d1b3bfb3ee78f3de652fd21fc2620fd74cd9c4d7e68b830cbccaec310444fd2",
+    "FINAL_METRICS_BY_SEED.csv": "adc885ddadc7635edad8f8b55f57d70b0634400c1c1695d42017318132bf64dd",
+    "FINAL_PAIRED_COMPARISONS.csv": "d832a71dc0ac8193b65b04e27e5acd773e4297e9b3771588a38320a5a9480efc",
+    "FINAL_SENSITIVITY_AGGREGATES.csv": "fd8e19a8ef4dd2d9477cc53e58dde33ce91e12c9ac6c69e5e6402751eac54fd4",
+    "FINAL_SENSITIVITY_SUMMARY.csv": "cf0f1f9a44fb7d489d8a79148954ef251984e41765d37d5cfb79191b4c9ca487",
+    "FINAL_VALIDATION_REPORT.json": "5c8abc9f63a50afd0865ae12d5785c1c12a1b5ccdc0e687d8c4741366518e527"
+  },
+  "campaign_id": "final-rsu8-hrw-ps-dataset-c-v1",
+  "completion_audit_script_sha256": "eb4143c134b6d99aec912d4786a15abfc715cb9e00ae4d4efe523ca9b55c89f0",
+  "definitions": {
+    "communication": "Every message attempt counted, including drops and retransmissions; ratios have all attempts or all bytes as denominator",
+    "decision_availability": "Committed malicious revocations / initially QE-qualified malicious nonterminal cases; null for zero denominator",
+    "fixed_opportunities": "All emitted malicious message IDs from archived generated_messages; detection requires an observed matched case with committed revocation; protection requires an earlier first committed revocation",
+    "method_b": "Terminal already_revoked cases excluded from TP/TN/FP/FN",
+    "paired_ci": "Paired bootstrap of 10 seed differences within each density, 5000 resamples"
+  },
+  "deliverables": {
+    "CLAIMS_AND_LIMITATIONS.md": "70bb96c7dcaced019ef216d730615b176eddc671b2011ee0a672127205230202",
+    "COMMITTEE_RESPONSE_MATRIX.md": "80c9efa9b12e443977f44e66361154c5d0fdace68963f7b39e0697b7e3d3232b",
+    "VPUFT_Final_Chapter5_AR.docx": "50de1494196a842242ca2e57e7771376ad1f50e77a934ae082cb7b8bc4256af1",
+    "VPUFT_Final_Chapter5_AR.md": "3395914bb81758dd4b16f1188a1df84a9a998d027e1931f7ea51c3bcd1fdf540",
+    "VPUFT_Final_Chapter5_AR.pdf": "ffb048ec326c5b1931925bfa4ad0922689e26bf6ec94b54dca9169c7b01174e3",
+    "VPUFT_Final_Chapter5_AR_print.html": "59c8da989e42b8ecee580248f987ba005c9ad0126b22f6e1845964d24fec71fe",
+    "VPUFT_Final_Methodology_AR.md": "39818ee19417ddfb0b5ec2401c6332fc40eb9c957e22886bee702a9347d938ed",
+    "VPUFT_Final_Methodology_EN.md": "c94ff728f0d75a7ca26c3d3fe9b832f3441b08eaa9e6be6a8e5980da86f2ee4e",
+    "VPUFT_Final_Research_Report.html": "894602cb441e59a598154ec28ce0015d04a873ddc5ea7773667353d548cf6339",
+    "VPUFT_Final_Seminar.pptx": "9bdd2d782cfcafae0c7f5a9d0c16f8fa75b5c90fcde576684d256bd59e7427c0"
+  },
+  "finalizer_script_sha256": "6997079cbbc6c8a3690e60dc4a38ac1bbff3f592309b702d452393acef3af4fa",
+  "generated_at_utc": "2026-12-12T07:28:49.217856+00:00",
+  "office_builder_script_sha256": "eebe0e287ca87e6152410082d554525c1384fa43610a02e6a40468f40a47daa8",
+  "opportunity_script_sha256": "d42fc73e1ffdc74f421e9c6de03f113cdb66e08bee89d8f1a6923af153318b95",
+  "report_builder_script_sha256": "653328547f150efc7767d62e9d3d7db0ac3fb1684ce64de878c9b1624ed2d171",
+  "seal_script_sha256": "40b4d09d2d6fdb2adab92c65d602f45fb754262acc37882afe6a92df8e8d2e84",
+  "sealed_at_utc": "2026-12-12T07:34:49.071990+00:00",
+  "simulation_code_commit": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+  "verified_cell_count": 582,
+  "verified_manifest_sha256": "721986e146dbddc83e5272416ad4cbfce28db9f8b5bf4ca25c1f7b71ea29a966"
+}

@@ -1,0 +1,20 @@
+{
+  "campaign_id": "final-rsu8-hrw-ps-dataset-c-v1",
+  "expected_cells": 582,
+  "run_manifest_sha256": "721986e146dbddc83e5272416ad4cbfce28db9f8b5bf4ca25c1f7b71ea29a966",
+  "simulation_code_commit": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+  "status": "PASS",
+  "verified_at_utc": "2026-12-12T05:57:52.373686+00:00",
+  "verified_cells": 582,
+  "verified_output_bytes_excluding_sha_manifests": 11031901878,
+  "verified_stage_counts": {
+    "fault": 48,
+    "freshness": 48,
+    "margin": 96,
+    "pdr": 48,
+    "primary": 150,
+    "recovery_timeout": 64,
+    "required_sources": 48,
+    "weights": 80
+  }
+}

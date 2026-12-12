@@ -40,3 +40,11 @@ research_archive/local_changes_*.zip
 
 # Large local Phase 3 baseline pilot outputs; compact status stays versioned.
 results/final_rsu8_hrw_campaign/pilots/
+
+# Durable Dataset C cell payloads stay local; compact manifests and reports
+# remain versioned. Temporary render/browser profiles are reproducible.
+results/final_rsu8_hrw_campaign/cells/
+results/final_rsu8_hrw_campaign/.edge_pdf_profile*/
+results/final_rsu8_hrw_campaign/.rendered_chapter/
+results/final_rsu8_hrw_campaign/SUPERVISOR_*.log
+results/final_rsu8_hrw_campaign/SUPERVISOR_LOG.jsonl
