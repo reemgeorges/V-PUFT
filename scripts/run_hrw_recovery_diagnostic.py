@@ -115,8 +115,9 @@ def _validate(rows: list[dict]) -> None:
     if spec["trace_manifest_sha256"] != base._sha(
             (FROZEN / "TRACE_MANIFEST.json").read_bytes()):
         raise RuntimeError("Frozen trace manifest changed")
-    if spec["implementation_commit"] != _commit():
-        raise RuntimeError("Diagnostic implementation commit changed")
+    if any(row["code_commit"] and row["code_commit"] != spec["implementation_commit"]
+           for row in rows):
+        raise RuntimeError("Diagnostic cell implementation differs from frozen diagnostic spec")
 
 
 def _checkpoint(rows: list[dict], blocker: str | None = None) -> None:
@@ -190,6 +191,9 @@ def main() -> int:
         return 0
     if args.max_cells is not None and args.max_cells < 1:
         raise ValueError("--max-cells must be positive")
+    if (any(row["status"] != "completed_verified" for row in rows)
+            and _commit() != json.loads(SPEC.read_text(encoding="utf-8"))["implementation_commit"]):
+        raise RuntimeError("Pending diagnostic cells require the recorded implementation commit")
     changed = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain",
                                        "--", "src", "scripts"], text=True).strip()
     if changed:
