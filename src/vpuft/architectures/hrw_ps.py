@@ -12,7 +12,8 @@ from ..hrw_recovery import HRWPSSettings
 class DistributedHRWPSVPUFT(DistributedRSUExtendedVPUFT):
     name = "distributed_hrw_primary_standby_vpuft"
 
-    def __init__(self, config, keys, *, settings: HRWPSSettings | None = None) -> None:
+    def __init__(self, config, keys, *, settings: HRWPSSettings | None = None,
+                 diagnostic_events_enabled: bool = False) -> None:
         if config.distributed_extension.coordinator_strategy != "hrw_primary_standby":
             raise ValueError("HRW-PS requires hrw_primary_standby strategy")
         if tuple(config.pbft.validators) != VALIDATORS or config.pbft.resolved_quorum != 4:
@@ -20,6 +21,7 @@ class DistributedHRWPSVPUFT(DistributedRSUExtendedVPUFT):
         if tuple(config.distributed_extension.sensing_only_rsu_ids) != SENSING_ONLY:
             raise ValueError("HRW-PS requires three fixed sensing-only RSUs")
         self.hrw_settings = settings or HRWPSSettings()
+        self.diagnostic_events_enabled = diagnostic_events_enabled
         self.hrw_settings.validate()
         if self.hrw_settings.fault_target_validator_id not in config.pbft.validators:
             raise ValueError("HRW-PS fault target must be an authorized validator")

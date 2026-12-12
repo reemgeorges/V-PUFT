@@ -243,3 +243,4 @@ class ArchitectureRunResult:
     ledger_consistent: bool = True
     state_recoveries: int = 0
     extension_metrics: Mapping[str, Any] = field(default_factory=dict)
+    diagnostic_events: list[dict[str, Any]] = field(default_factory=list)

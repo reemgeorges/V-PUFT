@@ -120,6 +120,23 @@ class DistributedRSUExtendedVPUFT(Architecture):
         counters["hrw_recovered_attestations"] = 0
         counters["hrw_deliberate_omissions"] = 0
         counters["hrw_buffer_overflow_attestations"] = 0
+        diagnostic_events: list[dict] = []
+        diagnostics = bool(getattr(self, "diagnostic_events_enabled", False))
+
+        def record_event(event: str, case: EvidenceCase, **details) -> None:
+            if diagnostics:
+                diagnostic_events.append({
+                    "event": event, "case_id": case.case_id,
+                    "subject_id": case.pseudonym, "at": scheduler.now,
+                    **details,
+                })
+
+        def attestation_identity(att) -> dict:
+            return {"attestation_id": att.attestation_id,
+                    "observation_root_id": att.observation_root_id,
+                    "source_id": att.source_id,
+                    "observed_at": att.observed_at,
+                    "signature_sha256": sha256(att.signature.encode("utf-8")).hexdigest()}
 
         ordered_cases = sorted(cases, key=lambda item: (item.opened_at, item.case_id))
         case_order = {case.case_id: index for index, case in enumerate(ordered_cases)}
@@ -490,6 +507,24 @@ class DistributedRSUExtendedVPUFT(Architecture):
             delivered_case = self.subset_case(clean, ctx["delivered_attestations"])
             ctx["delivered_case"] = delivered_case
             ctx["qualified_at"] = scheduler.now
+            if hrw_recovery and diagnostics:
+                seen_at_processing: set[str] = set()
+                freshness_window = self.config.policies[case.attack_type.value].freshness_window_seconds
+                for att in ctx["delivered_attestations"]:
+                    duplicate = att.attestation_id in seen_at_processing
+                    seen_at_processing.add(att.attestation_id)
+                    record_event("case_evidence_processing", case,
+                                 accepted=not duplicate,
+                                 reason="duplicate_attestation_id" if duplicate else "accepted",
+                                 **attestation_identity(att))
+                    expired = max(0.0, scheduler.now - att.observed_at) > freshness_window
+                    record_event("evidence_eligibility", case,
+                                 valid_attestation=bool(att.validity),
+                                 expired=expired,
+                                 accepted_for_weighting=bool(att.validity) and not expired,
+                                 reason="expired" if expired else
+                                 "invalid_or_untrusted_attestation" if not att.validity else "eligible",
+                                 **attestation_identity(att))
             evidence_rows.extend(self.evidence_row(case, att, seed) for att in delivered_case.attestations)
 
             # REVOKED is terminal. Keep the later evidence window in the audit
@@ -529,6 +564,12 @@ class DistributedRSUExtendedVPUFT(Architecture):
             result, guard_checks, guard_stable = self._apply_evidence_source_guard(
                 delivered_case, result, ctx["qualified_at"]
             )
+            if hrw_recovery:
+                record_event("qualification", case, qualified=result.qualified,
+                             reason=result.reason, expired_evidence=result.expired_evidence,
+                             correlated_suppressed=result.correlated_suppressed,
+                             arrived_attestations=len(delivered_case.attestations),
+                             recovery_activation_id=ctx.get("recovery_activation_id"))
             counters["evidence_guard_checks"] += guard_checks
             if not guard_stable:
                 counters["evidence_guard_rejections"] += 1
@@ -642,13 +683,23 @@ class DistributedRSUExtendedVPUFT(Architecture):
                     else:
                         counters["hrw_buffer_overflow_attestations"] += 1
 
-                def activate_recovery(*, ctx=ctx, case=case, index=index) -> None:
+                def activate_recovery(*, reason: str = "unspecified", ctx=ctx,
+                                      case=case, index=index) -> None:
                     if ctx["recovery_active"]:
                         return
                     ctx["recovery_active"] = True
                     counters["hrw_recovery_activations"] += 1
+                    activation_id = f"{case.case_id}:recovery:1"
+                    ctx["recovery_activation_id"] = activation_id
+                    record_event("recovery_activation", case, activation_id=activation_id,
+                                 trigger=reason, primary=ctx["primary"],
+                                 standby=ctx["standby"],
+                                 finalization_already_started=ctx["finalization_started"])
                     if ctx["finalization_started"]:
                         counters["hrw_false_recovery_activations"] += 1
+                        record_event("recovery_completion", case, activation_id=activation_id,
+                                     outcome="false_activation_after_finalization",
+                                     recovered_attestations=0)
                         return
                     groups = ctx["buffered_by_rsu"]
                     remaining = {"count": len(groups)}
@@ -660,6 +711,9 @@ class DistributedRSUExtendedVPUFT(Architecture):
                             ctx["coordinator"] = ctx["standby"]
                             ctx["delivered_attestations"] = list(recovered.values())
                             counters["hrw_recovered_attestations"] += len(recovered)
+                            record_event("recovery_collection_complete", case,
+                                         activation_id=activation_id,
+                                         recovered_attestations=len(recovered))
                             scheduler.schedule(
                                 scheduler.now, lambda ctx=ctx: case_ready(ctx),
                                 phase_rank=30, case_order_index=index,
@@ -668,6 +722,8 @@ class DistributedRSUExtendedVPUFT(Architecture):
 
                     if not groups:
                         ctx["coordinator"] = ctx["standby"]
+                        record_event("recovery_collection_complete", case,
+                                     activation_id=activation_id, recovered_attestations=0)
                         scheduler.schedule(scheduler.now, lambda ctx=ctx: case_ready(ctx),
                                            phase_rank=30, case_order_index=index,
                                            key=f"hrw-empty-recovery:{case.case_id}")
@@ -678,17 +734,46 @@ class DistributedRSUExtendedVPUFT(Architecture):
                             complete_source()
                             continue
 
-                        def evidence_response(message, _resolved_at, *, buffered=buffered):
+                        def evidence_response(message, _resolved_at, *, buffered=buffered,
+                                              source_rsu=source_rsu):
                             if message.delivered_at is not None:
+                                record_event("recovery_response_delivered", case,
+                                             activation_id=activation_id,
+                                             source_rsu=source_rsu,
+                                             attestation_ids=[att.attestation_id for att in buffered])
                                 for att in buffered:
+                                    record_event("evidence_arrival", case,
+                                                 activation_id=activation_id,
+                                                 collector=ctx["standby"],
+                                                 path="recovery_response",
+                                                 **attestation_identity(att))
+                                    duplicate = att.attestation_id in recovered
                                     recovered.setdefault(att.attestation_id, att)
+                                    record_event("recovery_evidence_processing", case,
+                                                 activation_id=activation_id,
+                                                 source_rsu=source_rsu,
+                                                 accepted=not duplicate,
+                                                 reason="duplicate_attestation_id" if duplicate else "accepted",
+                                                 **attestation_identity(att))
+                            else:
+                                record_event("recovery_response_failed", case,
+                                             activation_id=activation_id,
+                                             source_rsu=source_rsu)
                             complete_source()
 
                         def request_complete(message, _resolved_at, *, source_rsu=source_rsu,
-                                             buffered=buffered):
+                                             buffered=buffered,
+                                             evidence_response=evidence_response):
                             if message.delivered_at is None:
+                                record_event("recovery_request_failed", case,
+                                             activation_id=activation_id,
+                                             source_rsu=source_rsu)
                                 complete_source()
                                 return
+                            record_event("recovery_request_delivered", case,
+                                         activation_id=activation_id,
+                                         source_rsu=source_rsu,
+                                         attestation_ids=[att.attestation_id for att in buffered])
                             transport.send_async(
                                 message_type="HRW_RECOVERY_EVIDENCE",
                                 sender=source_rsu, receiver=ctx["standby"],
@@ -701,9 +786,25 @@ class DistributedRSUExtendedVPUFT(Architecture):
 
                         if source_rsu == ctx["standby"]:
                             for att in buffered:
+                                record_event("evidence_arrival", case,
+                                             activation_id=activation_id,
+                                             collector=ctx["standby"],
+                                             path="standby_local",
+                                             **attestation_identity(att))
+                                duplicate = att.attestation_id in recovered
                                 recovered.setdefault(att.attestation_id, att)
+                                record_event("recovery_evidence_processing", case,
+                                             activation_id=activation_id,
+                                             source_rsu=source_rsu,
+                                             accepted=not duplicate,
+                                             reason="duplicate_attestation_id" if duplicate else "accepted",
+                                             **attestation_identity(att))
                             complete_source()
                         else:
+                            record_event("recovery_request_sent", case,
+                                         activation_id=activation_id,
+                                         source_rsu=source_rsu,
+                                         attestation_ids=[att.attestation_id for att in buffered])
                             transport.send_async(
                                 message_type="HRW_RECOVERY_REQUEST",
                                 sender=ctx["standby"], receiver=source_rsu,
@@ -721,14 +822,16 @@ class DistributedRSUExtendedVPUFT(Architecture):
 
                     def query_complete(message, _resolved_at):
                         if message.delivered_at is None:
-                            activate_recovery()
+                            activate_recovery(reason="status_query_delivery_failed")
                             return
                         reported_progress = bool(ctx["progress"])
 
                         def response_complete(response, _response_at,
                                               *, activate_recovery=activate_recovery):
                             if response.delivered_at is None or not reported_progress:
-                                activate_recovery()
+                                activate_recovery(reason="status_response_failed" if
+                                                  response.delivered_at is None else
+                                                  "progress_absent")
 
                         transport.send_async(
                             message_type="HRW_STATUS_RESPONSE",
@@ -793,7 +896,8 @@ class DistributedRSUExtendedVPUFT(Architecture):
                         case.opened_at + 15.0 + hrw_settings.delivery_timeout_seconds,
                         lambda source_rsu=source_rsu, ctx=ctx,
                                activate_recovery=activate_recovery: (
-                            activate_recovery() if source_rsu not in ctx["acked_sources"] else None),
+                            activate_recovery(reason="delivery_ack_timeout") if
+                            source_rsu not in ctx["acked_sources"] else None),
                         phase_rank=26, case_order_index=index,
                         key=f"hrw-delivery-timeout:{case.case_id}:{source_rsu}",
                     )
@@ -818,6 +922,10 @@ class DistributedRSUExtendedVPUFT(Architecture):
                                 or (ctx.get("original_fault_active") and
                                     original_fault_settings.fault_profile == "coordinator_crash")):
                             ctx["delivered_attestations"].append(attestation)
+                            if hrw_recovery:
+                                record_event("evidence_arrival", case,
+                                             collector=coordinator, path="primary_local",
+                                             **attestation_identity(attestation))
                         ctx["pending"] -= 1
                         if ctx["pending"] == 0:
                             if hrw_recovery:
@@ -844,8 +952,12 @@ class DistributedRSUExtendedVPUFT(Architecture):
                              or (ctx.get("original_fault_active") and
                                  original_fault_settings.fault_profile == "coordinator_crash"))):
                         ctx["delivered_attestations"].append(attestation)
+                        if hrw_recovery:
+                            record_event("evidence_arrival", case,
+                                         collector=coordinator, path="primary_forwarded",
+                                         **attestation_identity(attestation))
                     if hrw_recovery and message.delivered_at is None:
-                        activate_recovery()
+                        activate_recovery(reason="evidence_delivery_failed")
                     ctx["pending"] -= 1
                     if ctx["pending"] == 0:
                         if hrw_recovery:
@@ -868,6 +980,39 @@ class DistributedRSUExtendedVPUFT(Architecture):
                 )
 
         scheduler.run()
+        if diagnostics:
+            by_case = {decision.case_id: decision for decision in decisions}
+            events_by_case: dict[str, list[dict]] = {}
+            for event in diagnostic_events:
+                events_by_case.setdefault(event["case_id"], []).append(event)
+            for case_id, events in events_by_case.items():
+                activation = next((event for event in events
+                                   if event["event"] == "recovery_activation"), None)
+                if activation is None:
+                    continue
+                collected = next((event for event in events
+                                  if event["event"] == "recovery_collection_complete"), None)
+                qualification = next((event for event in events
+                                      if event["event"] == "qualification"), None)
+                decision = by_case.get(case_id)
+                outcome_at = (decision.finalized_at if decision and decision.finalized_at is not None
+                              else qualification["at"] if qualification else
+                              collected["at"] if collected else scheduler.now)
+                diagnostic_events.append({
+                    "event": "recovery_outcome", "case_id": case_id,
+                    "subject_id": activation["subject_id"],
+                    "activation_id": activation["activation_id"],
+                    "at": outcome_at,
+                    "collection_succeeded": collected is not None,
+                    "qualification_evaluated": qualification is not None,
+                    "qe_qualified": qualification["qualified"] if qualification else None,
+                    "qualification_reason": qualification["reason"] if qualification else None,
+                    "decision_reason": decision.reason if decision else None,
+                    "committed_revocation": bool(decision and decision.committed),
+                    "collection_latency_seconds": (collected["at"] - activation["at"]
+                                                   if collected else None),
+                    "outcome_latency_seconds": outcome_at - activation["at"],
+                })
         decisions.sort(key=lambda decision: case_order.get(decision.case_id, 10**9))
         outcomes.sort(key=lambda outcome: case_order.get(outcome.case_id, 10**9))
         valid_ledgers = all(ledger.validate() for ledger in ledgers.values()) and canonical_ledger.validate()
@@ -911,4 +1056,5 @@ class DistributedRSUExtendedVPUFT(Architecture):
                 "transport_audit": main_audit,
                 "cache_transport_audit": cache_audit,
             },
+            diagnostic_events=diagnostic_events,
         )
