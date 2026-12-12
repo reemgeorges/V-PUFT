@@ -22,7 +22,7 @@ Only A2 diagnostic cells write `diagnostic_events.json`. Each event has `case_id
 
 Report separately:
 
-- Collection success: an activation with `recovery_collection_complete`.
+- Collection completion: an activation with `recovery_collection_complete`. Collection success additionally requires no recorded request/response failure and exact equality of the source-specific requested and returned attestation-ID multisets. Standby-local evidence is counted separately as accepted, without a network request.
 - QE evaluation and qualification after activation, distinct from collection success.
 - Committed revocation after activation, distinct from legitimate no-QE progress.
 - Collection latency: completion time minus activation time. Outcome latency: linked decision or qualification time minus activation time. Undefined endpoints remain `NA`.

@@ -40,6 +40,26 @@ def analyze_events(events, extension):
         grouped.setdefault(event["event"], []).append(event)
     activations = grouped.get("recovery_activation", [])
     outcomes = grouped.get("recovery_outcome", [])
+    requested_by_activation = {}
+    returned_by_activation = {}
+    failed_activations = set()
+    for event in grouped.get("recovery_request_sent", []):
+        requested_by_activation.setdefault(event["activation_id"], Counter()).update(
+            (event["source_rsu"], attestation_id)
+            for attestation_id in event["attestation_ids"])
+    for event in grouped.get("recovery_response_delivered", []):
+        returned_by_activation.setdefault(event["activation_id"], Counter()).update(
+            (event["source_rsu"], attestation_id)
+            for attestation_id in event["attestation_ids"])
+    for event in (*grouped.get("recovery_request_failed", []),
+                  *grouped.get("recovery_response_failed", [])):
+        failed_activations.add(event["activation_id"])
+
+    def complete_return(outcome):
+        ident = outcome["activation_id"]
+        return (outcome["collection_succeeded"] and ident not in failed_activations
+                and requested_by_activation.get(ident, Counter())
+                == returned_by_activation.get(ident, Counter()))
     if len(activations) != extension["hrw_recovery_activations"]:
         raise ValueError("Activation event count differs from saved counter")
     if {x["activation_id"] for x in activations} != {
@@ -60,7 +80,8 @@ def analyze_events(events, extension):
                          if x["outcome_latency_seconds"] is not None]
     return {
         "recovery_activations": len(activations),
-        "recovery_collection_successes": sum(bool(x["collection_succeeded"]) for x in outcomes),
+        "recovery_collection_completions": sum(bool(x["collection_succeeded"]) for x in outcomes),
+        "recovery_collection_successes": sum(complete_return(x) for x in outcomes),
         "recovery_qe_evaluated": sum(bool(x["qualification_evaluated"]) for x in outcomes),
         "recovery_qe_qualified": sum(x["qe_qualified"] is True for x in outcomes),
         "recovery_committed_revocations": sum(bool(x["committed_revocation"]) for x in outcomes),
@@ -128,6 +149,15 @@ def main():
                 outcome = outcomes[activation_id]
                 requested = [entry for entry in related if entry["event"] == "recovery_request_sent"]
                 returned = [entry for entry in related if entry["event"] == "recovery_response_delivered"]
+                failed = any(entry["event"] in {"recovery_request_failed",
+                                                      "recovery_response_failed"}
+                             for entry in related)
+                requested_ids = Counter((entry["source_rsu"], attestation_id)
+                                        for entry in requested
+                                        for attestation_id in entry["attestation_ids"])
+                returned_ids = Counter((entry["source_rsu"], attestation_id)
+                                       for entry in returned
+                                       for attestation_id in entry["attestation_ids"])
                 processed = [entry for entry in related if entry["event"] == "recovery_evidence_processing"]
                 activation_rows.append({
                     "cell_id": item["cell_id"], "density": item["density"],
@@ -136,6 +166,9 @@ def main():
                     "activation_id": activation_id, "trigger": event["trigger"],
                     "activation_at": event["at"],
                     "collection_succeeded": outcome["collection_succeeded"],
+                    "all_requested_returned": requested_ids == returned_ids and not failed,
+                    "recovery_success": (outcome["collection_succeeded"] and
+                                         requested_ids == returned_ids and not failed),
                     "qualification_evaluated": outcome["qualification_evaluated"],
                     "qe_qualified": outcome["qe_qualified"],
                     "qualification_reason": outcome["qualification_reason"],
