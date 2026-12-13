@@ -1,0 +1,75 @@
+{
+  "reports": [
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Research_Report.html",
+      "sha256": "894602cb441e59a598154ec28ce0015d04a873ddc5ea7773667353d548cf6339",
+      "size_bytes": 46738,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Research_Report.html"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Methodology_AR.md",
+      "sha256": "92c07471f8b2a46a9c14cf6b63ecb0bd5e78175e7bc62c4dfcdd86bf93939745",
+      "size_bytes": 4514,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Methodology_AR.md"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Methodology_EN.md",
+      "sha256": "f4bc18c8e5902e83843c54d9654517925d36426e4c82b1b7be2f1343b68dba71",
+      "size_bytes": 6454,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Methodology_EN.md"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Chapter5_AR.md",
+      "sha256": "c45e26a658122f1156d09c4fa2e0fa69ff80565a1d3b7fdca6e3c20e2791deab",
+      "size_bytes": 8471,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Chapter5_AR.md"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Chapter5_AR_print.html",
+      "sha256": "548d20011cdad2183ddf0d964db79d0a6a75fefe24a3f415b429c31552abc019",
+      "size_bytes": 12595,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Chapter5_AR_print.html"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Chapter5_AR.docx",
+      "sha256": "50de1494196a842242ca2e57e7771376ad1f50e77a934ae082cb7b8bc4256af1",
+      "size_bytes": 41491,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Chapter5_AR.docx"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Chapter5_AR.pdf",
+      "sha256": "ffb048ec326c5b1931925bfa4ad0922689e26bf6ec94b54dca9169c7b01174e3",
+      "size_bytes": 261121,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Chapter5_AR.pdf"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/VPUFT_Final_Seminar.pptx",
+      "sha256": "9bdd2d782cfcafae0c7f5a9d0c16f8fa75b5c90fcde576684d256bd59e7427c0",
+      "size_bytes": 538908,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/VPUFT_Final_Seminar.pptx"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/COMMITTEE_RESPONSE_MATRIX.md",
+      "sha256": "3df30a52379c3d9f9dcd17250785cfce4f0568053a7ae1f9fc9afb2d6c3bb47a",
+      "size_bytes": 1440,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/COMMITTEE_RESPONSE_MATRIX.md"
+    },
+    {
+      "path": "docs/final_research/historical_dataset_c_v1/CLAIMS_AND_LIMITATIONS.md",
+      "sha256": "3f26567c41f921de1025db7f358d6b3b6414fe736d140f9927cc4e7b5e4a5696",
+      "size_bytes": 2614,
+      "source_commit": "3066e2d",
+      "source_path": "docs/final_research/CLAIMS_AND_LIMITATIONS.md"
+    }
+  ],
+  "source_commit": "3066e2d"
+}

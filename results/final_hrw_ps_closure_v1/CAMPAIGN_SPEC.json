@@ -1,0 +1,13 @@
+{
+  "campaign_id": "final-hrw-ps-closure-v1",
+  "corrected_diagnostic_commit": "aa3a7e5832bc43856409daeed6cf1b3759265aa6",
+  "diagnostic_manifest_sha256": "ed8c90848bf4da56e1a5ec865e46e686fced4dce453af0ee7eb5818c68683b00",
+  "expected_cells": 258,
+  "free_disk_reserve_bytes": 20000000000,
+  "frozen_582_commit": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+  "frozen_manifest_sha256": "721986e146dbddc83e5272416ad4cbfce28db9f8b5bf4ca25c1f7b71ea29a966",
+  "implementation_commit": "fb3f752f87c3876143665126cece7097cc4a649c",
+  "ram_gate_bytes": 2147483648,
+  "trace_manifest_sha256": "0b10054447ac1e435750d15c140e78308b6b74344c8403ef65adb2d8f9cacc25",
+  "worker_count": 1
+}

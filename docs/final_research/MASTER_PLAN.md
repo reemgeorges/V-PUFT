@@ -1322,3 +1322,15 @@ The definition of DONE is not “HRW implemented.”
 DONE means implementation, verification, the complete planned experimental campaign, all six sensitivity analyses, scientific validation, reproducible results, and final deliverables.
 
 Start with Phase 0 now, then proceed through the full approved research workflow.
+
+---
+
+# Approved final closure amendment — 13 December 2026
+
+The original 582-cell Dataset C and the 16-cell recovery diagnostic remain immutable historical datasets. The recovery callback correction and event-level instrumentation were validated separately. HRW-PS remains the proposed final architecture; A0 and A1 remain comparison references.
+
+The approved final communication change is limited to a source-visible progress indication in an existing evidence ACK. An ACK continues to confirm receipt. A source suppresses its scheduled status query only after receiving an ACK that also reports actual coordinator progress. The crash, ACK-then-stall, transient-delay, lost-ACK, and legitimate no-QE paths retain bounded recovery checks. No scientific security parameter, C8 infrastructure setting, trace, or consensus rule changes.
+
+The final A2 campaign is separate and contains exactly 258 cells: primary 50, coordinator faults 24, freshness 16, required sources 16, PDR 16, margin thresholds 32, recovery timeout 64, and evidence weights 40. The first eight density-20/100 pilot cells belong to the 258. Expansion requires matched security decisions against the corrected diagnostic, reduced normal status traffic without increased false recovery, and an independent full-trace instrumentation-on/off equivalence control. The runner uses one child at a time, a 2 GiB available-RAM minimum, a 20 GB free-disk reserve, atomic hashed cell output, and resumable checkpoints.
+
+After 258 verified A2 cells, construct a separate final 582-position result manifest from 170 preserved A0 results, 154 preserved A1 results, and 258 new A2 results. Every row must identify its source dataset, code commit, trace hash, effective configuration hash, and output hashes. Recalculate the approved metrics and all six sensitivity factors, including the complete 96-cell composite margin analysis. Report unavailable historical event-level metrics as unavailable. Update scientific reports, chapter, seminar, completion audit, provenance, progress and README. Only after validation, commit and push the approved research branch to GitHub, verify matching local and remote heads, and do not merge or force-push. Preserve large raw outputs locally with hashes and a documented backup location. The practical phase closes only after these gates pass or remaining blockers are explicitly recorded.

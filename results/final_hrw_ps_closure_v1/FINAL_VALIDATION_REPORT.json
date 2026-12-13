@@ -1,0 +1,45 @@
+{
+  "final_a2_verified_cells": 258,
+  "fixed_opportunities_raw_trace_cells": 582,
+  "fixed_opportunities_trace_groups": 50,
+  "limitations": [
+    "Historical A0/A1 outputs lack event-level recovery and duplicate instrumentation",
+    "Coordinator election and announcement counts are structural zero because no such message types occur in saved outputs"
+  ],
+  "message_and_byte_accounting_per_cell": true,
+  "method_b_recomputed_per_cell": true,
+  "negative_latency_values_in_reported_activation_csv": 0,
+  "normal_false_activations_after_finalization": 3,
+  "primary_pairs": 150,
+  "raw_backup_remote_sync_verified": false,
+  "raw_backup_sha256_verified": true,
+  "recovery_activation_rows": 5285,
+  "recovery_collection_successes": 5282,
+  "reference_common_fields_compared": 55,
+  "reference_field_mismatches": 0,
+  "reference_rows_reused": 324,
+  "sensitivity_rows": 384,
+  "simulation_code_commits": {
+    "A0": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+    "A1": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+    "A2": "fb3f752f87c3876143665126cece7097cc4a649c"
+  },
+  "six_factor_aggregate_rows": 116,
+  "source_campaigns": {
+    "A0_A1": "final-rsu8-hrw-ps-dataset-c-v1",
+    "A2": "final-hrw-ps-closure-v1"
+  },
+  "stage_counts": {
+    "fault": 48,
+    "freshness": 48,
+    "margin": 96,
+    "pdr": 48,
+    "primary": 150,
+    "recovery_timeout": 64,
+    "required_sources": 48,
+    "weights": 80
+  },
+  "status": "PASS",
+  "trace_matched_paired_cells": true,
+  "verified_cells": 582
+}

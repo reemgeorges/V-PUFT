@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "cases.json": true,
+    "consensus.json": true,
+    "decisions.json": true,
+    "event_log_only_in_instrumented_cell": true,
+    "evidence.json": true,
+    "extension_metrics.json": true,
+    "messages.json": true,
+    "qualifications.json": true,
+    "scientific_metrics": true
+  },
+  "instrumented_cell_id": "65a4cac16b7469378e137d34c682ee4f0b5a3f6137e21701b46417ba9cdea0fe",
+  "resource_preflight": {
+    "available_ram_bytes": 4596490240,
+    "cell_resource_gate_passed": true,
+    "environment_identifier": "local-windows",
+    "free_disk_bytes": 53739778048,
+    "measured_at_utc": "2026-12-13T16:05:02.668924+00:00",
+    "required_free_disk_bytes": 20000000000,
+    "required_ram_bytes": 2147483648
+  },
+  "status": "PASS",
+  "uninstrumented_cell_id": "2998a1880442d4cbaa85069ec99da34d60dffb77f311d9b84da7d22ebf17bb8f",
+  "verified_at_utc": "2026-12-13T16:05:55.705219+00:00"
+}

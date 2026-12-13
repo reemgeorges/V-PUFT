@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "case_decisions_identical": true,
+      "density": 20,
+      "fault_profile": "normal",
+      "new_false_recoveries": 0,
+      "new_queries": 0,
+      "old_false_recoveries": 0,
+      "old_queries": 358
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 20,
+      "fault_profile": "coordinator_crash",
+      "new_false_recoveries": 0,
+      "new_queries": 0,
+      "old_false_recoveries": 0,
+      "old_queries": 284
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 20,
+      "fault_profile": "ack_then_stall",
+      "new_false_recoveries": 0,
+      "new_queries": 74,
+      "old_false_recoveries": 0,
+      "old_queries": 358
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 20,
+      "fault_profile": "transient_delay",
+      "new_false_recoveries": 0,
+      "new_queries": 74,
+      "old_false_recoveries": 0,
+      "old_queries": 358
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 100,
+      "fault_profile": "normal",
+      "new_false_recoveries": 0,
+      "new_queries": 0,
+      "old_false_recoveries": 0,
+      "old_queries": 1501
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 100,
+      "fault_profile": "coordinator_crash",
+      "new_false_recoveries": 0,
+      "new_queries": 0,
+      "old_false_recoveries": 0,
+      "old_queries": 1159
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 100,
+      "fault_profile": "ack_then_stall",
+      "new_false_recoveries": 0,
+      "new_queries": 342,
+      "old_false_recoveries": 0,
+      "old_queries": 1501
+    },
+    {
+      "case_decisions_identical": true,
+      "density": 100,
+      "fault_profile": "transient_delay",
+      "new_false_recoveries": 0,
+      "new_queries": 342,
+      "old_false_recoveries": 0,
+      "old_queries": 1501
+    }
+  ],
+  "status": "PASS",
+  "verified_at_utc": "2026-12-13T16:05:02.512402+00:00"
+}

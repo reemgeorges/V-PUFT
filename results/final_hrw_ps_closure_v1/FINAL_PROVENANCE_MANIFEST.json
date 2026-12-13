@@ -1,0 +1,92 @@
+{
+  "analysis_script_sha256": "a5d2ef981a2daad7405396b726644557e2d8fa060af9ff92af835a25c0019ff9",
+  "analysis_scripts": {
+    "analyze_final_hrw_closure.py": "a5d2ef981a2daad7405396b726644557e2d8fa060af9ff92af835a25c0019ff9",
+    "analyze_final_hrw_events.py": "09b39241489ef37affb31390e23457686e8bda4db8138f9e0ff5252415c6a8dc",
+    "analyze_final_hrw_margin_pathways.py": "04164708b34499437b5aa25e1fb3ce816d5bd9b717c1dab6eee9ae165326e4c5",
+    "analyze_final_hrw_opportunities.py": "eb51420d56c2db208e29bd54a13d35d30e9bd4ec6cab50fe06a9f8c1bdd5a1a9",
+    "archive_original_dataset_c_reports.py": "59fc3a0a2647cd5f7e3d8285cbe053a97c3809d0b0f40cd05dd929aab9bf2bcf",
+    "audit_final_hrw_closure.py": "fad7cd856446a1ffac1d1d09a6206542ecb026f651a475b0b061a0ae19709df4",
+    "build_final_hrw_composite.py": "c27994ca8ba76f2eb6733db289958d3b23d1d66a51eef219d0b4e405ea503436",
+    "build_final_hrw_office.py": "3cc8217265483c77c3cda62dab7b51f553fa31725d8c7bdcf6dbf252accea662",
+    "build_final_hrw_reports.py": "00553114f387995104f3a476edb17bbdb0e66868c7fb7ad1010bf813968d482a",
+    "finalize_final_hrw_analysis.py": "fb59b9e7f73704d3bf656e8e35e2d80f2a719af647d47e7d83003033c90dd644"
+  },
+  "artifacts": {
+    "CAMPAIGN_SPEC.json": "03aa30f358c5f711bc118774ca3a650960873322bd79fb6e43c9e82e84609992",
+    "FINAL_ARCHITECTURE_SUMMARY.csv": "8dd2a138676e479b31aed557ce4f71b27b4ed9bd1427a11ed56836ba230d1f42",
+    "FINAL_ATTACK_SUMMARY.csv": "f9bda528bc6906bc901cab3ff93215218ef498c04a5a1cffd37a1fe9c565b40a",
+    "FINAL_CELL_VERIFICATION.json": "b15c0ab9896043380adc4903629aaf5447a3d8914f84984231d1103164e1f7bd",
+    "FINAL_COMMUNICATION_BREAKDOWN.csv": "621204dcb08f8e80ab84ef5297b8f0e43a5b35840860fdd91c9a16e04cc3ed81",
+    "FINAL_CONFUSION_MATRICES.csv": "8d2c802cc30fba0209390bbadd19f276e397b870fc0996ea9bd9982ebe269e22",
+    "FINAL_COORDINATOR_LOAD.csv": "9cbf0c66846497be3b62bbddd2aa2be9ade2e5370e0aadd53d6c613a2d17a384",
+    "FINAL_COORDINATOR_RECOVERY.csv": "e0ce14ffad9d72e707f5b482318a1c96e4af7563c928cc5d7ec48b25f08a1a17",
+    "FINAL_DECISION_AVAILABILITY.csv": "a661c73ddbdd4453be0053916bb3d2f41f0e94eda95ec0a7f7895f358459aabc",
+    "FINAL_FIXED_OPPORTUNITIES.csv": "d5dbb37c3961f8310d8fbe34a7ccabccdacf3ea58b0013ea6b8069b3e331356f",
+    "FINAL_MARGIN_QUALIFICATION_PATHWAYS.csv": "f8929837a47e8469c09851cce2b9b0f596b3c9516bf9bfdbf703fcccad54ce4c",
+    "FINAL_METRICS_BY_SEED.csv": "8e99452c070750f649b7a507dbd93376e3aa1e907c1ceac8f3a7beabf13a1818",
+    "FINAL_PAIRED_COMPARISONS.csv": "dc78cc8d9834462e97a1075d4f21c561309702ac99981e0e5983e8266f90ba92",
+    "FINAL_RECOVERY_ACTIVATIONS.csv": "f5b4e3a3d42fe385da163dfe00b73d258d80609a6e7e3e8bd02579f2702a75f1",
+    "FINAL_RECOVERY_EVENT_METRICS.csv": "0d0ef89e26521e7eab8f6020f2f6e7d96cdcc380725ec4069f2d62c652d48621",
+    "FINAL_SENSITIVITY_AGGREGATES.csv": "e5ff7adac5a424e1b7ec4b4905223b6b74dd8500b268c69f9510dff7efab685d",
+    "FINAL_SENSITIVITY_SUMMARY.csv": "c31299de25ce322ea3026ade8ff79e266b15a6acc539e84e11d08cd83f8c7b10",
+    "FINAL_VALIDATION_REPORT.json": "4e3e0c1138617ead5f67f39523de66256e87716aa0e0e7bf2b9f081c1b921c4c",
+    "INSTRUMENTATION_CONTROL.json": "f667a09bbf71504319ed49f560d767b1a22cc7d580c2ad97450451fe3ba315c7",
+    "PILOT_GATE.json": "4ba5fb8b63be558099f691683d66cd4fc5fd80fa2a72aabc42f902562e19ac8f",
+    "RAW_OUTPUT_BACKUP.json": "a6f6b2b918c60b260862d384974fd8fbbee6515dc1ddef8f099f19b1d38b5cd6",
+    "RUN_MANIFEST.csv": "dfe7c443b94526a8a10dada1d7e8fe959751088c1abe8fdbe950dbf92ae07ae0",
+    "RUN_MANIFEST_COMPOSITE.csv": "bb4624caa8687878e554b02c423fe62433f49c46f8dacb6ab1f8d165f7d814ef",
+    "RUN_STATUS.json": "eae938cc6a87238349d5ddba216aac707ef1e0bfdb9f352c279d74fb9c4a1ad7",
+    "TRACE_MANIFEST.json": "c07bc0071b101e3b6409588ea29fa035e255664b7bf4a66c37a99dbb4b556b18"
+  },
+  "campaign_id": "final-hrw-ps-composite-v1",
+  "definitions": {
+    "communication": "Every message attempt counted, including drops and retransmissions; ratios have all attempts or all bytes as denominator",
+    "decision_availability": "Committed malicious revocations / initially QE-qualified malicious nonterminal cases; null for zero denominator",
+    "duplicate_arrival_rate": "Repeated case/AttestationID evidence arrivals before deduplication divided by all arrivals, final A2 only",
+    "duplicate_processing_rate": "Rejected duplicate processing attempts divided by all processing attempts, final A2 only; historical A0/A1 event rates unavailable",
+    "fixed_opportunities": "All emitted malicious message IDs from archived generated_messages; detection requires an observed matched case with committed revocation; protection requires an earlier first committed revocation",
+    "method_b": "Terminal already_revoked cases excluded from TP/TN/FP/FN",
+    "paired_ci": "Paired bootstrap of 10 seed differences within each density, 5000 resamples",
+    "recovery_latency": "Outcome time minus activation time for nonnegative recorded intervals; three normal false activations after prior finalization have undefined outcome latency",
+    "recovery_success": "Per activation: collection completed, all requested source/attestation IDs returned, and no recorded request/response failure; distinct from QE and committed revocation"
+  },
+  "deliverables": {
+    "CLAIMS_AND_LIMITATIONS.md": "0ae935f277d8af6cf8152f013736c4ef36cd0d9923b4dcc5f2548c428692afb2",
+    "COMMITTEE_RESPONSE_MATRIX.md": "65964b00bc98d73109aec7231bc9eb25577f9c4084a0645c95e6f3e2ea9d05f5",
+    "FINAL_REFERENCE_EQUIVALENCE_REPORT.md": "ce7569df21629181bac50924be1bc30b46e80583ec03ac27817f64b5a1a68622",
+    "PRACTICAL_CLOSURE_REPORT_AR.md": "843a9dff796d9a65b521eed1923dd9c010264b1bf969c40b7e2ae763e2770f50",
+    "VPUFT_Final_Chapter5_AR.docx": "8362bc81e5237433a475e52f94c900800665586668777d716e4160791c1e4c8f",
+    "VPUFT_Final_Chapter5_AR.md": "65f8499c096a251a12215abaa9039f6483012b64a57c8ad1704f9f01107be3b4",
+    "VPUFT_Final_Chapter5_AR.pdf": "259acc3cd939de7c986240893721cfd42dee2726897fc143275ff8f760d7f76e",
+    "VPUFT_Final_Chapter5_AR_print.html": "a2eae129d0f23c0ed8acf8da6b615b913d804cc73fef87ab364bfe15a9b1722a",
+    "VPUFT_Final_Methodology_AR.md": "a52d9bec5fb62ab88782ff51e51abe68b50853feba59f334a664311f9e468a13",
+    "VPUFT_Final_Methodology_EN.md": "0c7794ae55fc93d77e639c4eac9ee8e94a4b19ce7afe9b7cbf464b15ca17a4ed",
+    "VPUFT_Final_Research_Report.html": "8d66eaca263c1beb43da06c9bbee219199e5ca1988089c11ca25acb875eb47b8",
+    "VPUFT_Final_Seminar.pptx": "df382b33981f98e17367947276159bdfa8061a5515ca116af8feb9ecca0791cc"
+  },
+  "finalizer_script_sha256": "fb59b9e7f73704d3bf656e8e35e2d80f2a719af647d47e7d83003033c90dd644",
+  "generated_at_utc": "2026-12-13T20:56:27.326355+00:00",
+  "opportunity_script_sha256": "eb51420d56c2db208e29bd54a13d35d30e9bd4ec6cab50fe06a9f8c1bdd5a1a9",
+  "raw_backup": {
+    "path": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\_research_backups\\final_hrw_ps_closure_v1_20261213.tar.gz",
+    "remote_sync_verified": false,
+    "sha256": "97a6da496bf3095c605b4d80cbeb8a1509d7a9e1aca79cee353bbd1fbb811fb3",
+    "size_bytes": 1077108714
+  },
+  "report_builder_script_sha256": "00553114f387995104f3a476edb17bbdb0e66868c7fb7ad1010bf813968d482a",
+  "seal_script_sha256": "b932f1245402ab3a0b3fbd826149d6849d5a645c3cdebe925b338f5c1b4ff45e",
+  "simulation_code_commits": {
+    "A0": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+    "A1": "96e874db0b5f0d9e091d8e22e54541ed7cda8e20",
+    "A2": "fb3f752f87c3876143665126cece7097cc4a649c"
+  },
+  "source_manifests": {
+    "composite": "bb4624caa8687878e554b02c423fe62433f49c46f8dacb6ab1f8d165f7d814ef",
+    "corrected_diagnostic": "ed8c90848bf4da56e1a5ec865e46e686fced4dce453af0ee7eb5818c68683b00",
+    "final_a2": "dfe7c443b94526a8a10dada1d7e8fe959751088c1abe8fdbe950dbf92ae07ae0",
+    "original_dataset_c": "721986e146dbddc83e5272416ad4cbfce28db9f8b5bf4ca25c1f7b71ea29a966"
+  },
+  "verified_cell_count": 582,
+  "verified_manifest_sha256": "bb4624caa8687878e554b02c423fe62433f49c46f8dacb6ab1f8d165f7d814ef"
+}

@@ -48,3 +48,11 @@ results/final_rsu8_hrw_campaign/.edge_pdf_profile*/
 results/final_rsu8_hrw_campaign/.rendered_chapter/
 results/final_rsu8_hrw_campaign/SUPERVISOR_*.log
 results/final_rsu8_hrw_campaign/SUPERVISOR_LOG.jsonl
+
+# Final report render and backup verification scratch files (retained locally).
+/.tmp_edge_hrw_pdf/
+/.tmp_pdf_render/
+/.tmp_backup_verify/
+/.tmp_edge_hrw_html/
+/.tmp_html_render/
+/.tmp_pptx_render/

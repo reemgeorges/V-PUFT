@@ -1,0 +1,20 @@
+{
+  "archive_path": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\_research_backups\\final_hrw_ps_closure_v1_20261213.tar.gz",
+  "archive_sha256": "97a6da496bf3095c605b4d80cbeb8a1509d7a9e1aca79cee353bbd1fbb811fb3",
+  "archive_size_bytes": 1077108714,
+  "archive_entries": 3556,
+  "final_a2_cells": 258,
+  "diagnostic_cells": 16,
+  "final_a2_original_path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells",
+  "diagnostic_original_path": "C:\\Users\\reemg\\v10-final-hrw\\results\\hrw_ps_recovery_diagnostic_v2\\cells",
+  "verification": {
+    "archive_sha256_calculated": true,
+    "compressed_stream_listed_successfully": true,
+    "sample_extracted_and_matched_original_sha256": true,
+    "sample_cell_id": "6d2503929123bd3c9aac1fafe2665e9114fba7ff4848fd166fa70c1b474c30a2",
+    "sample_file": "CELL_IDENTITY.json",
+    "sample_sha256": "7d4ea991b8ccc5beb48de4f759d582037fc8bbb8d2886545b1b025c8842359e9"
+  },
+  "cloud_sync_verified": false,
+  "note": "The backup is a verified local OneDrive-folder copy. Remote OneDrive synchronization was not independently confirmed. Original per-cell OUTPUT_SHA256.json files remain authoritative for all cell contents."
+}

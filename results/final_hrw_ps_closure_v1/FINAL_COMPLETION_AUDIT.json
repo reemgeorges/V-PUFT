@@ -1,0 +1,137 @@
+{
+  "checks": [
+    {
+      "evidence": "original RUN_MANIFEST.csv; FINAL_CELL_VERIFICATION.json",
+      "note": "",
+      "requirement": "Original Dataset C preserved",
+      "status": "PASS"
+    },
+    {
+      "evidence": "git diff 3066e2d -- Dataset B result path",
+      "note": "",
+      "requirement": "Dataset B unchanged",
+      "status": "PASS"
+    },
+    {
+      "evidence": "diagnostic RUN_MANIFEST.csv",
+      "note": "",
+      "requirement": "16 corrected diagnostic cells preserved",
+      "status": "PASS"
+    },
+    {
+      "evidence": "RUN_STATUS.json; RUN_MANIFEST_COMPOSITE.csv",
+      "note": "",
+      "requirement": "258 final A2 cells verified",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_CELL_VERIFICATION.json; RUN_MANIFEST_COMPOSITE.csv",
+      "note": "",
+      "requirement": "582-position composite provenance",
+      "status": "PASS"
+    },
+    {
+      "evidence": "RUN_MANIFEST_COMPOSITE.csv; FINAL_SENSITIVITY_SUMMARY.csv; FINAL_MARGIN_QUALIFICATION_PATHWAYS.csv",
+      "note": "",
+      "requirement": "All six sensitivities and 96 margin positions",
+      "status": "PASS"
+    },
+    {
+      "evidence": "RUN_MANIFEST_COMPOSITE.csv; FINAL_CELL_VERIFICATION.json",
+      "note": "",
+      "requirement": "C8, source commits, trace/config identity",
+      "status": "PASS"
+    },
+    {
+      "evidence": "rsus_c8.json; RSU8_INVARIANTS_REPORT.md; BASELINE_EQUIVALENCE_REPORT.md",
+      "note": "",
+      "requirement": "Five validators and QB=4/5 frozen",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_REFERENCE_EQUIVALENCE_REPORT.md; FINAL_VALIDATION_REPORT.json",
+      "note": "",
+      "requirement": "Reference A0/A1 metrics identical",
+      "status": "PASS"
+    },
+    {
+      "evidence": "PILOT_GATE.json; INSTRUMENTATION_CONTROL.json",
+      "note": "",
+      "requirement": "Pilot security and instrumentation gates",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_VALIDATION_REPORT.json; FINAL_METRICS_BY_SEED.csv",
+      "note": "",
+      "requirement": "Method B and communication accounting",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_METRICS_BY_SEED.csv",
+      "note": "",
+      "requirement": "No recorded safety violation",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_COMMUNICATION_BREAKDOWN.csv",
+      "note": "",
+      "requirement": "No election or normal status queries",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_RECOVERY_EVENT_METRICS.csv; FINAL_RECOVERY_ACTIVATIONS.csv",
+      "note": "Three post-finalization false activations have undefined latency",
+      "requirement": "Recovery and duplicate event metrics",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_FIXED_OPPORTUNITIES.csv; FINAL_VALIDATION_REPORT.json",
+      "note": "",
+      "requirement": "Fixed Opportunity from saved traces",
+      "status": "PASS"
+    },
+    {
+      "evidence": "RAW_OUTPUT_BACKUP.json; FINAL_VALIDATION_REPORT.json",
+      "note": "Remote OneDrive synchronization remains unverified",
+      "requirement": "Archive backup hash and sample recovery",
+      "status": "PASS"
+    },
+    {
+      "evidence": "historical_dataset_c_v1/ARCHIVE_MANIFEST.json",
+      "note": "",
+      "requirement": "Historical final reports recoverable",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_PROVENANCE_MANIFEST.json",
+      "note": "",
+      "requirement": "Final compact artifact hashes",
+      "status": "PASS"
+    },
+    {
+      "evidence": "FINAL_PROVENANCE_MANIFEST.json; HTML, DOCX, PDF, PPTX",
+      "note": "",
+      "requirement": "Final report and Office hashes",
+      "status": "PASS"
+    },
+    {
+      "evidence": "git branch --show-current",
+      "note": "",
+      "requirement": "Current branch is approved research branch",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Final push pending",
+      "note": "Run this audit with --remote-synced after the first push",
+      "requirement": "GitHub research branch synchronized",
+      "status": "BLOCKED"
+    }
+  ],
+  "counts": {
+    "BLOCKED": 1,
+    "PASS": 20
+  },
+  "generated_at_utc": "2026-12-13T20:56:27.942179+00:00",
+  "scientific_code_commit": "fb3f752f87c3876143665126cece7097cc4a649c",
+  "status": "BLOCKED"
+}

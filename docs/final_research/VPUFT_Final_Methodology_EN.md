@@ -10,7 +10,7 @@ A0 was centralized C100; A1 was the original distributed first-observer-then-has
 
 ## Campaign and analysis
 
-The immutable manifest held 150 primary, 48 coordinator fault, and 384 sensitivity cells. The six one-factor sensitivity sets were freshness (48), required sources (48), PDR (48), margin thresholds (96), recovery timeout (64), and evidence weights (80). Margin shifts were applied uniformly to seven attack policies while benign stayed at 0.50; Replay and Certificate Tamper were included. A single worker wrote atomic per-cell outputs. An independent SHA-256 pass verified all 582 outputs and their code/configuration/trace identities before analysis. The simulator commit was `96e874db0b5f0d9e091d8e22e54541ed7cda8e20`.
+The final composite has 150 primary, 48 coordinator fault, and 384 sensitivity results. It reuses 170 A0 and 154 A1 cells from the original SHA-256 verified Dataset C at commit `96e874db0b5f0d9e091d8e22e54541ed7cda8e20`, and introduces 258 corrected A2 cells from commit `fb3f752f87c3876143665126cece7097cc4a649c`. The six one-factor sensitivity sets are freshness (48), required sources (48), PDR (48), margin thresholds (96), recovery timeout (64), and evidence weights (80). Margin shifts apply uniformly to seven attack policies while benign stays at 0.50; Replay and Certificate Tamper are included. One worker wrote atomic hashed A2 results. The original 582-cell verification was preserved and the final 258 outputs were separately SHA-256 verified; the composite matches every C8 trace and effective configuration to its frozen source position.
 
 Method B removes terminal already-revoked cases from TP/TN/FP/FN. Decision Availability is committed malicious revocations divided by initially QE-qualified malicious nonterminal cases; zero denominators are undefined and pre-QE failures are reported separately. Fixed Opportunity Detection and Protection use emitted malicious message IDs from raw archived traces. Communication counts all attempts, including dropped transmissions and retries, with per-case denominators. Pooled confusion metrics and pooled P95 are distinct from means of seed-level metrics. Comparisons pair density, seed and trace hash; 95% percentile intervals bootstrap ten paired seed differences within each density with 5,000 resamples. Intervals are descriptive under the tested seeds.
 
@@ -20,9 +20,9 @@ Method B removes terminal already-revoked cases from TP/TN/FP/FN. Decision Avail
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A0 | 971 | 1 | 11822 | 294 | 76.76% | 0.008% | 41.23% | 37.52% | 40.04 | 28,188.79 | 14,232.24 |
 | A1 | 975 | 0 | 11813 | 286 | 77.32% | 0.000% | 41.55% | 37.74% | 30.02 | 28,014.41 | 14,166.71 |
-| A2 | 975 | 0 | 11813 | 286 | 77.32% | 0.000% | 41.55% | 37.74% | 45.48 | 33,772.78 | 14,160.06 |
+| A2 | 975 | 0 | 11813 | 286 | 77.32% | 0.000% | 41.55% | 37.74% | 39.84 | 33,231.32 | 14,160.06 |
 
-Across the 50 paired primary traces, A1 and A2 produced identical pooled Method B confusion counts (TP=975, FP=0, TN=11813, FN=286). A2 averaged 45.48 attempted messages per case versus 30.02 for A1; mean bytes per case were 33,772.78 versus 28,014.41. These results do not support a normal-traffic communication reduction claim for HRW-PS.
+Across the 50 paired primary traces, the final corrected A2 and preserved A1 produced Method B counts TP=975, FP=0, TN=11813, FN=286. A2 averaged 39.84 attempted messages and 33,231.32 bytes per case, versus 30.02 messages and 28,014.41 bytes for A1. The bounded progress-ACK change reduced A2 status traffic, but A2 retains greater normal communication cost than A1.
 
 ## Fault results
 
@@ -31,11 +31,11 @@ Across the 50 paired primary traces, A1 and A2 produced identical pooled Method 
 | A1 | ack_then_stall | 8 | 73.21% | 30.38 | 1.000 | 63 |
 | A1 | coordinator_crash | 8 | 73.21% | 29.89 | 1.000 | 63 |
 | A1 | transient_delay | 8 | 74.97% | 29.89 | 1.000 | 54 |
-| A2 | ack_then_stall | 8 | 61.40% | 45.53 | 1.000 | 89 |
-| A2 | coordinator_crash | 8 | 59.83% | 43.56 | 1.000 | 90 |
-| A2 | transient_delay | 8 | 61.40% | 45.53 | 1.000 | 89 |
+| A2 | ack_then_stall | 8 | 73.58% | 41.39 | 1.000 | 55 |
+| A2 | coordinator_crash | 8 | 73.58% | 39.49 | 1.000 | 55 |
+| A2 | transient_delay | 8 | 73.58% | 41.39 | 1.000 | 55 |
 
-In the directed fault matrix, A2 had lower mean seed Method B recall than A1 under each of the three tested coordinator fault profiles. Decision Availability stayed 1.0 for initially QE-qualified malicious nonterminal cases, while pre-QE failures remained separate. The reported fault profiles affect coordinator function under the specified f=1 budget; this is a simulator result, not a proof of production Byzantine recovery.
+In the directed coordinator-function fault matrix, mean seed Method B recall was A2 73.58% versus A1 73.21% under crash; A2 73.58% versus A1 73.21% under ACK-then-stall; and A2 73.58% versus A1 74.97% under transient delay. These descriptive differences depend on the fixed fault target and four paired seeds per density. Pre-QE failures are separate from conditional Decision Availability. The simulator result is not a production Byzantine recovery proof.
 
 ## Sensitivity coverage
 
@@ -60,4 +60,6 @@ The full per-cell and aggregate results are in `FINAL_SENSITIVITY_SUMMARY.csv` a
 - The primary comparison covers one C8 Scenario 5 layout, the frozen detector and evidence settings, five validators, f=1, and QB=4/5. Generalization beyond these settings is untested.
 - Paired bootstrap intervals use only ten seeds per density. Overlap or a zero-spanning interval is not evidence of equivalence.
 - Messages and bytes count attempted transport transmissions including drops/retries. CPU and memory are diagnostic only. Undefined denominators remain undefined.
-- The frozen outputs do not identify every recovery activation's result and latency or every pre-dedup evidence arrival; exact recovery success/latency and duplicate arrival/processing rates remain unmeasured.
+- The corrected A2 outputs record activation-level recovery and pre-dedup evidence events. Historical A0/A1 outputs lack this event-level instrumentation; their corresponding rates are unavailable rather than zero.
+- Three normal-profile false activations occurred after a case had already finalized; their raw event records put the prior finalization before activation. Outcome latency is undefined for those activations and excluded from the reported mean, without altering raw records or recovery counts.
+- A delivered progress ACK can suppress a redundant status check, but loss of that ACK can still cause bounded false suspicion. A malicious primary may lie about progress or selectively omit evidence.

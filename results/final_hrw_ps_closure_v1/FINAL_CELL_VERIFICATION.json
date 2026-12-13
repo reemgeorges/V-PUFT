@@ -1,0 +1,30 @@
+{
+  "campaign_id": "final-hrw-ps-composite-v1",
+  "diagnostic_manifest_sha256": "ed8c90848bf4da56e1a5ec865e46e686fced4dce453af0ee7eb5818c68683b00",
+  "generated_at_utc": "2026-12-13T18:07:15.877775+00:00",
+  "historical_manifest_sha256": "721986e146dbddc83e5272416ad4cbfce28db9f8b5bf4ca25c1f7b71ea29a966",
+  "historical_verification_sha256": "b5d777a30863bd7fceb718d999fbd77c66d8ffb0da199f26aa3c764a424632ac",
+  "instrumentation_control_sha256": "f667a09bbf71504319ed49f560d767b1a22cc7d580c2ad97450451fe3ba315c7",
+  "new_manifest_sha256": "dfe7c443b94526a8a10dada1d7e8fe959751088c1abe8fdbe950dbf92ae07ae0",
+  "pilot_gate_sha256": "4ba5fb8b63be558099f691683d66cd4fc5fd80fa2a72aabc42f902562e19ac8f",
+  "run_manifest_sha256": "bb4624caa8687878e554b02c423fe62433f49c46f8dacb6ab1f8d165f7d814ef",
+  "source_counts": {
+    "A0_original": 170,
+    "A1_original": 154,
+    "A2_corrected_final": 258
+  },
+  "source_output_manifests_verified": true,
+  "source_sha256_scope": "Historical 582-cell verification reused; final 258-cell output hashes independently checked by final runner verify before assembly",
+  "status": "PASS",
+  "verified_cells": 582,
+  "verified_stage_counts": {
+    "fault": 48,
+    "freshness": 48,
+    "margin": 96,
+    "pdr": 48,
+    "primary": 150,
+    "recovery_timeout": 64,
+    "required_sources": 48,
+    "weights": 80
+  }
+}
