@@ -121,17 +121,16 @@
       "status": "PASS"
     },
     {
-      "evidence": "Final push pending",
-      "note": "Run this audit with --remote-synced after the first push",
+      "evidence": "git rev-parse HEAD; git ls-remote origin",
+      "note": "local=7b656409c011ded6cfe834887f32037b9811768c; remote=7b656409c011ded6cfe834887f32037b9811768c",
       "requirement": "GitHub research branch synchronized",
-      "status": "BLOCKED"
+      "status": "PASS"
     }
   ],
   "counts": {
-    "BLOCKED": 1,
-    "PASS": 20
+    "PASS": 21
   },
-  "generated_at_utc": "2026-12-13T20:56:27.942179+00:00",
+  "generated_at_utc": "2026-12-13T21:02:37.588897+00:00",
   "scientific_code_commit": "fb3f752f87c3876143665126cece7097cc4a649c",
-  "status": "BLOCKED"
+  "status": "PASS"
 }
