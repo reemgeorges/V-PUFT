@@ -62,8 +62,11 @@ def test_status_checks_stay_bound_to_their_own_case_window():
                      network=replace(base.network, packet_delivery_ratio=1.0))
     keys = KeyRegistry(config.security.deterministic_master_seed)
     cases = generate_scenario(config, keys, 710001).rsu_cases
+    target = rank_validators(canonical_subject_id(cases[0].pseudonym),
+                             config.pbft.validators)[0]
     result = DistributedHRWPSVPUFT(
         config, keys, settings=HRWPSSettings(
+            fault_profile="ack_then_stall", fault_target_validator_id=target,
             delivery_timeout_seconds=0.15, progress_timeout_seconds=0.25)
     ).run(cases, 710001)
     opened = {case.case_id: case.opened_at for case in cases}
@@ -72,10 +75,10 @@ def test_status_checks_stay_bound_to_their_own_case_window():
     assert queries
     assert all(message.sent_at >= opened[message.case_id] + 15.25 - 1e-9
                for message in queries)
-    assert result.extension_metrics["hrw_recovery_activations"] == 0
+    assert 0 < result.extension_metrics["hrw_recovery_activations"] <= len(cases)
 
 
-def test_acknowledged_deliberate_omission_is_not_detected_by_status_check():
+def test_acknowledged_deliberate_omission_remains_a_documented_limitation():
     base = build_hrw_ps_config()
     config = replace(base,
                      simulation=replace(base.simulation, cases_per_seed=1),
@@ -89,8 +92,10 @@ def test_acknowledged_deliberate_omission_is_not_detected_by_status_check():
     result = DistributedHRWPSVPUFT(config, keys, settings=settings).run([case], 710001)
     assert result.extension_metrics["hrw_deliberate_omissions"] == 1
     assert result.extension_metrics["hrw_recovery_activations"] == 0
-    assert any(message.message_type == "HRW_EVIDENCE_ACK" for message in result.messages)
-    assert any(message.message_type == "HRW_STATUS_RESPONSE" for message in result.messages)
+    assert any(message.message_type == "HRW_EVIDENCE_ACK_PROGRESS"
+               for message in result.messages)
+    assert not any(message.message_type == "HRW_STATUS_QUERY"
+                   for message in result.messages)
     assert len(result.evidence_rows) == len(case.attestations) - 1
 
 

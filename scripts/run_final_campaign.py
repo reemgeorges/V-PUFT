@@ -307,6 +307,8 @@ def _run_cell(row: dict, commit: str, campaign_id: str) -> dict:
         "sensitivity_factor", "sensitivity_level")}
     cell["density"] = int(cell["density"])
     cell["seed"] = int(cell["seed"])
+    if row.get("diagnostic_events_enabled"):
+        cell["diagnostic_events_enabled"] = True
     process = ctx.Process(target=_worker, args=(
         str(TRACE_MANIFEST), cell["density"], cell["seed"], cell["architecture"],
         str(staging), commit, cell["fault_profile"], None, None, child, cell,

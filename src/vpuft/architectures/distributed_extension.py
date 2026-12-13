@@ -674,6 +674,7 @@ class DistributedRSUExtendedVPUFT(Architecture):
                     "finalization_started": False,
                     "progress": False,
                     "acked_sources": set(),
+                    "progress_ack_sources": set(),
                     "buffered_by_rsu": {},
                 })
                 for att in clean.attestations:
@@ -817,7 +818,10 @@ class DistributedRSUExtendedVPUFT(Architecture):
 
                 def send_status_query(source_rsu: str, *, ctx=ctx, case=case, index=index,
                                       activate_recovery=activate_recovery) -> None:
-                    if ctx["recovery_active"]:
+                    # A source may suppress its check only after receiving a
+                    # progress-bearing ACK. Coordinator-local progress is not
+                    # source-visible and must not be used as this guard.
+                    if ctx["recovery_active"] or source_rsu in ctx["progress_ack_sources"]:
                         return
 
                     def query_complete(message, _resolved_at):
@@ -859,35 +863,51 @@ class DistributedRSUExtendedVPUFT(Architecture):
                         return
                     if ctx["fault_active"] and hrw_settings.fault_profile == "coordinator_crash":
                         return
-                    for source_rsu in ctx["buffered_by_rsu"]:
-                        if source_rsu == ctx["primary"]:
-                            continue
-
-                        def ack_complete(message, _resolved_at, *, source_rsu=source_rsu,
-                                         send_status_query=send_status_query):
-                            if message.delivered_at is None:
-                                return
-                            ctx["acked_sources"].add(source_rsu)
-                            scheduler.schedule(
-                                max(scheduler.now, case.opened_at + 15.0)
-                                + hrw_settings.progress_timeout_seconds,
-                                lambda source_rsu=source_rsu: send_status_query(source_rsu),
-                                phase_rank=25, case_order_index=index,
-                                key=f"hrw-progress-timeout:{case.case_id}:{source_rsu}",
-                            )
-
-                        transport.send_async(
-                            message_type="HRW_EVIDENCE_ACK",
-                            sender=ctx["primary"], receiver=source_rsu,
-                            case_id=case.case_id, sent_at=scheduler.now,
-                            size_bytes=96,
-                            random_key=f"hrw-evidence-ack:{case.case_id}:{source_rsu}",
-                            on_complete=ack_complete, case_order_index=index,
-                            phase_rank=25,
-                        )
                     scheduler.schedule(scheduler.now, lambda ctx=ctx: case_ready(ctx),
                                        phase_rank=30, case_order_index=index,
                                        key=f"distributed-ready:{case.case_id}")
+
+                    def send_acks_after_local_progress(*, ctx=ctx, case=case,
+                                                       index=index) -> None:
+                        # The primary has now evaluated the case or explicitly
+                        # stalled. Encode that sender-known state in the existing
+                        # 96-byte ACK type before transmission. The source learns
+                        # it only if its own ACK is delivered.
+                        ack_type = ("HRW_EVIDENCE_ACK_PROGRESS" if ctx["progress"]
+                                    else "HRW_EVIDENCE_ACK")
+                        for source_rsu in ctx["buffered_by_rsu"]:
+                            if source_rsu == ctx["primary"]:
+                                continue
+
+                            def ack_complete(message, _resolved_at, *, source_rsu=source_rsu,
+                                             send_status_query=send_status_query):
+                                if message.delivered_at is None:
+                                    return
+                                ctx["acked_sources"].add(source_rsu)
+                                if message.message_type == "HRW_EVIDENCE_ACK_PROGRESS":
+                                    ctx["progress_ack_sources"].add(source_rsu)
+                                    return
+                                scheduler.schedule(
+                                    max(scheduler.now, case.opened_at + 15.0)
+                                    + hrw_settings.progress_timeout_seconds,
+                                    lambda source_rsu=source_rsu: send_status_query(source_rsu),
+                                    phase_rank=25, case_order_index=index,
+                                    key=f"hrw-progress-timeout:{case.case_id}:{source_rsu}",
+                                )
+
+                            transport.send_async(
+                                message_type=ack_type,
+                                sender=ctx["primary"], receiver=source_rsu,
+                                case_id=case.case_id, sent_at=scheduler.now,
+                                size_bytes=96,
+                                random_key=f"hrw-evidence-ack:{case.case_id}:{source_rsu}",
+                                on_complete=ack_complete, case_order_index=index,
+                                phase_rank=25,
+                            )
+
+                    scheduler.schedule(scheduler.now, send_acks_after_local_progress,
+                                       phase_rank=35, case_order_index=index,
+                                       key=f"hrw-ack-after-progress:{case.case_id}")
 
                 for source_rsu in ctx["buffered_by_rsu"]:
                     if source_rsu == coordinator:

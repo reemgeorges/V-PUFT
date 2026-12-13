@@ -117,7 +117,9 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
         architecture = (CentralizedVPUFT(config, keys) if architecture_name == "A0"
                         else DistributedHRWPSVPUFT(
                             config, keys, settings=fault_settings,
-                            diagnostic_events_enabled=bool(cell and cell["stage"] == "diagnostic"))
+                            diagnostic_events_enabled=bool(cell and (
+                                cell["stage"] == "diagnostic" or
+                                cell.get("diagnostic_events_enabled", False))))
                         if architecture_name == "A2"
                         else DistributedOriginalFaultVPUFT(config, keys, settings=fault_settings)
                         if fault_settings else DistributedRSUExtendedVPUFT(config, keys))
@@ -180,7 +182,9 @@ def _worker(trace_manifest: str, density: int, seed: int, architecture_name: str
         _write(destination / "evidence.json", result.evidence_rows)
         _write(destination / "consensus.json", result.consensus)
         _write(destination / "extension_metrics.json", result.extension_metrics)
-        if cell and cell["stage"] == "diagnostic" and architecture_name == "A2":
+        if cell and architecture_name == "A2" and (
+                cell["stage"] == "diagnostic" or
+                cell.get("diagnostic_events_enabled", False)):
             _write(destination / "diagnostic_events.json", result.diagnostic_events)
         _write(destination / "messages.json", result.messages)
         _write(destination / "qualifications.json", qualifications)
