@@ -1,0 +1,40 @@
+{
+  "cell_counts": {
+    "A0": 50,
+    "A1": 50,
+    "A2": 50
+  },
+  "load_statistics": {
+    "A1": {
+      "jain": 0.967316497838986,
+      "load_share_gap_percentage_points": 9.010188400022766,
+      "total": 17569
+    },
+    "A2": {
+      "jain": 0.9988978556332104,
+      "load_share_gap_percentage_points": 1.6563264841482157,
+      "total": 17569
+    },
+    "relative_gap_reduction_percent": 81.61718256475046
+  },
+  "message_attempt_difference_A2_minus_A1": 176019,
+  "message_attempt_totals": {
+    "A0": 685579,
+    "A1": 509567,
+    "A2": 685586
+  },
+  "outputs_sha256": {
+    "COMMUNICATION_ATTEMPTS_RECONCILIATION.csv": "866b88a073dc9d5ad4e2070b439328cffdcaff76535db0c3ffacc0ed5bc6bbee",
+    "COORDINATOR_COUNTS_BY_CELL.csv": "170ba29ed744406093aae606eef8fa3d819b2c8ca888cfc753e5918d23774bb9",
+    "COORDINATOR_LOAD_COMPARISON.csv": "15a1867266fc1e1aa0e73a7c10095b35bb08430653e31557e9a42fd467f5b032"
+  },
+  "scope": "primary normal C8; densities 20-100; seeds 710001-710010",
+  "source_commit": "f78fc77cbd91bfe74f5f6d1aaa7567523af588f5",
+  "source_sha256": {
+    "FINAL_COMMUNICATION_BREAKDOWN.csv": "621204dcb08f8e80ab84ef5297b8f0e43a5b35840860fdd91c9a16e04cc3ed81",
+    "FINAL_METRICS_BY_SEED.csv": "8e99452c070750f649b7a507dbd93376e3aa1e907c1ceac8f3a7beabf13a1818",
+    "RUN_MANIFEST_COMPOSITE.csv": "bb4624caa8687878e554b02c423fe62433f49c46f8dacb6ab1f8d165f7d814ef"
+  },
+  "status": "PASS",
+  "verified_source_files": 1050
+}
