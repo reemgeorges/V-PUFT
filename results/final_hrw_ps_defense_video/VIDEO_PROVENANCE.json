@@ -1,0 +1,188 @@
+{
+  "title": "V-PUFT HRW-PS Final Defense Documentary Replay",
+  "artifact_kind": "edited visualization of saved data; not a live SUMO or V-PUFT run",
+  "density": 20,
+  "seed": 710002,
+  "layout": "C8",
+  "architecture": "A2",
+  "case_id": "case-urban_roundabout-710002-veh_000-w0000",
+  "vehicle_id": "veh_000",
+  "subject_pseudonym": "ps-715c972962c34e68",
+  "normal_cell_id": "87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f",
+  "fault_cell_id": "53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d",
+  "code_commit": "fb3f752f87c3876143665126cece7097cc4a649c",
+  "trace_hash": "b3fa663ed2badf77a4f01898ec07380146d329cc1b500957ea518411c439aec9",
+  "hrw_rank": [
+    "rsu-1",
+    "rsu-3",
+    "rsu-4",
+    "rsu-5",
+    "rsu-2"
+  ],
+  "source_files": {
+    "final_composite_manifest": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\RUN_MANIFEST_COMPOSITE.csv",
+      "sha256": "bb4624caa8687878e554b02c423fe62433f49c46f8dacb6ab1f8d165f7d814ef"
+    },
+    "final_trace_manifest": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\TRACE_MANIFEST.json",
+      "sha256": "c07bc0071b101e3b6409588ea29fa035e255664b7bf4a66c37a99dbb4b556b18"
+    },
+    "effective_config_catalog": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_rsu8_hrw_campaign\\EFFECTIVE_CONFIGS.json",
+      "sha256": "fa3770e211074c34a2daf0a319fa2723ee4cdb5fa8a172588d924b846110d5e3"
+    },
+    "frozen_effective_config": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\urban_roundabout_campaign_corrected_final\\effective_config.json",
+      "sha256": "2969b2f8ddfb13bfffe20cf203bfddf251d62a761dc577e9d88d0e07f750cead"
+    },
+    "network_xml": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\sumo\\urban_roundabout\\urban_roundabout.net.xml",
+      "sha256": "a6ddda38fa346172e39fce7932c13819774a4d3b2c76828bca890114264e0d32"
+    },
+    "c8_configuration": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\configs\\final_rsu8\\rsus_c8.json",
+      "sha256": "d8cb91c1fe319cc151d8d70ab1d836167626153a4a04bf00836070830a9da0b1"
+    },
+    "archived_scenario_manifest": {
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710002\\C8\\scenario_manifest.json",
+      "sha256": "04367dedc7cc3580a0924738f91aa0a57def6fa58fd44a91bc35922ed29e1080"
+    },
+    "archived_rsus_json": {
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\generated_scenarios\\density_20_C8\\rsus.json",
+      "sha256": "5fe84c07c604611d820f1f48806aa309475ba63aae0a5400ad2439f659ce4ed1"
+    },
+    "mobility_trace": {
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710002\\C8\\mobility_trace.csv.gz",
+      "sha256": "c14782ee04f092f97387775a82b799c1b280a4c63d6ee08defc871f28c57c8c4",
+      "recovered_content_sha256": "7e2bfd8cec8fc57c9e80612a6844eaa69f9e0968615d9a0f2b348d6090940dee"
+    },
+    "generated_messages": {
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710002\\C8\\generated_messages.csv.gz",
+      "sha256": "6144b209d06537074d09b03dede52c1e04edbcb35c1caba018195b3ac2fbc85e",
+      "recovered_content_sha256": "5deee6dbe8243b193117634ab6f013aa18b5c653aa4447e8d793c03ee00f1a5d"
+    },
+    "attack_ground_truth": {
+      "path": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\traces\\density_20\\seed_710002\\C8\\attack_ground_truth.csv.gz",
+      "sha256": "a2cf05fafb112cb4ec3cfae983e300268dd26786f29a66f5292ccfab7b27a05b",
+      "recovered_content_sha256": "d6a6500f63bd34980922a1e9bf561aac6e957d38c6b276774d170e8823e7b558"
+    },
+    "normal_OUTPUT_SHA256.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\OUTPUT_SHA256.json",
+      "sha256": "f72423a15f82336de990d1009c0db3fb5ec23f42829b94e70642cda34dd19a2c"
+    },
+    "normal_cases.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\cases.json",
+      "sha256": "f3992c10b2065fd4c96980175023c532301ce7f3f66162bf6ac3b7d123da40f4"
+    },
+    "normal_decisions.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\decisions.json",
+      "sha256": "8090a2e7c69d5995fda301df7a31cbf6513c311b817592305d372d57e4119b07"
+    },
+    "normal_messages.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\messages.json",
+      "sha256": "bf7eb54473a392f1a70512574147066d87675580ea47b67170679b32eea692ae"
+    },
+    "normal_consensus.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\consensus.json",
+      "sha256": "e23aa89605d1e2444fb31929e047b298650d86b3feaf3d24bc6a7c17f30c96f3"
+    },
+    "normal_diagnostic_events.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\diagnostic_events.json",
+      "sha256": "1904ac751feb91359aed6c82976984ceda01a1555cfd53939dd24d85f0b4d4de"
+    },
+    "normal_evidence.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\evidence.json",
+      "sha256": "6b6153a6f8473bb62d4a786cc10eb3626fd082b9075b5ac6464afe74b87e9483"
+    },
+    "normal_qualifications.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f\\qualifications.json",
+      "sha256": "c48f6c6d22855f7f227a45e8d0a5390993c842b0c592ce327afa11299e69ba5f"
+    },
+    "coordinator_crash_OUTPUT_SHA256.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\OUTPUT_SHA256.json",
+      "sha256": "77a8706987089321a124c11ca1b7be7e88642322fb317c46e4ad0d24ad24a192"
+    },
+    "coordinator_crash_cases.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\cases.json",
+      "sha256": "f3992c10b2065fd4c96980175023c532301ce7f3f66162bf6ac3b7d123da40f4"
+    },
+    "coordinator_crash_decisions.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\decisions.json",
+      "sha256": "48c24ad0894ff7ccac857ee5c1e9f9aecbfcfdca15363f93d705fc98d87ffa0b"
+    },
+    "coordinator_crash_messages.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\messages.json",
+      "sha256": "45034540cd3d51c8b857ac86219ac10d610df54f20fca074c634ec3043a5fbf4"
+    },
+    "coordinator_crash_consensus.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\consensus.json",
+      "sha256": "352c33de08aa8aba5184152aad9090238f46b1c45fdf9dc625401997bb0e8751"
+    },
+    "coordinator_crash_diagnostic_events.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\diagnostic_events.json",
+      "sha256": "67eb1cf0ec25e5f3493e0b9f61d947f7e44b90cc8190b76eebdaef0c128bd0a0"
+    },
+    "coordinator_crash_evidence.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\evidence.json",
+      "sha256": "aa566d69ef78a0ab79c9fd57c01bb0a146d8311411849c7b08c75c303b222b21"
+    },
+    "coordinator_crash_qualifications.json": {
+      "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_closure_v1\\cells\\53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d\\qualifications.json",
+      "sha256": "e6dcf8718ab16f244acaa82e164de9a2bc1f6f2098c62ed2569c5d28ab8a5a32"
+    }
+  },
+  "renderer": {
+    "path": "C:\\Users\\reemg\\v10-final-hrw\\scripts\\render_final_hrw_ps_defense_video.py",
+    "sha256": "e837694752edce4b50472f7184fc3627fd1b4b3b8430b457a7fb96d53040c62c"
+  },
+  "video": {
+    "path": "C:\\Users\\reemg\\v10-final-hrw\\results\\final_hrw_ps_defense_video\\VPUFT_HRW_PS_Final_Defense_Demo.mp4",
+    "sha256": "d1ec3d8f9010a1a8ebf95b9a75f3fe4280c7d98fd9bb2b0585ed7adf1fee73d5",
+    "bytes": 2251762
+  },
+  "previews": {
+    "preview_01_006s.png": "45d8bf72ae7c06b2b58a2e51a6b30f789f5cbbdbe8bd8b56e5a5a7affed7a4ea",
+    "preview_02_020s.png": "f2c4273a7fe4bbba6ee53f3455ed5119613b53a520ada95c2e85082617f1ba9b",
+    "preview_03_047s.png": "4b8999a3983e76e4d24a810da95f3f78e1bb05edcdae8b4483b8b19e5d41ab88",
+    "preview_04_070s.png": "ddb4a47001d9d892f902a5f6245ff5692900d3277821c0644ac2ebd272468510",
+    "preview_05_090s.png": "836764febd02098fb58a35f9d5c8b154c7fac9d84772a8e9784e1fd83baa07de",
+    "preview_06_104s.png": "38cec4a6c98e417d6e65775bb4167f5ee7fe57438497152e149b7c4d20b8b7a7",
+    "preview_07_116s.png": "97ccf1cd779a5092c6932748bcd3e6d7736285066a10310784451ba694ec8874",
+    "preview_08_138s.png": "804e4c3be6344ffe70b77667941cc20ff5e5301806491ea03a64a1d382c5311b",
+    "preview_09_156s.png": "439cd027e5f414d2df09398cbf5db4cb7042202642f35b7655eec8f98b87bc42"
+  },
+  "scene_timeline": [
+    {
+      "video_seconds": "0-12",
+      "content": "intro",
+      "source": "verified source manifests"
+    },
+    {
+      "video_seconds": "12-29",
+      "content": "recorded mobility excerpt t=65-85 s",
+      "source": "mobility_trace.csv.gz",
+      "note": "same trace, later time than selected case"
+    },
+    {
+      "video_seconds": "29-100",
+      "content": "normal profile, selected case t=1-14.09 s",
+      "cell": "87d78cf224fd2bb74c3dafb98ca5a5d90575f90f0b68201995af9217ea51037f"
+    },
+    {
+      "video_seconds": "100-109",
+      "content": "explicit separate-run transition",
+      "source": "two cell identities"
+    },
+    {
+      "video_seconds": "109-151",
+      "content": "coordinator_crash profile, selected case t=14-15.188 s",
+      "cell": "53a0855e529bc897d78f89a85f6c944d3f9ef18f891344e4965a4e5443e2965d"
+    },
+    {
+      "video_seconds": "151-162",
+      "content": "measured summary and limitations",
+      "source": "both final cells"
+    }
+  ]
+}

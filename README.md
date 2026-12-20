@@ -1,5 +1,16 @@
 # V-PUFT Research Framework v1.0.1
 
+## النسخة الرسمية النهائية
+
+فرع `main` هو مدخل المشروع النهائي لـ **V-PUFT HRW-PS** في Scenario 5 / C8. الملفات العلمية والتقارير والجداول المختصرة موجودة في هذا الفرع، أما مخرجات الخلايا الخام والآثار الكبيرة فمحفوظة محلياً مع بصمات منشأ موثقة، ولا يلزم تشغيل SUMO لقراءة النتائج المعتمدة.
+
+- [خطة ومنهجية البحث](docs/final_research/MASTER_PLAN.md)، [تقرير HTML](docs/final_research/VPUFT_Final_Research_Report.html)، [الفصل الخامس PDF](docs/final_research/VPUFT_Final_Chapter5_AR.pdf)، [عرض السيمنار](docs/final_research/VPUFT_Final_Seminar.pptx).
+- [بيان النتائج النهائي](results/final_hrw_ps_closure_v1/FINAL_PROVENANCE_MANIFEST.json)، [فحص الإغلاق](results/final_hrw_ps_closure_v1/FINAL_COMPLETION_AUDIT.json)، [مصفوفة 582 موضعاً](results/final_hrw_ps_closure_v1/RUN_MANIFEST_COMPOSITE.csv)، [مقاييس كل بذرة](results/final_hrw_ps_closure_v1/FINAL_METRICS_BY_SEED.csv).
+- [ملحق قابلية إعادة الإنتاج](docs/final_research/supplementary_reproducibility/SUPPLEMENTARY_REPRODUCIBILITY_AR.md)، [الفيديو التوثيقي النهائي](results/final_hrw_ps_defense_video/VPUFT_HRW_PS_Final_Defense_Demo.mp4)، [مصادره وبصماته](results/final_hrw_ps_defense_video/VIDEO_PROVENANCE.json)، [تقرير فحصه](results/final_hrw_ps_defense_video/VIDEO_VALIDATION_REPORT_AR.md)، [سكربت إنتاجه المستقل](scripts/render_final_hrw_ps_defense_video.py).
+- لإعادة تحليل الملفات الخام المحلية بعد استعادتها، اقرأ [خطة التجربة](docs/final_research/EXPERIMENT_PLAN.md)، [تقرير إغلاق العمل العملي](docs/final_research/PRACTICAL_CLOSURE_REPORT_AR.md)، وبيان النسخ `results/final_hrw_ps_closure_v1/RAW_OUTPUT_BACKUP.json`. السكربتات في `scripts/`؛ لا تُعد تشغيل الحملة العلمية عند قراءة النتائج.
+
+الأكواد والتقارير التاريخية محفوظة في سجل Git والفروع الأرشيفية، وليست جزءاً من مسار التنفيذ العلمي النهائي.
+
 ## البحث النهائي: HRW-PS في السيناريو الحضري C8
 
 المعمارية المقترحة في البحث النهائي هي **V-PUFT مع تنسيق الأدلة بمنسق أول واحتياطي وفق HRW**. تبقى A0 المركزية وA1 الموزعة الأصلية مرجعين للمقارنة. البنية الثابتة: 8 وحدات RSU، منها 5 متحققين و3 للاستشعار فقط، مع `f=1` ونصاب `QB=4/5` ونافذة حالة 15 ثانية. لم تتغير قواعد QE أو PBFT أو السجل أو Method B أو إعدادات الأدلة المجمدة.

@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "source_files_sha256_verified": 27,
+  "cell_output_manifests_verified": 2,
+  "trace_hash_equal_between_runs": true,
+  "c8_rsu_count": 8,
+  "validator_count": 5,
+  "quorum": 4,
+  "hrw_ranking": [
+    "rsu-1",
+    "rsu-3",
+    "rsu-4",
+    "rsu-5",
+    "rsu-2"
+  ],
+  "attack_message_id": "cam-710002-veh_000-000004",
+  "normal": {
+    "qualified": true,
+    "committed_revocation": true,
+    "attestations": 28,
+    "sources": [
+      "rsu-5",
+      "rsu-7"
+    ],
+    "correlated_suppressed": 14,
+    "independent_roots": 10,
+    "phase_attempts": {
+      "PRE_PREPARE": 4,
+      "PREPARE": 20,
+      "COMMIT": 20
+    },
+    "prepare_votes": 5,
+    "commit_votes": 5
+  },
+  "coordinator_crash": {
+    "activation_at": 15.094,
+    "trigger": "delivery_ack_timeout",
+    "source_requests": 2,
+    "source_responses": 2,
+    "requested_ids_match_returned_ids": true,
+    "recovered_attestations": 28,
+    "qe_qualified": true,
+    "committed_revocation": true,
+    "outcome_latency_seconds": 0.08161000107116578
+  },
+  "visualization_limitations": [
+    "RSU markers, arrows, colored roles, attack true/reported comparison are explanatory overlays.",
+    "Ground truth is used only for offline display, never to reproduce a security decision.",
+    "Vehicle positions are held at each saved one-second snapshot; no fabricated intermediate coordinates.",
+    "Normal and crash scenes are separate executions on the same saved trace.",
+    "PBFT message attempts and aggregate vote counts are recorded; no individual vote identity is invented.",
+    "Weights shown are frozen model coefficients, not measured per-attestation contributions.",
+    "Coordinator crash profile models collector-function failure, not complete validator-node outage."
+  ],
+  "post_encode_validation": {
+    "status": "PASS",
+    "full_decode_exit_code": 0,
+    "decoded_frames": 3888,
+    "encoded_frames_visually_sampled": 26,
+    "video_sha256": "d1ec3d8f9010a1a8ebf95b9a75f3fe4280c7d98fd9bb2b0585ed7adf1fee73d5",
+    "source_sha256_matches": 27,
+    "preview_sha256_matches": 9,
+    "powerpoint_version": "16.0",
+    "powerpoint_add_media_object2_import": "PASS",
+    "normal_fault_transition_video_seconds": "100-109",
+    "arabic_report": "VIDEO_VALIDATION_REPORT_AR.md"
+  }
+}

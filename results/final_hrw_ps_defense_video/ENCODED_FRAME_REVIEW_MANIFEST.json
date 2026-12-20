@@ -1,0 +1,140 @@
+{
+  "video_sha256": "d1ec3d8f9010a1a8ebf95b9a75f3fe4280c7d98fd9bb2b0585ed7adf1fee73d5",
+  "method": "ffmpeg frames extracted from final encoded MP4, not renderer previews",
+  "frames": [
+    {
+      "video_second": 0,
+      "file": "encoded_review_000s.png",
+      "sha256": "f40ff9b3c6bc2230d5f394535d59e7276bd79e42f468bc3bb940951a0564117b"
+    },
+    {
+      "video_second": 6,
+      "file": "encoded_review_006s.png",
+      "sha256": "9df0943081691a144eff99efed5407a6517459f013b31111877850fdab0ae338"
+    },
+    {
+      "video_second": 11,
+      "file": "encoded_review_011s.png",
+      "sha256": "00c6f82a44210a7bf2efdf6e892271c03f06404bccd8c16fff463aba41e0d633"
+    },
+    {
+      "video_second": 20,
+      "file": "encoded_review_020s.png",
+      "sha256": "d1684370cc843a77c795b682eb60f2e5e895f422e0c8051ec35d0ed6ee12f97d"
+    },
+    {
+      "video_second": 30,
+      "file": "encoded_review_030s.png",
+      "sha256": "e32fac4f7f40ce2437701e5a5537e2eeb97d9565c6e9d40e26262673f27bffd9"
+    },
+    {
+      "video_second": 33,
+      "file": "encoded_review_033s.png",
+      "sha256": "add18c9eebd2d17ee7ff97ef5b7d4b50296805d66a0b1b6766140d43e967daf2"
+    },
+    {
+      "video_second": 45,
+      "file": "encoded_review_045s.png",
+      "sha256": "cc8c8e623584cdcda770fec1fd1c402f805690533e4bf7edbca2c8a57b0d8a56"
+    },
+    {
+      "video_second": 47,
+      "file": "encoded_review_047s.png",
+      "sha256": "48314a8c247bdc7287b3bc41023430832ebb8bf9abbcd8e5def0cab1d45d64dd"
+    },
+    {
+      "video_second": 65,
+      "file": "encoded_review_065s.png",
+      "sha256": "73067e5ef359d668cc84c9cde73b590194eeb3b81713b11c175e6e03cfda2cd9"
+    },
+    {
+      "video_second": 70,
+      "file": "encoded_review_070s.png",
+      "sha256": "f3fbafad2d3d17df4dd74aea4f0923422ff045856765d988ba5d94a64ca69044"
+    },
+    {
+      "video_second": 72,
+      "file": "encoded_review_072s.png",
+      "sha256": "2cb9466071627f92691ee2a1490a4a8f1fe3a4877839508a562d7349acf847c1"
+    },
+    {
+      "video_second": 75,
+      "file": "encoded_review_075s.png",
+      "sha256": "0e1368621876611802f1036b9a93cd032458abca7ab06a66fd1a607a3c7038a2"
+    },
+    {
+      "video_second": 78,
+      "file": "encoded_review_078s.png",
+      "sha256": "4b032763abea6273050211f36058e37da193df73d517449a3efa5ae034e71a64"
+    },
+    {
+      "video_second": 90,
+      "file": "encoded_review_090s.png",
+      "sha256": "0a4fecfac0e31253396341a12d3cec14a2080f4194e5ea21a9e3882e59807229"
+    },
+    {
+      "video_second": 94,
+      "file": "encoded_review_094s.png",
+      "sha256": "e5bf4462f44fcddd5b0650835108b0452cbc99dcbea6eea773aef2f2d4d300ce"
+    },
+    {
+      "video_second": 100,
+      "file": "encoded_review_100s.png",
+      "sha256": "78c76607c556774678ce1d9d3af803edf87a25afbc109eef07cff78e8bdfa0ca"
+    },
+    {
+      "video_second": 105,
+      "file": "encoded_review_105s.png",
+      "sha256": "599c21a918568c179e2ff633b6926dd539490aaaf639549630dc62e8e8a445e9"
+    },
+    {
+      "video_second": 109,
+      "file": "encoded_review_109s.png",
+      "sha256": "8662917f3664d8c1cc87156a7a5baffd4277609d9ed9cf47bf5053a198130b9c"
+    },
+    {
+      "video_second": 116,
+      "file": "encoded_review_116s.png",
+      "sha256": "4b0df83381139bf22b5b2aee30ba8e38eb57fc33acf734afe8474b8ce309f04d"
+    },
+    {
+      "video_second": 125,
+      "file": "encoded_review_125s.png",
+      "sha256": "56dcd4e15296a76913809f90f2f83a259cd6db433a2d6ce9baa0134c302d2366"
+    },
+    {
+      "video_second": 133,
+      "file": "encoded_review_133s.png",
+      "sha256": "ef30df69ac9d801b74e6953665695e61481c8aae6def31c9dae42c5ee9c0535a"
+    },
+    {
+      "video_second": 138,
+      "file": "encoded_review_138s.png",
+      "sha256": "fcfee6b710533e800829373fbd0ec3499ec2d5f969fb6666abda5d7c5976a7c5"
+    },
+    {
+      "video_second": 145,
+      "file": "encoded_review_145s.png",
+      "sha256": "3ea3d526ff86aa01484da32717dcb0bd8e9baf9c70b60f2fc56c587d61c3a5ab"
+    },
+    {
+      "video_second": 151,
+      "file": "encoded_review_151s.png",
+      "sha256": "066d4c4e7c1247ed2e78c5a2ccedb7a60c212a504d6dc36beefdb578e41f9d9d"
+    },
+    {
+      "video_second": 156,
+      "file": "encoded_review_156s.png",
+      "sha256": "bc87d3d7f35161a6ca0109f3ae6f86a7f930b84f5e123bdfdf5d34ff68b3cddf"
+    },
+    {
+      "video_second": 161,
+      "file": "encoded_review_161s.png",
+      "sha256": "b41d140b0a8138261aac55c4e038dccb2ff1b00a16bcd83e6fac94058e78eb7d"
+    }
+  ],
+  "contact_sheet": {
+    "file": "VIDEO_CONTACT_SHEET.png",
+    "sha256": "4edc5c9787079438ab028756f915a0087a9eb0688d254d8b54ca076893302b49"
+  }
+}

@@ -67,3 +67,5 @@ docs/final_research/PRACTICAL_CLOSURE_REPORT_AR.md -text
 scripts/*final_hrw*.py -text
 scripts/archive_original_dataset_c_reports.py -text
 scripts/seal_final_hrw_closure.py -text
+results/final_hrw_ps_defense_video/** -text
+scripts/render_final_hrw_ps_defense_video.py -text

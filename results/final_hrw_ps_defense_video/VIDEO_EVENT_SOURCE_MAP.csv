@@ -1,0 +1,13 @@
+screen_claim,source,recorded_value
+C8 layout / validator membership,configs/final_rsu8/rsus_c8.json,8 RSUs; validators 1-5; sensing 6-8
+mobility excerpt 65-85 s,mobility_trace.csv.gz,saved positions at integer trace seconds
+attack CAM at 5 s,generated_messages.csv.gz,cam-710002-veh_000-000004
+HRW primary / standby,diagnostic_events.json + canonical SHA-256 ranking,rsu-1 / rsu-3
+normal evidence forwarding,normal messages.json,28 RSU_EVIDENCE_EXCHANGE attempts
+normal evidence qualification,normal diagnostic_events.json + decisions.json,QE at 14.014174850 s; margin 0.573238887
+normal PBFT phases,normal messages.json + consensus.json,"PRE_PREPARE 4, PREPARE 20, COMMIT 20, prepare/commit votes 5/5"
+normal final state,normal decisions.json,REVOKED at 14.066267916 s
+fault recovery activation,fault diagnostic_events.json,delivery_ack_timeout at 15.094000000 s
+fault requests and responses,fault messages.json + diagnostic_events.json,"2 requests, 2 responses, 28 original attestation IDs returned"
+fault QE and PBFT,fault diagnostic_events.json + messages.json + consensus.json,QE at 15.115946599 s; votes 5/5
+fault final state,fault decisions.json + diagnostic_events.json,REVOKED at 15.175610001 s; latency 0.081610001 s
