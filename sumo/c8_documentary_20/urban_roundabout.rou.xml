@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+    <vType id="passenger" accel="2.6" decel="4.5" sigma="0.3" length="5" minGap="2.5" maxSpeed="16.67" guiShape="passenger" />
+    <route id="north_south" edges="nw_n n_rn rn_rne rne_re re_rse rse_rs rs_s s_se" />
+    <route id="south_north" edges="se_s s_rs rs_rsw rsw_rw rw_rnw rnw_rn rn_n n_nw" />
+    <route id="east_west" edges="ne_e e_re re_rse rse_rs rs_rsw rsw_rw rw_w w_sw" />
+    <route id="west_east" edges="sw_w w_rw rw_rnw rnw_rn rn_rne rne_re re_e e_ne" />
+    <route id="north_east" edges="nw_n n_rn rn_rne rne_re re_e e_se" />
+    <route id="east_south" edges="ne_e e_re re_rse rse_rs rs_s s_sw" />
+    <route id="south_west" edges="se_s s_rs rs_rsw rsw_rw rw_w w_nw" />
+    <route id="west_north" edges="sw_w w_rw rw_rnw rnw_rn rn_n n_ne" />
+    <route id="north_west" edges="ne_n n_rn rn_rne rne_re re_rse rse_rs rs_rsw rsw_rw rw_w w_sw" />
+    <route id="east_north" edges="se_e e_re re_rse rse_rs rs_rsw rsw_rw rw_rnw rnw_rn rn_n n_nw" />
+    <route id="south_east" edges="sw_s s_rs rs_rsw rsw_rw rw_rnw rnw_rn rn_rne rne_re re_e e_ne" />
+    <route id="west_south" edges="nw_w w_rw rw_rnw rnw_rn rn_rne rne_re re_rse rse_rs rs_s s_se" />
+    <route id="perimeter_clockwise" edges="nw_n n_ne ne_e e_se se_s s_sw sw_w w_nw" />
+    <route id="perimeter_counterclockwise" edges="ne_n n_nw nw_w w_sw sw_s s_se se_e e_ne" />
+    <route id="perimeter_north_east_south" edges="nw_n n_ne ne_e e_se se_s" />
+    <route id="perimeter_south_west_north" edges="se_s s_sw sw_w w_nw nw_n" />
+    <vehicle id="veh_000" type="passenger" route="north_south" depart="0.000" departSpeed="12" departLane="best" />
+    <vehicle id="veh_001" type="passenger" route="south_north" depart="1.053" departSpeed="13" departLane="best" />
+    <vehicle id="veh_002" type="passenger" route="east_west" depart="2.105" departSpeed="12" departLane="best" />
+    <vehicle id="veh_003" type="passenger" route="west_east" depart="3.158" departSpeed="13" departLane="best" />
+    <vehicle id="veh_004" type="passenger" route="north_east" depart="4.211" departSpeed="12" departLane="best" />
+    <vehicle id="veh_005" type="passenger" route="east_south" depart="5.263" departSpeed="13" departLane="best" />
+    <vehicle id="veh_006" type="passenger" route="south_west" depart="6.316" departSpeed="12" departLane="best" />
+    <vehicle id="veh_007" type="passenger" route="west_north" depart="7.368" departSpeed="13" departLane="best" />
+    <vehicle id="veh_008" type="passenger" route="north_west" depart="8.421" departSpeed="12" departLane="best" />
+    <vehicle id="veh_009" type="passenger" route="east_north" depart="9.474" departSpeed="13" departLane="best" />
+    <vehicle id="veh_010" type="passenger" route="south_east" depart="10.526" departSpeed="12" departLane="best" />
+    <vehicle id="veh_011" type="passenger" route="west_south" depart="11.579" departSpeed="13" departLane="best" />
+    <vehicle id="veh_012" type="passenger" route="perimeter_clockwise" depart="12.632" departSpeed="12" departLane="best" />
+    <vehicle id="veh_013" type="passenger" route="perimeter_counterclockwise" depart="13.684" departSpeed="13" departLane="best" />
+    <vehicle id="veh_014" type="passenger" route="perimeter_north_east_south" depart="14.737" departSpeed="12" departLane="best" />
+    <vehicle id="veh_015" type="passenger" route="perimeter_south_west_north" depart="15.789" departSpeed="13" departLane="best" />
+    <vehicle id="veh_016" type="passenger" route="north_south" depart="16.842" departSpeed="12" departLane="best" />
+    <vehicle id="veh_017" type="passenger" route="south_north" depart="17.895" departSpeed="13" departLane="best" />
+    <vehicle id="veh_018" type="passenger" route="east_west" depart="18.947" departSpeed="12" departLane="best" />
+    <vehicle id="veh_019" type="passenger" route="west_east" depart="20.000" departSpeed="13" departLane="best" />
+</routes>

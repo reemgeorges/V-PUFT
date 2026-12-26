@@ -1,0 +1,27 @@
+{
+  "topology": "urban_roundabout",
+  "source_scenario": "C:\\Users\\reemg\\OneDrive\\Desktop\\master\\6\\v10-rsu8-dual-architecture-2026-11-20\\sumo\\urban_roundabout",
+  "generated_scenario": "C:\\Users\\reemg\\AppData\\Local\\VPUFT-RSU8-Rebaseline-2026-11-20\\generated_scenarios\\density_20_C8",
+  "requested_vehicle_count": 20,
+  "attack_vehicle_count": 7,
+  "attack_vehicle_ratio": 0.35,
+  "departure_window_seconds": 20.0,
+  "route_ids": [
+    "north_south",
+    "south_north",
+    "east_west",
+    "west_east",
+    "north_east",
+    "east_south",
+    "south_west",
+    "west_north",
+    "north_west",
+    "east_north",
+    "south_east",
+    "west_south",
+    "perimeter_clockwise",
+    "perimeter_counterclockwise",
+    "perimeter_north_east_south",
+    "perimeter_south_west_north"
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "vehicle_id": "veh_000",
+    "attack_type": "position_offset",
+    "start": 5.0,
+    "end": 35.0,
+    "position_offset_m": 65.0
+  },
+  {
+    "vehicle_id": "veh_003",
+    "attack_type": "speed_offset",
+    "start": 8.158,
+    "end": 38.158,
+    "speed_offset_mps": 11.0
+  },
+  {
+    "vehicle_id": "veh_006",
+    "attack_type": "replay",
+    "start": 11.316,
+    "end": 41.316,
+    "replay_delay_steps": 4
+  },
+  {
+    "vehicle_id": "veh_010",
+    "attack_type": "certificate_tamper",
+    "start": 15.526,
+    "end": 45.526
+  },
+  {
+    "vehicle_id": "veh_013",
+    "attack_type": "flood",
+    "start": 18.684,
+    "end": 48.684,
+    "messages_per_step": 5
+  },
+  {
+    "vehicle_id": "veh_016",
+    "attack_type": "false_denm",
+    "start": 21.842,
+    "end": 51.842,
+    "denm_period_seconds": 5.0
+  },
+  {
+    "vehicle_id": "veh_019",
+    "attack_type": "mixed",
+    "start": 25.0,
+    "end": 55.0,
+    "position_offset_m": 45.0,
+    "speed_offset_mps": 8.0,
+    "messages_per_step": 4
+  }
+]

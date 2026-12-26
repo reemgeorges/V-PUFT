@@ -1,0 +1,32 @@
+RESOURCE GATE | free RAM=2.54 GiB | free disk=42.27 GiB
+STAGE 2 | ACTUAL V-PUFT HRW-PS CODE | one complete case
+This is an isolated documentary selection, not a Dataset C cell
+Trace SHA256 c347e2dbf12748c9ebed28bda79c7a3c05af1baa04e4308ee7f37883195bc66d | raw events 11174
+Case case-urban_roundabout-710002-veh_000-w0000 | attestations 28
+Recorded attack position_offset | vehicle veh_000
+Recorded roots 14 | sources ['rsu-5', 'rsu-7']
+Frozen evidence weights {'C': 0.3652673861753211, 'rho': 0.16195260151983162, 'F': 0.06370517641034751, 'Q': 0.40608957775126925, 'eta': 0.0029852581432305157}
+HRW primary rsu-1 | standby rsu-3 | QB 4 /5
+RESOURCE GATE | free RAM=2.69 GiB | free disk=42.27 GiB
+RUNNING normal with original signed attestations
+RECORDED normal decision revoked reason committed
+QE roots 10 suppressed 14 expired 0 margin 0.5732388867870044
+Validator rechecks 5 / 5 | ledger at 14.078811563476087
+PBFT committed PREPARE 5 COMMIT 5 QB=4/5
+MESSAGE TYPES COMMIT, HRW_EVIDENCE_ACK_PROGRESS, LEDGER_REPLICATION, PREPARE, PRE_PREPARE, RSU_EVIDENCE_EXCHANGE, VPUFT_EVIDENCE_BUNDLE
+RECOVERY EVENTS 0
+RESOURCE GATE | free RAM=2.69 GiB | free disk=42.27 GiB
+RUNNING coordinator_crash with original signed attestations
+RECORDED coordinator_crash decision revoked reason committed
+QE roots 10 suppressed 14 expired 0 margin 0.5825797110759321
+Validator rechecks 5 / 5 | ledger at 15.187348028452783
+PBFT committed PREPARE 5 COMMIT 5 QB=4/5
+MESSAGE TYPES COMMIT, HRW_RECOVERY_EVIDENCE, HRW_RECOVERY_REQUEST, LEDGER_REPLICATION, PREPARE, PRE_PREPARE, RSU_EVIDENCE_EXCHANGE, VPUFT_EVIDENCE_BUNDLE
+RECOVERY EVENTS 37
+RECOVERY recovery_activation at 15.094 source None attestations 0
+RECOVERY recovery_request_sent at 15.094 source rsu-5 attestations 14
+RECOVERY recovery_request_sent at 15.094 source rsu-7 attestations 14
+RECOVERY recovery_request_delivered at 15.099373029252916 source rsu-7 attestations 14
+RECOVERY recovery_request_delivered at 15.100869346557223 source rsu-5 attestations 14
+RECOVERY recovery_response_delivered at 15.110992231345897 source rsu-5 attestations 14
+DOCUMENTARY PROTOCOL COMPLETE; Dataset B/C untouched

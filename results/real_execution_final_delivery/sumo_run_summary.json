@@ -1,0 +1,8 @@
+{
+  "seed": 710002,
+  "completed": true,
+  "case_count": 131,
+  "malicious_case_count": 7,
+  "benign_case_count": 20,
+  "detection_event_count": 11174
+}

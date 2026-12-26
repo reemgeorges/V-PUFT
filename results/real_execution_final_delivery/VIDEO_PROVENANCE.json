@@ -1,0 +1,269 @@
+{
+  "schema": "vpuft-real-execution-video-provenance-v2",
+  "generated_at_utc": "2026-12-26T09:13:39.493877+00:00",
+  "approved_scientific_code_commit": "70e13a200f850faa888f6bcd3a0d0e32da63ddc2",
+  "scenario": "Scenario 5 Urban Roundabout / C8",
+  "density": 20,
+  "seed": 710002,
+  "vehicles_scheduled": 20,
+  "attack_ratio": 0.35,
+  "rsu_count": 8,
+  "validators": [
+    "rsu-1",
+    "rsu-2",
+    "rsu-3",
+    "rsu-4",
+    "rsu-5"
+  ],
+  "sensing_only": [
+    "rsu-6",
+    "rsu-7",
+    "rsu-8"
+  ],
+  "trace_sha256": "c347e2dbf12748c9ebed28bda79c7a3c05af1baa04e4308ee7f37883195bc66d",
+  "selected_case_id": "case-urban_roundabout-710002-veh_000-w0000",
+  "selected_vehicle_id": "veh_000",
+  "selected_attack_type": "position_offset",
+  "hrw_ranking": [
+    "rsu-1",
+    "rsu-3",
+    "rsu-4",
+    "rsu-5",
+    "rsu-2"
+  ],
+  "normal_decision": {
+    "new_state": "revoked",
+    "reason": "committed",
+    "prepare_votes": 5,
+    "commit_votes": 5
+  },
+  "coordinator_crash_decision": {
+    "new_state": "revoked",
+    "reason": "committed",
+    "prepare_votes": 5,
+    "commit_votes": 5,
+    "recovery_events": 37
+  },
+  "video": {
+    "path": "results/real_execution_final_delivery/VPUFT_HRW_PS_Real_Execution_Demo.mp4",
+    "codec": "H.264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_seconds": 120,
+    "has_audio": false,
+    "sha256": "e67b88343c610a271c184ce5fc05745ff38478621c9048dd2afc863254b2c596"
+  },
+  "files": [
+    {
+      "path": "sumo/c8_documentary_20/attacks.json",
+      "group": "versioned_documentary_input",
+      "size_bytes": 1052,
+      "sha256": "bb10c978c27939a3f15a7e09691fa376eb9b1a32f5f7d2368a70e57809a53d7a"
+    },
+    {
+      "path": "sumo/c8_documentary_20/density_scenario_manifest.json",
+      "group": "versioned_documentary_input",
+      "size_bytes": 822,
+      "sha256": "26a74d770db6a026bef8f1e1da1cd3712e1ffcda3f261bcee4ce8a0bb0fed973"
+    },
+    {
+      "path": "sumo/c8_documentary_20/README.md",
+      "group": "versioned_documentary_input",
+      "size_bytes": 1088,
+      "sha256": "921b40a6f201ae8ad39a3d3bac49ad8b1678b403ddc44d58876e2facca069ce7"
+    },
+    {
+      "path": "sumo/c8_documentary_20/rsus.add.xml",
+      "group": "versioned_documentary_input",
+      "size_bytes": 705,
+      "sha256": "f6c79c1fd90ff98f738ab3148b24754073f3d48b83c7a71c78067e2b29a24752"
+    },
+    {
+      "path": "sumo/c8_documentary_20/rsus.json",
+      "group": "versioned_documentary_input",
+      "size_bytes": 906,
+      "sha256": "5fe84c07c604611d820f1f48806aa309475ba63aae0a5400ad2439f659ce4ed1"
+    },
+    {
+      "path": "sumo/c8_documentary_20/urban_roundabout.edg.xml",
+      "group": "versioned_documentary_input",
+      "size_bytes": 3091,
+      "sha256": "59299885274bd66b7151f264d2b3394998d36fa4d7224ce2bff6ae6f48b9075c"
+    },
+    {
+      "path": "sumo/c8_documentary_20/urban_roundabout.net.xml",
+      "group": "versioned_documentary_input",
+      "size_bytes": 36006,
+      "sha256": "a6ddda38fa346172e39fce7932c13819774a4d3b2c76828bca890114264e0d32"
+    },
+    {
+      "path": "sumo/c8_documentary_20/urban_roundabout.nod.xml",
+      "group": "versioned_documentary_input",
+      "size_bytes": 1119,
+      "sha256": "52b7255863a2a9e8b6842d796432a7547d7e285c1a4cdce4cda92f7077392f77"
+    },
+    {
+      "path": "sumo/c8_documentary_20/urban_roundabout.rou.xml",
+      "group": "versioned_documentary_input",
+      "size_bytes": 3961,
+      "sha256": "187c8e22c0bd6b3317dff5a63a7fd1fa40ca6f67e669201cded35ecf52394660"
+    },
+    {
+      "path": "sumo/c8_documentary_20/urban_roundabout.sumocfg",
+      "group": "versioned_documentary_input",
+      "size_bytes": 658,
+      "sha256": "624a07cf8c4ef9ffa79676bb9ce5b13bf91c339285c6f031b3e74c3bf7004dc2"
+    },
+    {
+      "path": "scripts/record_real_execution_final.py",
+      "group": "versioned_documentary_script",
+      "size_bytes": 12821,
+      "sha256": "28b9431e0604116018ee34393ee472d859b966ce86f607fc0d52b0924fb8dc2a"
+    },
+    {
+      "path": "scripts/real_protocol_monitor.py",
+      "group": "versioned_documentary_script",
+      "size_bytes": 3586,
+      "sha256": "641651f327cd1a4cbfb1b9548536f80ade1ca0a3bedf9332ffdc76193e44e29f"
+    },
+    {
+      "path": "scripts/assemble_real_execution_video.py",
+      "group": "versioned_documentary_script",
+      "size_bytes": 5099,
+      "sha256": "a780dee6aebe6a30b887ce5582788ab446c645ba1c3afd802c7085b3835c9189"
+    },
+    {
+      "path": "results/real_execution_final_delivery/captions_ar.srt",
+      "group": "versioned_delivery",
+      "size_bytes": 850,
+      "sha256": "f28917372696405dc657a82767b7c09252e0f63991c83fa70da3ee1578cc0d98"
+    },
+    {
+      "path": "results/real_execution_final_delivery/documentary_summary.json",
+      "group": "versioned_delivery",
+      "size_bytes": 32208,
+      "sha256": "6d04e07593d39a29de6dc5312c3985c63841ab8beafd3d13ba75a5719ed90944"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_105s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 642734,
+      "sha256": "0a0e18b6a3a3486d085c1c43da62d0dd28e9972672818b23978745b636e471ab"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_115s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 617961,
+      "sha256": "8c1e43b8c955704dae962b67721f5b3b41489b381a1bb87cbc190d56249bb22a"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_45s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 223768,
+      "sha256": "da12b5be8e2bef71efc1952db4892126eb7b61b415a3d2f924a4fe68271f7104"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_5s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 220493,
+      "sha256": "e3199978c0978b8c8c96ff3233d6c7fd3c8c1fc65b99f37cb7c337cdda176ee1"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_60s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 220911,
+      "sha256": "55d9608099f32b38a593e67aa8d570ed649e626f51864f7fddb3a689993ac40f"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_90s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 192988,
+      "sha256": "cabc181998a3078fd7f755542939ea368078427395e8c89d50469a17e40be7ca"
+    },
+    {
+      "path": "results/real_execution_final_delivery/preview_95s.png",
+      "group": "versioned_delivery",
+      "size_bytes": 507922,
+      "sha256": "b83c303bbfb716bcdee61b628b89eeda7f94ea0c4bd50a36e5a8f589e0b954c1"
+    },
+    {
+      "path": "results/real_execution_final_delivery/protocol_monitor.log",
+      "group": "versioned_delivery",
+      "size_bytes": 2170,
+      "sha256": "d9f8c356cbe2d63ae42c4877e45a4d297c59fe102f9eaa28ccd889792d5d568d"
+    },
+    {
+      "path": "results/real_execution_final_delivery/SUMO_LIVE_SCREEN_RAW.mp4",
+      "group": "versioned_delivery",
+      "size_bytes": 1031476,
+      "sha256": "66e4c33479d1e1bc1a0c963d7da14fbe37dff0bfcd59b3b994313b2c7444a530"
+    },
+    {
+      "path": "results/real_execution_final_delivery/sumo_run_summary.json",
+      "group": "versioned_delivery",
+      "size_bytes": 159,
+      "sha256": "ace1da20d5e1afe1c72799f0df9013914046e44127d7d4da0e143989fb599210"
+    },
+    {
+      "path": "results/real_execution_final_delivery/VPUFT_HRW_PS_Real_Execution_Demo.mp4",
+      "group": "versioned_delivery",
+      "size_bytes": 2142212,
+      "sha256": "e67b88343c610a271c184ce5fc05745ff38478621c9048dd2afc863254b2c596"
+    },
+    {
+      "path": "results/real_execution_final_delivery/VPUFT_PROTOCOL_SCREEN_RAW.mp4",
+      "group": "versioned_delivery",
+      "size_bytes": 1103994,
+      "sha256": "7fe82c7d5ff257f492e665c8674f1e4da0ec58b242c5724c0618cf5f9f57dcee"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/sumo_live/shared_detection_trace.jsonl",
+      "group": "local_documentary_run",
+      "size_bytes": 16618510,
+      "sha256": "c347e2dbf12748c9ebed28bda79c7a3c05af1baa04e4308ee7f37883195bc66d"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/sumo_live/generated_messages.csv",
+      "group": "local_documentary_run",
+      "size_bytes": 854396,
+      "sha256": "5deee6dbe8243b193117634ab6f013aa18b5c653aa4447e8d793c03ee00f1a5d"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/sumo_live/local_detections.csv",
+      "group": "local_documentary_run",
+      "size_bytes": 8240948,
+      "sha256": "75a80d9602537e1464ad0b5a0d24f276e9b110b808f3c39db6b58ed9f3a5362e"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/sumo_live/attack_ground_truth.csv",
+      "group": "local_documentary_run",
+      "size_bytes": 2107,
+      "sha256": "d6a6500f63bd34980922a1e9bf561aac6e957d38c6b276774d170e8823e7b558"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/sumo_live/run_summary.json",
+      "group": "local_documentary_run",
+      "size_bytes": 159,
+      "sha256": "ace1da20d5e1afe1c72799f0df9013914046e44127d7d4da0e143989fb599210"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/protocol_monitor_live_run/sumo_live/shared_detection_trace.jsonl",
+      "group": "local_documentary_run",
+      "size_bytes": 16618510,
+      "sha256": "c347e2dbf12748c9ebed28bda79c7a3c05af1baa04e4308ee7f37883195bc66d"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/protocol_monitor_live_run/protocol_selected_case/normal/diagnostic_events.json",
+      "group": "local_documentary_run",
+      "size_bytes": 44127,
+      "sha256": "2c840356be2079d8219042b7882962601b28326d79c48ff439028d3c3aef6c5e"
+    },
+    {
+      "path": "results/real_execution_final_20261226_v6/protocol_monitor_live_run/protocol_selected_case/coordinator_crash/diagnostic_events.json",
+      "group": "local_documentary_run",
+      "size_bytes": 69962,
+      "sha256": "b2607bbd9051c76e469a825fdecba95cb24409dd0bb3bf8a3cc43bc82d331e8b"
+    }
+  ]
+}

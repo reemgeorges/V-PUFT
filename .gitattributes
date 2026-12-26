@@ -69,3 +69,10 @@ scripts/archive_original_dataset_c_reports.py -text
 scripts/seal_final_hrw_closure.py -text
 results/final_hrw_ps_defense_video/** -text
 scripts/render_final_hrw_ps_defense_video.py -text
+
+# Preserve byte-exact inputs and SHA-256 evidence for the real screen recording.
+sumo/c8_documentary_20/** -text
+results/real_execution_final_delivery/** -text
+scripts/record_real_execution_final.py -text
+scripts/real_protocol_monitor.py -text
+scripts/assemble_real_execution_video.py -text
